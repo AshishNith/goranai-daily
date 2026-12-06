@@ -55,14 +55,23 @@ def heuristic_score(it: Item) -> float:
     return math.log1p(max(it.score, 0)) * (0.5 ** (_age_hours(it) / 48)) * audience.fit(it)
 
 
+LAUNCH = re.compile(r"\b(launch\w*|introduc\w*|rolls? out|rolling out|adds?|now (?:lets|has|can)|unveils?|releases?|"
+                    r"announces?|new feature|gets? a|is testing|tests?)\b", re.I)
+
+
+FIRST_PARTY = {"Google AI", "Hugging Face Blog"}        # company blogs mostly announce usable things
+
+
 def candidates_for(fmt: str, items: list[Item], state: dict) -> list[Item]:
     fresh = dedupe(items, state)
     if fmt == "repo":
         pool = [i for i in fresh if audience.is_real_repo(i)]
     elif fmt == "tool":
-        pool = [i for i in fresh if i.kind == "tool"]
-        if len(pool) < 3:                                    # few launches today: allow repos that ship a product
-            pool += [i for i in fresh if audience.is_real_repo(i)][:3]
+        # launches from Product Hunt / Show HN, plus consumer news that is really "X now does Y" product launches
+        pool = [i for i in fresh if i.kind == "tool" or (i.kind == "news" and (LAUNCH.search(i.title) or i.source in FIRST_PARTY))]
+        pool = [i for i in pool if audience.fit(i) >= 0.8]    # no benchmarks, model-size drops or dev plumbing
+        if len(pool) < 3:                                    # still thin: allow real repos that ship a usable product
+            pool += [i for i in fresh if audience.is_real_repo(i) and audience.fit(i) >= 0.8][:3]
     else:                                                    # news: papers only if the day is otherwise empty
         pool = [i for i in fresh if i.kind == "news"]
         if len(pool) < 3:
