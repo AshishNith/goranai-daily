@@ -1,0 +1,97 @@
+{
+  "format": "prompt_tips",
+  "item": {
+    "id": "theme:emails",
+    "kind": "news",
+    "title": "writing emails you actually send",
+    "url": "",
+    "source": "GoRan AI Daily",
+    "text": ""
+  },
+  "draft": {
+    "hooks": [
+      {
+        "text": "5 prompt tricks. 0 tools. ==Better== answers.",
+        "style": "specific"
+      },
+      {
+        "text": "Your prompt is why AI sounds ==generic==.",
+        "style": "contrarian"
+      },
+      {
+        "text": "Write ==better== emails with 5 prompt tricks.",
+        "style": "plain"
+      },
+      {
+        "text": "Stop asking AI to just ==write== it.",
+        "style": "contrarian"
+      },
+      {
+        "text": "5 ways to get ==sharper== emails.",
+        "style": "specific"
+      }
+    ],
+    "hook_sub": "Works with any AI",
+    "slides": [
+      {
+        "kind": "text",
+        "kicker": "THE PROBLEM",
+        "title": "Why AI emails sound generic",
+        "text": "Vague prompt in, **vague email out**. The AI fills the gaps with the average."
+      },
+      {
+        "kind": "text",
+        "kicker": "TRICK 1",
+        "title": "Say who it is writing for",
+        "text": "Name the **reader** and your **goal**. \"A busy manager. I want a yes by Friday.\""
+      },
+      {
+        "kind": "text",
+        "kicker": "TRICK 2",
+        "title": "Paste one example",
+        "text": "Show one email you like. **Examples beat descriptions** every time."
+      },
+      {
+        "kind": "text",
+        "kicker": "TRICK 3",
+        "title": "Let it ask first",
+        "text": "End with: **\"Ask me what you need before you start.\"** It stops guessing."
+      },
+      {
+        "kind": "steps",
+        "kicker": "TRICKS 4 & 5",
+        "title": "Limit it, then critique it",
+        "items": [
+          {
+            "title": "Set limits",
+            "detail": "Length, tone, what to avoid"
+          },
+          {
+            "title": "Ask for a self-review",
+            "detail": "\"Critique this, then improve it.\""
+          }
+        ]
+      },
+      {
+        "kind": "compare",
+        "kicker": "SEE THE DIFFERENCE",
+        "title": "Same email, two prompts",
+        "before": "Write an email asking for a deadline extension.",
+        "after": "You're a clear writer. Write a 90-word email to my manager asking for 2 more days. Polite, no excuses. Ask me questions first."
+      },
+      {
+        "kind": "cta",
+        "title": "Reader, example, questions, limits, critique.",
+        "text": "Save these and try one in your next email.",
+        "source": ""
+      }
+    ],
+    "source_stat": "",
+    "hashtags": [
+      "#PromptEngineering",
+      "#AITips",
+      "#ChatGPT",
+      "#Claude"
+    ]
+  }
+}

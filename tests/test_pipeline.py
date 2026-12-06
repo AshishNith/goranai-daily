@@ -1,0 +1,149 @@
+"""Offline tests: python tests/test_pipeline.py   (no network, no API keys)."""
+from __future__ import annotations
+
+import copy
+import json
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "src"))
+
+import httpx2 as httpx  # noqa: E402  (anthropic 2.x uses httpx2)
+import anthropic  # noqa: E402
+
+from pipeline import config, publish, rank, state as st, validate, writer  # noqa: E402
+from pipeline.models import DraftPost, Item  # noqa: E402
+
+FIX = json.loads((ROOT / "tests" / "fixture_repo.json").read_text(encoding="utf-8"))
+ITEM = Item(**FIX["item"])
+GOOD = DraftPost(**FIX["draft"])
+passed = 0
+
+
+def ok(name: str, cond: bool, detail: str = "") -> None:
+    global passed
+    print(("PASS " if cond else "FAIL ") + name + (f"  {detail}" if not cond and detail else ""))
+    if not cond:
+        raise SystemExit(1)
+    passed += 1
+
+
+def mutated(fn) -> DraftPost:
+    d = copy.deepcopy(FIX["draft"])
+    fn(d)
+    return DraftPost(**d)
+
+
+# ---- validator
+ok("good draft passes", validate.check(GOOD, "repo", ITEM) == [], str(validate.check(GOOD, "repo", ITEM)))
+bad = validate.check(mutated(lambda d: d["slides"][2].update(text="Stars jumped 450000% overnight. This is a game-changer!")), "repo", ITEM)
+ok("ungrounded number + banned phrase + '!' caught",
+   any("450000" in p for p in bad) and any("game-changer" in p for p in bad) and any("exclamation" in p for p in bad), str(bad))
+ok("wrong slide kind caught", any("must be kind" in p for p in validate.check(mutated(lambda d: d["slides"][3].update(kind="text")), "repo", ITEM)))
+ok("too-long text caught", any("max" in p for p in validate.check(mutated(lambda d: d["slides"][1].update(text="x " * 150)), "repo", ITEM)))
+ok("long code line caught", any("code line" in p for p in validate.check(mutated(lambda d: d["slides"][3].update(code=["ollama run " + "a" * 40])), "repo", ITEM)))
+ok("missing accent marker caught", any("==" in p for p in validate.check(mutated(lambda d: d["hooks"][0].update(text="No accent here")), "repo", ITEM)))
+hard = "Notwithstanding considerable organizational heterogeneity, implementation methodologies necessitate comprehensive infrastructural standardization."
+ok("readability gate", validate.grade(hard) > config.MAX_GRADE > validate.grade("Run it. It is free. You can chat."))
+ok("number tolerance (189K ~ 189000)", validate.ungrounded_numbers("189K stars", "Stars: 189000") == [])
+ok("small counts allowed", validate.ungrounded_numbers("3 steps", "nothing") == [])
+post = validate.finalize(GOOD, "repo", ITEM)
+ok("finalize: hook chosen by rubric", post["slides"][0]["title"].startswith("1 command"))
+ok("caption: <=5 hashtags, source line", post["caption"].count("#") <= 5 and "Source: github.com/ollama/ollama" in post["caption"])
+ok("8 slides", len(post["slides"]) == 8)
+
+# ---- ranking / dedupe / state
+a = Item(id="1", kind="news", title="OpenAI releases GPT-9 model today", url="https://a.com/x", source="HN", score=100)
+b = Item(id="2", kind="news", title="OpenAI releases GPT-9 model", url="https://b.com/y", source="Reddit", score=50)
+c = Item(id="3", kind="news", title="Tiny new diffusion library", url="https://c.com/z", source="HN", score=40)
+s = copy.deepcopy(st.EMPTY)
+ok("near-duplicate titles collapse", [i.id for i in rank.dedupe([a, b, c], s)] == ["1", "3"])
+s["seen"]["1"] = st.now().isoformat()
+ok("seen items are dropped", [i.id for i in rank.dedupe([a, b, c], s)] == ["2", "3"])
+sd = copy.deepcopy(st.EMPTY)
+seq = []
+for n in range(8):
+    d = st.choose_design(sd, "2026-01-01")
+    seq.append(d)
+    sd["posted"].append({"design": d})
+ok("A/B round robin covers all designs first", set(seq[:4]) == set(config.DESIGNS), str(seq))
+for p in sd["posted"]:
+    p["metrics"] = {"reach": 1000, "saved": 100 if p["design"] == "C_editorial" else 10, "shares": 0}
+sd["posted"] += [{"design": d, "metrics": {"reach": 1000, "saved": 100 if d == "C_editorial" else 10, "shares": 0}}
+                 for d in config.DESIGNS * 2]
+picks = [st.choose_design(sd, f"day{i}") for i in range(40)]
+ok("A/B converges on the winner", picks.count("C_editorial") >= 28, str(picks.count("C_editorial")))
+
+# ---- writer against a mocked Messages API (checks request shape + structured-output parsing)
+captured = {}
+
+
+def handler(request: httpx.Request) -> httpx.Response:
+    captured["body"] = json.loads(request.content)
+    return httpx.Response(200, json={
+        "id": "msg_test", "type": "message", "role": "assistant", "model": config.MODEL_WRITER,
+        "content": [{"type": "text", "text": json.dumps(FIX["draft"])}], "stop_reason": "end_turn", "stop_sequence": None,
+        "usage": {"input_tokens": 3000, "output_tokens": 1800, "cache_read_input_tokens": 2500}})
+
+
+client = anthropic.Anthropic(api_key="test", http_client=httpx.Client(transport=httpx.MockTransport(handler)))
+draft = writer.write_post(client, "repo", ITEM)
+body = captured["body"]
+ok("writer: parsed structured output", isinstance(draft, DraftPost) and len(draft.slides) == 7)
+ok("writer: model + effort + cached system prompt",
+   body["model"] == config.MODEL_WRITER and body["output_config"]["effort"] == config.WRITER_EFFORT
+   and body["system"][0]["cache_control"] == {"type": "ephemeral"} and "<source>" in body["messages"][0]["content"])
+ok("writer: JSON schema sent", "json_schema" in json.dumps(body["output_config"]))
+
+
+def refusing(request):
+    return httpx.Response(200, json={"id": "m", "type": "message", "role": "assistant", "model": "x", "content": [],
+                                     "stop_reason": "refusal", "stop_sequence": None,
+                                     "usage": {"input_tokens": 1, "output_tokens": 0}})
+
+
+try:
+    writer.write_post(anthropic.Anthropic(api_key="t", http_client=httpx.Client(transport=httpx.MockTransport(refusing))), "repo", ITEM)
+    ok("writer: refusal raises Refused", False)
+except writer.Refused:
+    ok("writer: refusal raises Refused", True)
+
+# ---- Instagram publish flow against a fake Graph API
+calls: list[tuple[str, str, dict]] = []
+
+
+def fake_call(method, path, token, retries=3, **params):
+    calls.append((method, path, params))
+    if path.endswith("/media") and params.get("is_carousel_item"):
+        return {"id": f"child{sum(1 for c in calls if c[1].endswith('/media') and c[2].get('is_carousel_item'))}"}
+    if path.endswith("/media") and params.get("media_type") == "CAROUSEL":
+        return {"id": "carousel1"}
+    if path.endswith("/media_publish"):
+        return {"id": "media1"}
+    if params.get("fields") == "status_code,status":
+        return {"status_code": "FINISHED"}
+    if params.get("fields") == "permalink":
+        return {"permalink": "https://instagram.com/p/abc"}
+    raise AssertionError((method, path, params))
+
+
+publish._call = fake_call
+pending: dict = {}
+urls = [f"https://raw.githubusercontent.com/o/r/media/posts/p/slide_{i:02d}.jpg" for i in range(1, 9)]
+publish.publish_carousel("123", "tok", urls, "caption", pending)
+kinds = [c[2].get("media_type") or ("item" if c[2].get("is_carousel_item") else c[1].split("/")[-1]) for c in calls]
+ok("publish: 8 children then carousel then publish", kinds.count("item") == 8 and "CAROUSEL" in kinds and "media_publish" in kinds)
+car = next(c for c in calls if c[2].get("media_type") == "CAROUSEL")
+ok("publish: children + caption sent", car[2]["children"].count(",") == 7 and car[2]["caption"] == "caption")
+n = len(calls)
+publish.publish_carousel("123", "tok", urls, "caption", pending)
+ok("publish: rerun after success does nothing (no double post)", len(calls) == n and pending["media_id"] == "media1")
+try:
+    publish.publish_carousel("123", "tok", urls[:1], "c", {})
+    ok("publish: 1 image rejected", False)
+except ValueError:
+    ok("publish: 1 image rejected", True)
+
+print(f"\n{passed} checks passed")

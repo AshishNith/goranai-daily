@@ -1,0 +1,109 @@
+{
+  "format": "repo",
+  "item": {
+    "id": "fixture-ollama",
+    "kind": "repo",
+    "title": "ollama/ollama",
+    "url": "https://github.com/ollama/ollama",
+    "source": "GitHub",
+    "score": 100,
+    "text": "Repository: ollama/ollama\nDescription: Get up and running with large language models.\nStars: 189000\nLicense: MIT\nMain language: Go\n\nREADME:\nOllama is an open-source tool that downloads and runs large language models on your own computer. Install it for macOS, Windows or Linux. To run a model, open a terminal and type: ollama run llama3.2\nThe model downloads once, then you can chat with it in the terminal. Models run locally, so your prompts stay on your machine. Larger models need more RAM. Repository: ollama/ollama\nDescription: Get up and running with large language models.\nStars: 189000\nLicense: MIT\nMain language: Go\n\nREADME:\nOllama is an open-source tool that downloads and runs large language models on your own computer. Install it for macOS, Windows or Linux. To run a model, open a terminal and type: ollama run llama3.2\nThe model downloads once, then you can chat with it in the terminal. Models run locally, so your prompts stay on your machine. Larger models need more RAM. "
+  },
+  "draft": {
+    "hooks": [
+      {
+        "text": "1 command. Any laptop. ==Zero== AI bills.",
+        "style": "specific"
+      },
+      {
+        "text": "You're paying for AI you could run ==free==.",
+        "style": "contrarian"
+      },
+      {
+        "text": "Run ==AI== on your own laptop. For free.",
+        "style": "plain"
+      },
+      {
+        "text": "189K stars. One tool. ==Offline== AI.",
+        "style": "specific"
+      },
+      {
+        "text": "The repo that puts an AI ==offline==.",
+        "style": "plain"
+      }
+    ],
+    "hook_sub": "The repo that runs AI locally",
+    "slides": [
+      {
+        "kind": "text",
+        "kicker": "THE PROBLEM",
+        "title": "Cloud AI adds up",
+        "text": "Monthly plans. Usage limits. Your prompts go to **someone else's server**."
+      },
+      {
+        "kind": "text",
+        "kicker": "WHAT IT IS",
+        "title": "Meet ==Ollama==",
+        "text": "An open-source tool that **runs AI models on your own computer**. Repo: **ollama/ollama**."
+      },
+      {
+        "kind": "text",
+        "kicker": "WHY IT MATTERS",
+        "title": "Your AI, your machine",
+        "text": "Your prompts **stay on your computer**. Pick a model and chat in your terminal."
+      },
+      {
+        "kind": "code",
+        "kicker": "HOW TO USE IT",
+        "title": "Run it in ==one command==",
+        "code": [
+          "# after installing Ollama:",
+          "ollama run llama3.2"
+        ],
+        "text": "It downloads the model once, then you can chat."
+      },
+      {
+        "kind": "facts",
+        "kicker": "VERIFY IT YOURSELF",
+        "title": "Check the facts",
+        "items": [
+          {
+            "title": "189K+ GitHub stars",
+            "detail": "Shown on the repo page"
+          },
+          {
+            "title": "MIT license",
+            "detail": "Read it in the repo"
+          },
+          {
+            "title": "macOS, Windows, Linux",
+            "detail": "Per the README"
+          }
+        ]
+      },
+      {
+        "kind": "proscons",
+        "kicker": "THE CATCH",
+        "title": "Worth it?",
+        "good_h": "GOOD FOR",
+        "good": "Private chats and trying models without a bill.",
+        "bad_h": "KEEP IN MIND",
+        "bad": "Bigger models need more RAM on your computer."
+      },
+      {
+        "kind": "cta",
+        "title": "Ollama runs AI models on your own laptop.",
+        "text": "Save this for your next weekend project.",
+        "source": ""
+      }
+    ],
+    "source_stat": "189K+ GitHub stars",
+    "hashtags": [
+      "#Ollama",
+      "#LocalAI",
+      "#OpenSource",
+      "#LLM",
+      "#AI"
+    ]
+  }
+}

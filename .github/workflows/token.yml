@@ -1,0 +1,41 @@
+name: Token check
+
+on:
+  schedule:
+    - cron: "0 5 * * 3"          # Wednesdays 05:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  token:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_PAT: ${{ secrets.GH_PAT }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+      - name: Check the token (and refresh it if it is a 60-day token)
+        run: python src/run.py token --refresh-to "$RUNNER_TEMP/new_token.txt"
+      - name: Store the refreshed token (needs the optional GH_PAT secret)
+        run: |
+          if [ -s "$RUNNER_TEMP/new_token.txt" ] && [ -n "$GH_PAT" ]; then
+            GH_TOKEN="$GH_PAT" gh secret set IG_ACCESS_TOKEN --repo "$GITHUB_REPOSITORY" < "$RUNNER_TEMP/new_token.txt"
+            echo "IG_ACCESS_TOKEN updated."
+          else
+            echo "No refreshed token to store."
+          fi
+      - name: Open an issue if the token is broken
+        if: failure()
+        run: |
+          gh label create automation --color BFD4F2 2>/dev/null || true
+          gh issue create --label automation --title "Instagram token check failed ($(date -u +%F))" \
+            --body "Posting will fail until the token is regenerated in the Meta app (Use cases > API setup > Generate token) and saved as the IG_ACCESS_TOKEN secret."

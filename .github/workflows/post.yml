@@ -1,0 +1,111 @@
+name: Daily post
+
+on:
+  schedule:
+    - cron: "0 13 * * *"        # 13:00 UTC = 18:30 IST. Change to move the posting time.
+  workflow_dispatch:
+    inputs:
+      format:
+        description: "Force a format (repo, tool, news, prompt_tips); empty = by weekday"
+        required: false
+        default: ""
+      force:
+        description: "Replace a pending post"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: daily-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      POSTING_ENABLED: ${{ vars.POSTING_ENABLED }}
+      DEFAULT_DESIGN: ${{ vars.DEFAULT_DESIGN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies and fonts
+        run: |
+          pip install -r requirements.txt
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-inter fonts-liberation fontconfig || true
+          mkdir -p ~/.fonts
+          curl -fsSL -o ~/.fonts/PlayfairDisplay.ttf \
+            "https://github.com/google/fonts/raw/main/ofl/playfairdisplay/PlayfairDisplay%5Bwght%5D.ttf" || true
+          curl -fsSL -o ~/.fonts/PlayfairDisplay-Italic.ttf \
+            "https://github.com/google/fonts/raw/main/ofl/playfairdisplay/PlayfairDisplay-Italic%5Bwght%5D.ttf" || true
+          fc-cache -f
+          google-chrome --version
+
+      - name: Run tests
+        run: python tests/test_pipeline.py
+
+      - name: Write and render today's post
+        run: python src/run.py generate ${{ inputs.format && format('--format {0}', inputs.format) || '' }} ${{ inputs.force && '--force' || '' }}
+
+      - name: Upload preview (so you can look at what was made)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: post-preview
+          path: |
+            output/posts/*/preview.jpg
+            output/posts/*/caption.txt
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Publish images to the media branch
+        run: |
+          [ -f state/state.json ] || { echo "No state yet."; exit 0; }
+          DIR=$(python -c "import json;p=json.load(open('state/state.json'))['pending'];print(p['dir'] if p and p['status']=='generated' else '')")
+          if [ -z "$DIR" ]; then echo "Nothing pending."; exit 0; fi
+          REMOTE="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          rm -rf /tmp/media
+          if git ls-remote --exit-code --heads "$REMOTE" media >/dev/null 2>&1; then
+            git clone --depth 1 --branch media "$REMOTE" /tmp/media
+          else
+            mkdir /tmp/media && cd /tmp/media && git init -q -b media && git remote add origin "$REMOTE" && cd -
+          fi
+          mkdir -p "/tmp/media/posts/$DIR"
+          cp output/posts/$DIR/slide_*.jpg "/tmp/media/posts/$DIR/"
+          # keep only the 14 newest posts so the branch stays small
+          (cd /tmp/media/posts && ls -1 | sort | head -n -14 | xargs -r rm -rf)
+          cd /tmp/media
+          git config user.name "goranai-daily-bot"; git config user.email "bot@users.noreply.github.com"
+          git checkout -q --orphan fresh && git add -A && git commit -q -m "media for $DIR"
+          git push -q -f origin fresh:media
+
+      - name: Post to Instagram
+        run: python src/run.py publish
+
+      - name: Save state
+        if: always()
+        run: |
+          git config user.name "goranai-daily-bot"; git config user.email "bot@users.noreply.github.com"
+          git add state/
+          git diff --cached --quiet || (git commit -q -m "state: $(date -u +%F)" && git pull -q --rebase && git push -q)
+
+      - name: Open an issue if the run failed
+        if: failure()
+        run: |
+          gh label create automation --color BFD4F2 --description "Opened by the daily bot" 2>/dev/null || true
+          gh issue create --label automation --title "Daily post failed ($(date -u +%F))" \
+            --body "The daily post workflow failed. Nothing broken was posted. Run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
