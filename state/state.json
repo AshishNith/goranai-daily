@@ -1,19 +1,122 @@
 {
-  "posted": [],
+  "posted": [
+    {
+      "dir": "2026-12-06-ai-tools-that-run-in-browser-via-webgpu-",
+      "format": "tool",
+      "design": "D_photo",
+      "title": "AI tools that run in browser via WebGPU with no uploads",
+      "url": "https://offlaneai.com/",
+      "source_name": "Hacker News",
+      "hook": "50 free AI tools. Nothing gets uploaded.",
+      "hook_style": "specific",
+      "hook_score": 5,
+      "caption": "50 free AI tools that run in your browser, with no uploads\n\nSave this post so you can find these tools next time you need to edit a file.\n\nSource: offlaneai.com\n\n#AItools #WebGPU #Privacy #FreeTools #BrowserAI",
+      "slide_titles": [
+        "50 free AI tools. Nothing gets uploaded.",
+        "Most online AI tools upload your files",
+        "OfflaneAI: 50 free tools in one site",
+        "The model runs on your device",
+        "Use a tool in 3 steps",
+        "What the page says",
+        "Free, with a few limits",
+        "50 free AI tools that run in your browser, with no uploads"
+      ],
+      "thumb": "docs/thumbs/2026-12-06-ai-tools-that-run-in-browser-via-webgpu-.jpg",
+      "preview": "docs/previews/2026-12-06-ai-tools-that-run-in-browser-via-webgpu-.jpg",
+      "media_id": "18361457650222360",
+      "permalink": "https://www.instagram.com/p/DgnbpYqjdnl/",
+      "posted_at": "2026-12-06T17:51:25.596985+00:00"
+    }
+  ],
   "seen": {
     "690c23518633": "2026-12-06T16:30:37.262867+00:00",
-    "github.com/hkuds/game-anything": "2026-12-06T16:30:37.262871+00:00"
+    "github.com/hkuds/game-anything": "2026-12-06T16:30:37.262871+00:00",
+    "c8727fde89f7": "2026-12-06T17:50:23.997799+00:00",
+    "offlaneai.com": "2026-12-06T17:50:23.997803+00:00"
   },
-  "pending": {
-    "dir": "2026-12-06-hkuds-game-anything",
-    "status": "generated",
-    "format": "repo",
-    "design": "D_photo",
-    "title": "HKUDS/Game-Anything",
-    "url": "https://github.com/HKUDS/Game-Anything",
-    "hook": "16 launch games that teach you by playing",
-    "hook_style": "specific",
-    "created_at": "2026-12-06T16:30:37.262840+00:00"
-  },
-  "failures": 0
+  "pending": null,
+  "failures": 0,
+  "runs": [
+    {
+      "type": "generate",
+      "at": "2026-12-06T17:49:50.709789+00:00",
+      "status": "generated",
+      "attempts": [
+        []
+      ],
+      "tokens": {
+        "input": 3031,
+        "output": 1078,
+        "cache_read": 0
+      },
+      "format_requested": "tool",
+      "sources": {
+        "Hacker News": 27,
+        "GitHub": 63,
+        "Hugging Face Papers": 25,
+        "Hugging Face Blog": 3,
+        "Google AI": 3,
+        "OpenAI": 10,
+        "Product Hunt": 5
+      },
+      "candidates": 7,
+      "format": "tool",
+      "item": {
+        "title": "AI tools that run in browser via WebGPU with no uploads",
+        "source": "Hacker News",
+        "url": "https://offlaneai.com/"
+      },
+      "design": "D_photo",
+      "hook": "50 free AI tools. Nothing gets uploaded.",
+      "dir": "2026-12-06-ai-tools-that-run-in-browser-via-webgpu-",
+      "cost_usd": 0.0168
+    },
+    {
+      "type": "publish",
+      "status": "published",
+      "hook": "50 free AI tools. Nothing gets uploaded.",
+      "permalink": "https://www.instagram.com/p/DgnbpYqjdnl/",
+      "at": "2026-12-06T17:51:25.596994+00:00"
+    }
+  ],
+  "followers": [
+    {
+      "date": "2026-12-06",
+      "followers": 0,
+      "media": 0
+    }
+  ],
+  "meta": {
+    "posting_enabled": true,
+    "models": {
+      "ranker": "claude-haiku-5-5",
+      "writer": "claude-sonnet-5-5",
+      "effort": "medium"
+    },
+    "schedule": {
+      "0": "news",
+      "1": "repo",
+      "2": "tool",
+      "3": "prompt_tips",
+      "4": "news",
+      "5": "repo",
+      "6": "tool"
+    },
+    "post_time_utc": "13:00",
+    "designs": [
+      "D_photo",
+      "C_editorial",
+      "B_neutral",
+      "A_neon"
+    ],
+    "default_design": null,
+    "limits": {
+      "max_grade": 8.5,
+      "max_sentence_words": 20,
+      "max_hashtags": 5,
+      "dedupe_days": 60
+    },
+    "handle": "@goranai.daily",
+    "updated_at": "2026-12-06T17:51:25.597023+00:00"
+  }
 }
