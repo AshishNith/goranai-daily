@@ -2,12 +2,13 @@
 from __future__ import annotations
 
 import json
+import os
 import random
 from datetime import datetime, timedelta, timezone
 
 from . import config
 
-EMPTY = {"posted": [], "seen": {}, "pending": None, "failures": 0}
+EMPTY = {"posted": [], "seen": {}, "pending": None, "failures": 0, "runs": [], "followers": [], "meta": {}}
 
 
 def now() -> datetime:
@@ -66,3 +67,29 @@ def choose_design(s: dict, seed: str) -> str:
     if measured and rng.random() > config.EXPLORE_RATE:
         return max(measured, key=lambda d: stats[d]["save_rate"])
     return min(config.DESIGNS, key=lambda d: stats[d]["posts"])
+
+
+def log_run(s: dict, rec: dict) -> None:
+    """Append to the run log shown on the dashboard (newest last, capped)."""
+    rec.setdefault("at", now().isoformat())
+    s["runs"] = (s.get("runs", []) + [rec])[-60:]
+
+
+def update_meta(s: dict) -> None:
+    """Config facts the dashboard displays. Posting flag is only touched by jobs that know it."""
+    m = s.setdefault("meta", {})
+    if "POSTING_ENABLED" in os.environ:
+        m["posting_enabled"] = os.environ["POSTING_ENABLED"].strip().lower() == "true"
+    m.update(models={"ranker": config.MODEL_RANKER, "writer": config.MODEL_WRITER, "effort": config.WRITER_EFFORT},
+             schedule={str(k): v for k, v in config.SCHEDULE.items()}, post_time_utc="13:00",
+             designs=config.DESIGNS, default_design=config.DEFAULT_DESIGN or None,
+             limits={"max_grade": config.MAX_GRADE, "max_sentence_words": config.MAX_SENTENCE_WORDS,
+                     "max_hashtags": config.MAX_HASHTAGS, "dedupe_days": config.DEDUPE_DAYS},
+             handle=config.HANDLE, updated_at=now().isoformat())
+
+
+def snapshot_followers(s: dict, info: dict) -> None:
+    today = now().strftime("%Y-%m-%d")
+    row = {"date": today, "followers": info.get("followers_count"), "media": info.get("media_count")}
+    s["followers"] = [r for r in s.get("followers", []) if r["date"] != today] + [row]
+    s["followers"] = s["followers"][-400:]

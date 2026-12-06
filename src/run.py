@@ -15,6 +15,7 @@ import re
 import shutil
 import sys
 import traceback
+from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
@@ -54,38 +55,81 @@ def pick_item(client, s: dict, fmt: str, items: list[Item]) -> Item | None:
     return None
 
 
+def snapshot_account(s: dict) -> None:
+    """Best effort: record follower count for the dashboard (needs the IG token; silently skipped without it)."""
+    token, ig_user = config.env("IG_ACCESS_TOKEN"), config.env("IG_USER_ID")
+    if token and ig_user:
+        try:
+            st.snapshot_followers(s, publish.account_info(ig_user, token))
+        except Exception as e:  # noqa: BLE001
+            print(f"  follower snapshot skipped: {e}")
+
+
+def cost_usd(u: dict) -> float:
+    """Writer cost estimate at Sonnet 5.5 list prices ($2 / $10 per MTok); cached input is ignored (slightly high)."""
+    return (u.get("input", 0) * 2 + u.get("output", 0) * 10) / 1e6
+
+
 def generate(args) -> int:
     s = st.load()
+    rec: dict = {"type": "generate", "at": st.now().isoformat(), "status": "started", "attempts": [],
+                 "tokens": {"input": 0, "output": 0, "cache_read": 0}}
+    try:
+        code = _generate(args, s, rec)
+    except BaseException as e:  # noqa: BLE001
+        rec.update(status="error", error=f"{type(e).__name__}: {e}"[:300])
+        st.log_run(s, rec)
+        st.update_meta(s)
+        st.save(s)
+        raise
+    if rec["status"] != "kept_pending":
+        rec["cost_usd"] = round(cost_usd(rec["tokens"]), 4)
+        st.log_run(s, rec)
+    snapshot_account(s)
+    st.update_meta(s)
+    st.save(s)
+    return code
+
+
+def _generate(args, s: dict, rec: dict) -> int:
     if s["pending"] and not args.force:
         age_h = (st.now() - datetime.fromisoformat(s["pending"]["created_at"])).total_seconds() / 3600
         if age_h < 30:
             print(f"A post is already pending ({s['pending']['dir']}); publish will retry it.")
+            rec["status"] = "kept_pending"
             return 0
         print(f"Dropping stale pending post {s['pending']['dir']} ({age_h:.0f}h old, never published).")
         s["pending"] = None
     fmt = args.format or config.SCHEDULE[st.now().weekday()]
+    rec["format_requested"] = fmt
     client = None if args.offline else writer.make_client()
 
     item: Item | None = None
     if args.offline:
-        item = Item(**json.loads(Path(args.offline).read_text(encoding="utf-8"))["item"])
-        fmt = json.loads(Path(args.offline).read_text(encoding="utf-8"))["format"]
+        fx = json.loads(Path(args.offline).read_text(encoding="utf-8"))
+        item, fmt = Item(**fx["item"]), fx["format"]
     elif fmt == "prompt_tips":
         item = pick_prompt_theme(s)
     else:
         print("Collecting sources ...")
         items = sources.collect()
+        rec["sources"] = dict(Counter(i.source for i in items))
         for f in [fmt] + FALLBACK[fmt]:
+            rec["candidates"] = len(rank.candidates_for(f, items, s))
             item = pick_item(client, s, f, items)
             if item:
                 fmt = f
                 break
     if not item:
         print("No suitable item found today; skipping (nothing is posted).")
+        rec["status"] = "skipped"
+        rec["reason"] = "no suitable item"
         return 0
+    rec.update(format=fmt, item={"title": item.title, "source": item.source, "url": item.url})
     print(f"Format: {fmt} | Item: {item.title} ({item.source})")
 
     design = st.choose_design(s, seed=st.now().strftime("%Y-%m-%d"))
+    rec["design"] = design
     out_dir = config.POSTS_DIR / f"{st.now():%Y-%m-%d}-{slugify(item.title)}"
     if out_dir.exists():
         shutil.rmtree(out_dir)
@@ -96,11 +140,14 @@ def generate(args) -> int:
             if args.offline:
                 draft = DraftPost(**json.loads(Path(args.offline).read_text(encoding="utf-8"))["draft"])
             else:
+                writer.LAST_USAGE.clear()
                 draft = writer.write_post(client, fmt, item, feedback)
+                for k_src, k_dst in (("input", "input"), ("output", "output"), ("cache_read", "cache_read")):
+                    rec["tokens"][k_dst] += writer.LAST_USAGE.get(k_src, 0)
         except writer.Refused:
             print("Model declined this topic; skipping it.")
             st.mark_seen(s, item.id)
-            st.save(s)
+            rec.update(status="skipped", reason="model declined the topic")
             return 0
         problems = validate.check(draft, fmt, item)
         if not problems:
@@ -108,24 +155,29 @@ def generate(args) -> int:
             post["id"] = out_dir.name
             overflow = build.build(post, design, out_dir)
             if not overflow:
+                rec["attempts"].append([])
                 break
             problems = [f"slide {n} text does not fit the layout: shorten its title/text/items" for n in overflow]
         print(f"  attempt {attempt} rejected:\n    " + "\n    ".join(problems))
+        rec["attempts"].append(problems[:6])
         feedback = "\n".join(f"- {p}" for p in problems)
         post = None
     if post is None:
         print("Could not produce a post that passes the quality gates; skipping (nothing is posted).")
         s["failures"] += 1
-        st.save(s)
+        rec.update(status="rejected", reason="failed quality gates twice")
         return 1
 
     build.save_post_json(post, out_dir)
+    thumb, preview = build.save_web_assets(out_dir, out_dir.name)
     s["pending"] = {"dir": out_dir.name, "status": "generated", "format": fmt, "design": design, "title": item.title,
-                    "url": item.url, "hook": validate.plain(post["slides"][0]["title"]), "hook_style": post["hook_style"],
-                    "created_at": st.now().isoformat()}
-    st.mark_seen(s, item.id, *( [rank._canon(item.url)] if item.url else []))
+                    "url": item.url, "source_name": item.source, "hook": validate.plain(post["slides"][0]["title"]),
+                    "hook_style": post["hook_style"], "hook_score": post["hook_score"], "caption": post["caption"],
+                    "slide_titles": [validate.plain(x.get("title", "")) for x in post["slides"]],
+                    "thumb": thumb, "preview": preview, "created_at": st.now().isoformat()}
+    st.mark_seen(s, item.id, *([rank._canon(item.url)] if item.url else []))
     s["failures"] = 0
-    st.save(s)
+    rec.update(status="generated", hook=s["pending"]["hook"], dir=out_dir.name)
     print(f"Generated {out_dir}  (design {design}, hook score {post['hook_score']}/5)")
     print(f"Hook: {s['pending']['hook']}")
     return 0
@@ -147,6 +199,9 @@ def publish_cmd(args) -> int:
     print(f"Post: {p['hook']}\nSlides: {n}\nFirst image URL: {urls[0]}\nCaption:\n{caption}\n")
     if args.dry_run or config.env("POSTING_ENABLED").lower() != "true":
         print("DRY RUN: not posting (set POSTING_ENABLED=true to post for real).")
+        st.log_run(s, {"type": "publish", "status": "dry_run", "hook": p["hook"]})
+        st.update_meta(s)
+        st.save(s)
         return 0
     token, ig_user = config.env("IG_ACCESS_TOKEN"), config.env("IG_USER_ID")
     if not (token and ig_user and repo):
@@ -159,10 +214,11 @@ def publish_cmd(args) -> int:
         publish.publish_carousel(ig_user, token, urls, caption, p)
     finally:
         st.save(s)               # keep container ids so a rerun resumes instead of double-posting
-    s["posted"].append({**{k: p[k] for k in ("title", "url", "format", "design", "hook", "hook_style")},
-                        "dir": p["dir"], "media_id": p["media_id"], "permalink": p.get("permalink", ""),
+    s["posted"].append({**{k: v for k, v in p.items() if k not in ("status", "carousel_id", "created_at")},
                         "posted_at": st.now().isoformat()})
     s["pending"] = None
+    st.log_run(s, {"type": "publish", "status": "published", "hook": p["hook"], "permalink": p.get("permalink", "")})
+    st.update_meta(s)
     st.save(s)
     print(f"Published: {p.get('permalink') or p['media_id']}")
     return 0
@@ -176,6 +232,10 @@ def insights_cmd(args) -> int:
     if token and ig_user:
         account = publish.account_info(ig_user, token)
         print(f"Updated metrics for {insights.refresh_metrics(s, token)} posts")
+    if account:
+        st.snapshot_followers(s, account)
+    st.log_run(s, {"type": "insights", "status": "ok", "posts_updated": len([p for p in s["posted"] if p.get("metrics")])})
+    st.update_meta(s)
     insights.write_report(s, account)
     st.save(s)
     print(insights.report(s, account))

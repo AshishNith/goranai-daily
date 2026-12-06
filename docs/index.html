@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>GoRan AI Daily · Control room</title>
+<style>
+:root{
+  --bg:#0b0d13;--panel:#12151e;--panel2:#171b27;--line:#242a3a;--text:#e9edf6;--mute:#8d96ab;--dim:#5d667b;
+  --accent:#22d3ee;--ok:#34d399;--warn:#fbbf24;--bad:#f87171;--info:#a78bfa;
+  --repo:#22d3ee;--tool:#a78bfa;--news:#fbbf24;--prompt_tips:#a3e635;
+  --D_photo:#fb923c;--C_editorial:#c084fc;--B_neutral:#38bdf8;--A_neon:#4ade80;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{font:14px/1.45 'Segoe UI Variable Text','Segoe UI',Inter,system-ui,sans-serif;color:var(--text);min-height:100vh}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+button{font:inherit;color:inherit;cursor:pointer}
+.top{position:sticky;top:0;z-index:20;background:rgba(11,13,19,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1280px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em;font-size:13px}
+.logo i{width:12px;height:12px;border-radius:3px;background:var(--accent);box-shadow:0 0 14px var(--accent)}
+.logo small{font-weight:600;color:var(--mute);letter-spacing:.06em;margin-left:4px}
+nav{display:flex;gap:4px;flex:1;flex-wrap:wrap}
+nav button{background:none;border:0;padding:8px 14px;border-radius:8px;color:var(--mute);font-weight:600}
+nav button:hover{color:var(--text);background:var(--panel)}
+nav button.on{color:var(--text);background:var(--panel2);box-shadow:inset 0 -2px 0 var(--accent)}
+.pills{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid var(--line);background:var(--panel)}
+.pill.ok{color:var(--ok);border-color:#1f5b45}.pill.warn{color:var(--warn);border-color:#6a5314}.pill.bad{color:var(--bad);border-color:#6a2a2a}.pill.info{color:var(--info);border-color:#43377a}
+.dot{width:8px;height:8px;border-radius:50%;background:currentColor;display:inline-block}
+main{max-width:1280px;margin:0 auto;padding:24px}
+.banner{padding:12px 16px;border-radius:12px;margin-bottom:16px;border:1px solid var(--line);background:var(--panel);display:flex;gap:10px;align-items:flex-start}
+.banner.warn{border-color:#6a5314;background:#1c170a}.banner.bad{border-color:#6a2a2a;background:#1d0f0f}.banner.info{border-color:#43377a;background:#14122a}
+h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:26px 0 12px;font-weight:800}
+h2:first-child{margin-top:0}
+.grid{display:grid;gap:14px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.kpi .l{font-size:12px;color:var(--mute);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.kpi .v{font-size:30px;font-weight:800;margin-top:6px;letter-spacing:-.02em}
+.kpi .s{font-size:12px;color:var(--mute);margin-top:4px}
+.up{color:var(--ok)}.down{color:var(--bad)}
+.two{grid-template-columns:1fr 1fr}.three{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.two,.three{grid-template-columns:1fr}}
+.posts{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.post{padding:0;overflow:hidden;cursor:pointer;transition:transform .12s,border-color .12s}
+.post:hover{transform:translateY(-2px);border-color:#3a4360}
+.thumb{aspect-ratio:4/5;background:#161a26;position:relative;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.ph{position:absolute;inset:0;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;
+  background:linear-gradient(160deg,#1c2236,#0f1220);font-family:'Bodoni MT',Didot,'Playfair Display',Georgia,serif;font-size:22px;line-height:1.15}
+.ph small{font:700 11px/1 'Segoe UI',sans-serif;letter-spacing:.14em;color:var(--mute);margin-bottom:10px}
+.tag{position:absolute;top:10px;left:10px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.08em;background:rgba(11,13,19,.85);border:1px solid currentColor}
+.tag.r{left:auto;right:10px;color:var(--text);border-color:var(--line)}
+.pbody{padding:12px 14px 14px}
+.hook{font-weight:700;line-height:1.3;min-height:2.6em}
+.meta{color:var(--mute);font-size:12px;margin-top:6px;display:flex;justify-content:space-between}
+.mrow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px;font-size:12px}
+.mrow div{background:var(--panel2);border-radius:8px;padding:6px 8px}
+.mrow b{display:block;font-size:15px}.mrow span{color:var(--dim);font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+select,input[type=search]{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit}
+.chip{padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--mute);font-weight:600;font-size:12px}
+.chip.on{color:var(--text);border-color:var(--accent);background:#0e2a31}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);font-weight:800}
+td{padding:9px 10px;border-bottom:1px solid #1a1f2c;vertical-align:top}
+tr:hover td{background:#141824}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.st{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.04em}
+.st.ok{background:#0e2e22;color:var(--ok)}.st.warn{background:#2c2410;color:var(--warn)}.st.bad{background:#321616;color:var(--bad)}.st.mute{background:#1b2030;color:var(--mute)}.st.info{background:#1f1a3a;color:var(--info)}
+.flow{display:flex;gap:0;align-items:stretch;overflow-x:auto;padding-bottom:6px}
+.stage{flex:1;min-width:150px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;position:relative}
+.stage+.stage{margin-left:26px}
+.stage+.stage:before{content:"→";position:absolute;left:-22px;top:50%;transform:translateY(-50%);color:var(--dim);font-size:18px}
+.stage .n{font-size:11px;color:var(--dim);font-weight:800;letter-spacing:.1em}
+.stage .t{font-weight:800;margin:4px 0}
+.stage .d{font-size:12px;color:var(--mute)}
+.stage .x{margin-top:8px;font-size:12px}
+.agent{display:flex;flex-direction:column;gap:6px}
+.agent h3{font-size:15px;display:flex;align-items:center;gap:8px}
+.agent .role{color:var(--mute);font-size:12px}
+.agent .row{display:flex;justify-content:space-between;font-size:12px;border-top:1px solid #1a1f2c;padding-top:6px;margin-top:2px;color:var(--mute)}
+.agent .row b{color:var(--text);font-weight:600;text-align:right}
+.sched{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.day{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;min-height:110px}
+.day.today{border-color:var(--accent)}.day.past{opacity:.75}
+.day .dn{font-size:11px;color:var(--dim);font-weight:800;letter-spacing:.1em}
+.day .dd{font-size:18px;font-weight:800;margin:2px 0 8px}
+.day .fm{font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.day .sub{font-size:12px;color:var(--mute);margin-top:4px}
+.modal{position:fixed;inset:0;background:rgba(5,6,10,.78);z-index:50;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:30px 16px}
+.modal.on{display:flex}
+.sheet{background:var(--panel);border:1px solid var(--line);border-radius:18px;max-width:1040px;width:100%;padding:22px;position:relative}
+.x-btn{position:absolute;top:14px;right:16px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:4px 10px}
+.sheet img.prev{width:100%;border-radius:12px;border:1px solid var(--line);margin:12px 0;display:block}
+pre.cap{white-space:pre-wrap;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px;font:13px/1.5 'Segoe UI',sans-serif;margin-top:6px}
+.btn{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-weight:600}
+.btn:hover{border-color:var(--accent)}
+.bar{height:10px;border-radius:6px;background:var(--panel2);overflow:hidden}.bar i{display:block;height:100%;border-radius:6px}
+.lb{display:grid;grid-template-columns:130px 1fr 80px;gap:10px;align-items:center;margin:8px 0;font-size:13px}
+.lb .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
+.empty{color:var(--mute);padding:28px;text-align:center;border:1px dashed var(--line);border-radius:14px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+svg text{fill:var(--mute);font-size:11px;font-family:inherit}
+details summary{cursor:pointer;color:var(--accent)}
+.kv{display:grid;grid-template-columns:160px 1fr;gap:6px 14px;font-size:13px}.kv dt{color:var(--mute)}
+code{background:var(--panel2);padding:1px 6px;border-radius:5px;font-size:12px}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <div class="logo"><i></i>GORAN AI DAILY<small>control room</small></div>
+  <nav id="nav"></nav>
+  <div class="pills" id="pills"></div>
+</div></header>
+<main id="main"><div class="empty">Loading…</div></main>
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+
+<script>
+"use strict";
+/* ---------- config ---------- */
+const P = new URLSearchParams(location.search);
+const DEMO = P.has("demo");
+const host = location.hostname.endsWith(".github.io") ? [location.hostname.split(".")[0], location.pathname.split("/")[1]] : null;
+const REPO = P.get("repo") || (host ? host.join("/") : "AshishNith/goranai-daily");
+const RAW = `https://raw.githubusercontent.com/${REPO}/main/`;
+const STATE_URL = DEMO ? "demo_state.json" : (P.get("state") || RAW + "state/state.json");
+const FMT_LABEL = {repo:"Repo",tool:"Tool",news:"News",prompt_tips:"Prompt tips"};
+const FMT_COLOR = {repo:"var(--repo)",tool:"var(--tool)",news:"var(--news)",prompt_tips:"var(--prompt_tips)"};
+const DESIGN_COLOR = {D_photo:"var(--D_photo)",C_editorial:"var(--C_editorial)",B_neutral:"var(--B_neutral)",A_neon:"var(--A_neon)"};
+const DESIGN_NAME = {D_photo:"D · Photo hook",C_editorial:"C · Editorial",B_neutral:"B · Neutral",A_neon:"A · Neon"};
+const DAYS = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+let S = null, GH = {workflows:[], issues:[], error:null}, TAB = (location.hash || "#overview").slice(1), FILTER = {fmt:"all", design:"all", sort:"new"};
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num = n => n == null ? "–" : Number(n).toLocaleString();
+const pct = (n, d = 1) => n == null || isNaN(n) ? "–" : (n * 100).toFixed(d) + "%";
+const when = iso => iso ? new Date(iso).toLocaleString(undefined, {month:"short", day:"numeric", hour:"2-digit", minute:"2-digit"}) : "–";
+const dayOnly = iso => iso ? new Date(iso).toLocaleDateString(undefined, {month:"short", day:"numeric"}) : "–";
+function ago(iso){ if(!iso) return "never"; const m = (Date.now()-new Date(iso))/6e4;
+  if(m<1) return "just now"; if(m<60) return Math.round(m)+" min ago"; if(m<2880) return Math.round(m/60)+" h ago"; return Math.round(m/1440)+" days ago"; }
+const rate = p => { const m = p.metrics; return m && m.reach ? ((m.saved||0)+(m.shares||0))/m.reach : null; };
+const asset = path => path ? (DEMO ? null : RAW + path) : null;
+const sum = a => a.reduce((x,y)=>x+y,0), avg = a => a.length ? sum(a)/a.length : null;
+const posted = () => (S.posted||[]).slice().sort((a,b)=>b.posted_at.localeCompare(a.posted_at));
+const meta = () => S.meta || {};
+const fmtTag = f => `<span style="color:${FMT_COLOR[f]||'var(--mute)'};font-weight:800">${esc(FMT_LABEL[f]||f)}</span>`;
+const stat = (cls, txt) => `<span class="st ${cls}">${esc(txt)}</span>`;
+function statusChip(s){ const m = {generated:["ok","generated"],published:["ok","published"],dry_run:["info","dry run"],ok:["ok","ok"],skipped:["warn","skipped"],
+  rejected:["bad","rejected"],error:["bad","error"],kept_pending:["mute","kept pending"],success:["ok","success"],failure:["bad","failed"],in_progress:["info","running"],queued:["info","queued"],cancelled:["mute","cancelled"]};
+  const [c,t] = m[s]||["mute",s]; return stat(c,t); }
+
+/* ---------- data ---------- */
+async function load(){
+  const r = await fetch(STATE_URL, {cache:"no-store"});
+  if(!r.ok) throw new Error(`state.json: HTTP ${r.status}`);
+  S = await r.json();
+  if(DEMO){ GH = S.gh_demo || GH; }
+  else {
+    try{
+      const [runs, issues] = await Promise.all([
+        fetch(`https://api.github.com/repos/${REPO}/actions/runs?per_page=40`).then(r=>r.ok?r.json():Promise.reject(r.status)),
+        fetch(`https://api.github.com/repos/${REPO}/issues?labels=automation&state=open&per_page=20`).then(r=>r.ok?r.json():Promise.reject(r.status))]);
+      const by = {};
+      for(const w of runs.workflow_runs){ (by[w.name] ||= []).push(w); }
+      GH = {workflows: Object.entries(by).map(([name, rs]) => ({name, runs: rs.slice(0,10).map(w => ({id:w.id, status: w.status==="completed" ? w.conclusion : w.status,
+        at: w.created_at, event: w.event, url: w.html_url, secs: Math.round((new Date(w.updated_at)-new Date(w.created_at))/1000)}))})),
+        issues: issues.filter(i=>!i.pull_request).map(i=>({n:i.number,title:i.title,url:i.html_url,at:i.created_at})), error:null};
+    }catch(e){ GH = {workflows:[], issues:[], error:`GitHub API unavailable (${e})`}; }
+  }
+}
+
+/* ---------- derived ---------- */
+function followersNow(){ const f=S.followers||[]; return f.length ? f[f.length-1] : null; }
+function followersDelta(days=30){ const f=S.followers||[]; if(f.length<2) return null; const last=f[f.length-1];
+  const cut = new Date(Date.now()-days*864e5).toISOString().slice(0,10); const base = f.find(r=>r.date>=cut) || f[0]; return last.followers - base.followers; }
+function nextRun(){ const [h,m] = (meta().post_time_utc||"13:00").split(":").map(Number); const d=new Date(); d.setUTCHours(h,m,0,0); if(d<=new Date()) d.setUTCDate(d.getUTCDate()+1); return d; }
+function fmtForDate(d){ const wd=(d.getUTCDay()+6)%7; return (meta().schedule||{})[wd]; }
+function countdown(d){ const m=Math.max(0,Math.round((d-new Date())/6e4)); return m>=60 ? `${Math.floor(m/60)} h ${m%60} min` : `${m} min`; }
+function lastRun(type){ return (S.runs||[]).filter(r=>r.type===type).slice(-1)[0]; }
+function monthCost(){ const ym=new Date().toISOString().slice(0,7); return sum((S.runs||[]).filter(r=>r.type==="generate" && (r.at||"").startsWith(ym)).map(r=>r.cost_usd||0)); }
+function wfStatus(name){ const w=GH.workflows.find(x=>x.name===name); return w && w.runs[0] ? w.runs[0] : null; }
+
+/* ---------- charts (inline SVG) ---------- */
+function barChart(items, {h=170, w=720, fmt=v=>num(v)} = {}){
+  if(!items.length) return `<div class="empty">No data yet</div>`;
+  const max = Math.max(1, ...items.map(i=>i.v)), bw = Math.max(6, Math.min(34, (w-40)/items.length-4)), step=(w-40)/items.length;
+  let g = `<svg viewBox="0 0 ${w} ${h+34}" width="100%" role="img">`;
+  for(let k=0;k<=3;k++){ const y = 8 + (h-8)*(1-k/3); g += `<line x1="34" x2="${w}" y1="${y}" y2="${y}" stroke="#242a3a"/><text x="30" y="${y+4}" text-anchor="end">${fmt(max*k/3)}</text>`; }
+  items.forEach((it,i)=>{ const bh = (h-8)*it.v/max, x = 40+i*step; g += `<rect x="${x}" y="${8+(h-8)-bh}" width="${bw}" height="${Math.max(1,bh)}" rx="3" fill="${it.c||'var(--accent)'}"><title>${esc(it.t||"")}</title></rect>`;
+    if(items.length<=16 || i%Math.ceil(items.length/12)===0) g += `<text x="${x+bw/2}" y="${h+22}" text-anchor="middle">${esc(it.l||"")}</text>`; });
+  return g + "</svg>";
+}
+function lineChart(pts, {h=150, w=720, c="var(--accent)"} = {}){
+  if(pts.length<2) return `<div class="empty">Needs 2+ days of data</div>`;
+  const ys = pts.map(p=>p.v), min=Math.min(...ys), max=Math.max(...ys), span=(max-min)||1, sx=i=>40+(w-60)*i/(pts.length-1), sy=v=>12+(h-20)*(1-(v-min)/span);
+  const d = pts.map((p,i)=>`${i?"L":"M"}${sx(i).toFixed(1)},${sy(p.v).toFixed(1)}`).join(" ");
+  let g = `<svg viewBox="0 0 ${w} ${h+26}" width="100%"><path d="${d} L${sx(pts.length-1)},${h} L40,${h} Z" fill="${c}" opacity=".12"/><path d="${d}" fill="none" stroke="${c}" stroke-width="2.5"/>`;
+  g += `<text x="34" y="${sy(max)+4}" text-anchor="end">${num(max)}</text><text x="34" y="${sy(min)+4}" text-anchor="end">${num(min)}</text>`;
+  [0,Math.floor((pts.length-1)/2),pts.length-1].forEach(i=>{ g += `<text x="${sx(i)}" y="${h+20}" text-anchor="middle">${esc(pts[i].l)}</text>`; });
+  return g + "</svg>";
+}
+function leaderboard(rows, color){
+  if(!rows.length) return `<div class="empty">Not enough data yet</div>`;
+  const max = Math.max(...rows.map(r=>r.v), 0.0001);
+  return rows.map(r=>`<div class="lb"><div>${esc(r.l)} <span style="color:var(--dim)">· ${r.n}</span></div><div class="bar"><i style="width:${r.v/max*100}%;background:${r.c||color}"></i></div><div class="v">${pct(r.v,2)}</div></div>`).join("");
+}
+function groupRate(key){
+  const g = {}; for(const p of S.posted||[]){ const r=rate(p); if(r==null) continue; (g[p[key]||"?"] ||= []).push(r); }
+  return Object.entries(g).map(([k,v])=>({k, n:v.length, v:avg(v)})).sort((a,b)=>b.v-a.v);
+}
+
+/* ---------- views ---------- */
+function alerts(){
+  const out=[]; const m=meta();
+  if(DEMO) out.push(`<div class="banner info"><b>Demo data.</b> This is sample data so you can see the dashboard filled in. Open without <code>?demo</code> for live data.</div>`);
+  if(!DEMO && m.posting_enabled===false) out.push(`<div class="banner warn"><b>Posting is OFF.</b> Runs are dry runs: posts are written and rendered but not published. Turn on by setting the repo variable <code>POSTING_ENABLED</code> to <code>true</code> (<a href="https://github.com/${REPO}/settings/variables/actions" target="_blank">Settings → Variables</a>).</div>`);
+  if(GH.issues.length) out.push(`<div class="banner bad"><b>${GH.issues.length} open alert${GH.issues.length>1?"s":""}:</b> ${GH.issues.map(i=>`<a href="${esc(i.url)}" target="_blank">${esc(i.title)}</a>`).join(" · ")}</div>`);
+  if(GH.error) out.push(`<div class="banner warn">${esc(GH.error)}. Workflow status is hidden; the rest of the page still works.</div>`);
+  if(!DEMO && m.updated_at && Date.now()-new Date(m.updated_at) > 3*864e5) out.push(`<div class="banner warn"><b>Data looks stale</b>: last update ${ago(m.updated_at)}. Check the <a href="https://github.com/${REPO}/actions" target="_blank">Actions tab</a>.</div>`);
+  if((S.failures||0)>=2) out.push(`<div class="banner bad"><b>${S.failures} failed runs in a row.</b> See the Agents tab for rejection reasons.</div>`);
+  return out.join("");
+}
+
+function postCard(p, pending=false){
+  const t = asset(p.thumb), m = p.metrics||{}, r = rate(p);
+  const img = t ? `<img loading="lazy" src="${esc(t)}" alt="" onerror="this.remove()">` : "";
+  return `<div class="card post" data-dir="${esc(p.dir)}">
+    <div class="thumb"><div class="ph"><small>${esc((FMT_LABEL[p.format]||p.format).toUpperCase())}</small>${esc(p.hook)}</div>${img}
+      <span class="tag" style="color:${FMT_COLOR[p.format]||'var(--mute)'}">${esc(FMT_LABEL[p.format]||p.format)}</span>
+      <span class="tag r" style="color:${DESIGN_COLOR[p.design]||'var(--mute)'}">${esc(p.design||"")}</span></div>
+    <div class="pbody"><div class="hook">${esc(p.hook)}</div>
+      <div class="meta"><span>${pending?"Waiting to post":dayOnly(p.posted_at)}</span><span>${esc(p.source_name||"")}</span></div>
+      ${pending ? `<div class="meta"><span>${stat("info","pending")}</span></div>` :
+      `<div class="mrow"><div><b>${num(m.reach)}</b><span>reach</span></div><div><b>${num(m.saved)}</b><span>saves</span></div><div><b>${num(m.shares)}</b><span>shares</span></div><div><b>${r==null?"–":pct(r)}</b><span>rate</span></div></div>`}
+    </div></div>`;
+}
+
+function viewOverview(){
+  const ps = posted(), f = followersNow(), d = followersDelta(), withM = ps.filter(p=>p.metrics&&p.metrics.reach);
+  const nr = nextRun(), nf = fmtForDate(nr), pend = S.pending;
+  const kp = [
+    ["Followers", f ? num(f.followers) : "–", d==null ? "no history yet" : `<span class="${d>=0?"up":"down"}">${d>=0?"▲":"▼"} ${Math.abs(d)}</span> last 30 days`],
+    ["Posts published", num(ps.length), pend ? "1 waiting to post" : "none waiting"],
+    ["Avg reach / post", withM.length ? num(Math.round(avg(withM.map(p=>p.metrics.reach)))) : "–", `${withM.length} posts measured`],
+    ["Save + share rate", withM.length ? pct(avg(withM.map(rate)),2) : "–", "(saves+shares) / reach"],
+    ["Next post", `${DAYS[(nr.getUTCDay()+6)%7]} ${nr.toLocaleTimeString(undefined,{hour:"2-digit",minute:"2-digit"})}`, `${FMT_LABEL[nf]||"?"} · in ${countdown(nr)}`],
+    ["Writer cost (month)", "$"+monthCost().toFixed(2), "Claude API estimate"],
+  ].map(([l,v,s])=>`<div class="card kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join("");
+  const fl = (S.followers||[]).map(r=>({v:r.followers, l:dayOnly(r.date)}));
+  const latest = ps.slice(0,4).map(p=>postCard(p)).join("");
+  return `${alerts()}<div class="grid kpis">${kp}</div>
+  <div class="grid two" style="margin-top:14px">
+    <div class="card"><h2 style="margin-top:0">Followers</h2>${lineChart(fl)}</div>
+    <div class="card"><h2 style="margin-top:0">Reach per post</h2>${barChart(ps.slice(0,20).reverse().filter(p=>p.metrics).map(p=>({v:p.metrics.reach||0,l:dayOnly(p.posted_at).replace(/\s/g,""),c:DESIGN_COLOR[p.design],t:p.hook})))}
+      <div class="legend">${Object.keys(DESIGN_NAME).map(k=>`<span><i style="background:${DESIGN_COLOR[k]}"></i>${DESIGN_NAME[k]}</span>`).join("")}</div></div>
+  </div>
+  <h2>${pend?"Up next":"Up next (nothing generated yet)"}</h2>
+  ${pend ? `<div class="grid posts" style="grid-template-columns:260px 1fr"><div>${postCard(pend,true)}</div><div class="card">
+    <div class="kv"><dt>Format</dt><dd>${fmtTag(pend.format)}</dd><dt>Design</dt><dd>${esc(DESIGN_NAME[pend.design]||pend.design)}</dd><dt>Source</dt><dd>${pend.url?`<a href="${esc(pend.url)}" target="_blank">${esc(pend.source_name||pend.url)}</a>`:"Theme list"}</dd>
+    <dt>Hook score</dt><dd>${pend.hook_score??"–"}/5 · ${esc(pend.hook_style||"")}</dd><dt>Written</dt><dd>${when(pend.created_at)}</dd>
+    <dt>Goes out</dt><dd>${meta().posting_enabled ? "at the next scheduled run" : "<b>never while posting is OFF</b> (dropped as stale after 30 h)"}</dd></div>
+    <h2 style="margin-top:14px">Caption</h2><pre class="cap">${esc(pend.caption||"")}</pre></div></div>` : `<div class="empty">The next run writes it. Trigger one now from <a href="https://github.com/${REPO}/actions/workflows/post.yml" target="_blank">Actions → Daily post → Run workflow</a>.</div>`}
+  <h2>Latest posts</h2>${latest ? `<div class="grid posts">${latest}</div>` : `<div class="empty">No posts published yet.</div>`}`;
+}
+
+function viewPosts(){
+  let ps = posted();
+  if(FILTER.fmt!=="all") ps = ps.filter(p=>p.format===FILTER.fmt);
+  if(FILTER.design!=="all") ps = ps.filter(p=>p.design===FILTER.design);
+  const key = {new:p=>p.posted_at, reach:p=>p.metrics?.reach??-1, saves:p=>p.metrics?.saved??-1, rate:p=>rate(p)??-1}[FILTER.sort];
+  ps.sort((a,b)=> FILTER.sort==="new" ? key(b).localeCompare(key(a)) : key(b)-key(a));
+  const opt = (v,cur,l)=>`<option value="${v}" ${v===cur?"selected":""}>${l}</option>`;
+  return `${alerts()}<div class="filters">
+    <select id="f-fmt">${opt("all",FILTER.fmt,"All formats")}${Object.keys(FMT_LABEL).map(k=>opt(k,FILTER.fmt,FMT_LABEL[k])).join("")}</select>
+    <select id="f-design">${opt("all",FILTER.design,"All designs")}${Object.keys(DESIGN_NAME).map(k=>opt(k,FILTER.design,DESIGN_NAME[k])).join("")}</select>
+    <select id="f-sort">${opt("new",FILTER.sort,"Newest")}${opt("reach",FILTER.sort,"Most reach")}${opt("saves",FILTER.sort,"Most saves")}${opt("rate",FILTER.sort,"Best save+share rate")}</select>
+    <span style="color:var(--mute)">${ps.length} post${ps.length===1?"":"s"}</span></div>
+    ${ps.length ? `<div class="grid posts">${ps.map(p=>postCard(p)).join("")}</div>` : `<div class="empty">No posts match. ${S.posted.length?"":"Nothing has been published yet."}</div>`}`;
+}
+
+function viewSchedule(){
+  const today = new Date(); today.setUTCHours(0,0,0,0);
+  const nr = nextRun(), cells = []; const byDay = {}; for(const p of S.posted||[]) byDay[p.posted_at.slice(0,10)] = p;
+  for(let i=-6;i<=14;i++){
+    const d = new Date(today.getTime()+i*864e5), key = d.toISOString().slice(0,10), fm = fmtForDate(d), isToday = i===0, past = i<0, p = byDay[key];
+    let sub;
+    if(p) sub = `${stat("ok","posted")}<div class="sub">${esc(p.hook)}</div>`;
+    else if(isToday && S.pending) sub = `${meta().posting_enabled ? stat("info","queued") : stat("warn","dry run")}<div class="sub">${esc(S.pending.hook)}</div>`;
+    else if(past) sub = stat("mute","no post");
+    else sub = stat("mute","scheduled");
+    cells.push(`<div class="day ${isToday?"today":""} ${past?"past":""}"><div class="dn">${DAYS[(d.getUTCDay()+6)%7].toUpperCase()}</div><div class="dd">${d.toLocaleDateString(undefined,{month:"short",day:"numeric",timeZone:"UTC"})}</div>
+      <div class="fm" style="color:${FMT_COLOR[fm]}">${esc(FMT_LABEL[fm]||fm||"–")}</div>${sub}</div>`);
+  }
+  const wk = DAYS.map((n,i)=>`<tr><td>${n}</td><td>${fmtTag(meta().schedule?.[i])}</td></tr>`).join("");
+  return `${alerts()}<div class="grid two"><div class="card"><div class="kv"><dt>Daily run</dt><dd>${meta().post_time_utc||"13:00"} UTC = ${nr.toLocaleTimeString(undefined,{hour:"2-digit",minute:"2-digit"})} your time</dd>
+    <dt>Next run</dt><dd>${nr.toLocaleString()} (in ${countdown(nr)})</dd><dt>Next format</dt><dd>${fmtTag(fmtForDate(nr))}</dd>
+    <dt>Posting</dt><dd>${meta().posting_enabled ? stat("ok","ON") : stat("warn","OFF · dry runs")}</dd>
+    <dt>Weekly insights</dt><dd>Mondays 06:00 UTC</dd><dt>Token check</dt><dd>Wednesdays 05:00 UTC</dd></div>
+    <p style="color:var(--mute);margin-top:12px;font-size:12px">GitHub may start scheduled runs a few minutes late. Change times in <code>.github/workflows/*.yml</code>, formats in <code>src/pipeline/config.py</code>.</p></div>
+    <div class="card"><h2 style="margin-top:0">Weekly rhythm</h2><table>${wk}</table></div></div>
+    <h2>Calendar (last 6 days → next 14)</h2><div class="sched">${cells.join("")}</div>
+    <p style="margin-top:14px"><a class="btn" href="https://github.com/${REPO}/actions/workflows/post.yml" target="_blank">Run a post now ↗</a></p>`;
+}
+
+function viewInsights(){
+  const ps = posted().filter(p=>p.metrics&&p.metrics.reach);
+  const d = groupRate("design").map(r=>({l:DESIGN_NAME[r.k]||r.k,n:r.n,v:r.v,c:DESIGN_COLOR[r.k]}));
+  const f = groupRate("format").map(r=>({l:FMT_LABEL[r.k]||r.k,n:r.n,v:r.v,c:FMT_COLOR[r.k]}));
+  const h = groupRate("hook_style").map(r=>({l:r.k,n:r.n,v:r.v}));
+  const best = ps.slice().sort((a,b)=>(rate(b)||0)-(rate(a)||0))[0];
+  const tot = k => sum(ps.map(p=>p.metrics[k]||0));
+  const stats = (S.meta?.designs||[]).map(k=>({k,n:(S.posted||[]).filter(p=>p.design===k).length}));
+  return `${alerts()}<div class="grid kpis"><div class="card kpi"><div class="l">Total reach</div><div class="v">${num(tot("reach"))}</div></div>
+    <div class="card kpi"><div class="l">Saves</div><div class="v">${num(tot("saved"))}</div></div><div class="card kpi"><div class="l">Shares</div><div class="v">${num(tot("shares"))}</div></div>
+    <div class="card kpi"><div class="l">Likes</div><div class="v">${num(tot("likes"))}</div></div><div class="card kpi"><div class="l">Comments</div><div class="v">${num(tot("comments"))}</div></div></div>
+    <div class="grid two" style="margin-top:14px"><div class="card"><h2 style="margin-top:0">Save + share rate by post</h2>${barChart(ps.slice(0,24).reverse().map(p=>({v:rate(p)*100,l:dayOnly(p.posted_at).replace(/\s/g,""),c:DESIGN_COLOR[p.design],t:p.hook})),{fmt:v=>v.toFixed(1)+"%"})}</div>
+    <div class="card"><h2 style="margin-top:0">Saves per post</h2>${barChart(ps.slice(0,24).reverse().map(p=>({v:p.metrics.saved||0,l:dayOnly(p.posted_at).replace(/\s/g,""),c:FMT_COLOR[p.format],t:p.hook})))}</div></div>
+    <div class="grid three" style="margin-top:14px"><div class="card"><h2 style="margin-top:0">Design (A/B)</h2>${leaderboard(d)}<p style="color:var(--mute);font-size:12px;margin-top:10px">Round-robin until each design has 3 posts, then the leader gets ~80% of posts. ${stats.map(s=>`${s.k}: ${s.n}`).join(" · ")}</p></div>
+    <div class="card"><h2 style="margin-top:0">Format</h2>${leaderboard(f)}</div><div class="card"><h2 style="margin-top:0">Hook style</h2>${leaderboard(h,"var(--accent)")}</div></div>
+    ${best ? `<h2>Best post so far</h2><div class="grid posts" style="grid-template-columns:260px 1fr"><div>${postCard(best)}</div><div class="card"><div class="kv"><dt>Hook</dt><dd>${esc(best.hook)}</dd><dt>Design</dt><dd>${esc(DESIGN_NAME[best.design]||best.design)}</dd><dt>Hook style</dt><dd>${esc(best.hook_style)}</dd><dt>Save+share rate</dt><dd>${pct(rate(best),2)}</dd></div></div></div>` : ""}
+    <h2>All posts</h2><div class="card"><table><tr><th>Date</th><th>Hook</th><th>Format</th><th>Design</th><th class="num">Reach</th><th class="num">Saves</th><th class="num">Shares</th><th class="num">Likes</th><th class="num">Comments</th><th class="num">Rate</th></tr>
+    ${posted().map(p=>{const m=p.metrics||{};return `<tr class="open" data-dir="${esc(p.dir)}" style="cursor:pointer"><td>${dayOnly(p.posted_at)}</td><td>${esc(p.hook)}</td><td>${fmtTag(p.format)}</td><td>${esc(p.design)}</td><td class="num">${num(m.reach)}</td><td class="num">${num(m.saved)}</td><td class="num">${num(m.shares)}</td><td class="num">${num(m.likes)}</td><td class="num">${num(m.comments)}</td><td class="num">${pct(rate(p),2)}</td></tr>`}).join("") || `<tr><td colspan="10" style="color:var(--mute)">No posts yet. Metrics appear about a day after posting and refresh every Monday.</td></tr>`}</table></div>`;
+}
+
+function stage(n, title, desc, status, extra){
+  const c = {ok:"ok",warn:"warn",bad:"bad",idle:"mute"}[status]||"mute";
+  return `<div class="stage"><div class="n">${n}</div><div class="t">${title} ${stat(c,{ok:"ok",warn:"check",bad:"failed",idle:"idle"}[status])}</div><div class="d">${desc}</div><div class="x">${extra}</div></div>`;
+}
+function viewAgents(){
+  const g = lastRun("generate"), pub = lastRun("publish"), ins = lastRun("insights"), m = meta();
+  const srcs = g?.sources ? Object.entries(g.sources).map(([k,v])=>`${esc(k)} ${v}`).join(" · ") : "–";
+  const att = g?.attempts || [], rejected = att.filter(a=>a.length).length;
+  const gst = g ? (g.status==="generated"||g.status==="kept_pending" ? "ok" : g.status==="skipped" ? "warn" : "bad") : "idle";
+  const flow = `<div class="flow">
+    ${stage("1","Collect","Hacker News, GitHub, Hugging Face, RSS", g?.sources ? (Object.keys(g.sources).length>=3?"ok":"warn") : "idle", srcs)}
+    ${stage("2","Rank","Dedupe, then "+esc(m.models?.ranker||"Haiku")+" picks the best", g?.item?"ok":(g?"warn":"idle"), g?.item ? `Picked: ${esc(g.item.title)}<br>${g.candidates??"?"} candidates` : "–")}
+    ${stage("3","Write",esc(m.models?.writer||"Sonnet")+" · effort "+esc(m.models?.effort||"?"), g?.tokens?.output ? "ok" : (g?"idle":"idle"), g?.tokens ? `${num(g.tokens.input)} in / ${num(g.tokens.output)} out<br>≈ $${(g.cost_usd||0).toFixed(3)}` : "–")}
+    ${stage("4","Validate","Hooks, limits, grounding, reading level", g ? (g.status==="rejected" ? "bad" : (rejected ? "warn":"ok")) : "idle", g ? (att.length ? `${att.length} attempt${att.length>1?"s":""}, ${rejected} rejected` : "–") : "–")}
+    ${stage("5","Render","Headless Chrome, 8 slides, 1080×1350", gst==="ok"?"ok":"idle", g?.dir ? esc(g.dir) : "–")}
+    ${stage("6","Publish","Instagram Graph API", pub ? (pub.status==="published"?"ok":pub.status==="dry_run"?"warn":"bad") : "idle", pub ? `${statusChip(pub.status)} ${pub.permalink?`<a href="${esc(pub.permalink)}" target="_blank">open</a>`:""}<br>${ago(pub.at)}` : "–")}
+  </div>`;
+  const wf = n => { const r = wfStatus(n); return r ? `${statusChip(r.status)} <span style="color:var(--mute)">${ago(r.at)}</span>` : stat("mute","no runs"); };
+  const agents = [
+    ["Collector","Pulls fresh AI items from 4 source groups; a dead source never stops the run.","Daily post",`Last: ${srcs}`],
+    ["Ranker","Removes duplicates and already-posted items, then asks "+(m.models?.ranker||"Haiku")+" to pick the most useful one.","Daily post",`Candidates: ${g?.candidates??"–"}`],
+    ["Writer","Writes 5 hooks + 7 slides from the fetched source text only (no memory facts).","Daily post",`Model: ${m.models?.writer||"–"}`],
+    ["Validator","Checks hooks, slide plan, character limits, banned phrases, numbers vs source, grade ≤ "+(m.limits?.max_grade??8.5)+", text fit.","Daily post",`Rejected attempts (last run): ${rejected}`],
+    ["Renderer","Draws slides with headless Chrome, rotates 4 designs, saves JPEGs for Instagram.","Daily post",`Design: ${g?.design||"–"}`],
+    ["Publisher","Hosts images on the media branch, posts the carousel, resumes safely if interrupted.","Daily post",`Posting: ${m.posting_enabled?"ON":"OFF (dry run)"}`],
+    ["Insights","Pulls reach, saves, shares weekly; picks the winning design and hook style.","Weekly insights",`Last: ${ins?ago(ins.at):"never"}`],
+    ["Token guard","Checks the Instagram token every week and opens an alert if it breaks.","Token check",""],
+  ].map(([n,role,w,ex])=>`<div class="card agent"><h3>${n}</h3><div class="role">${role}</div><div class="row"><span>Workflow</span><b>${esc(w)}</b></div><div class="row"><span>Last run</span><b>${wf(w)}</b></div>${ex?`<div class="row"><span>Detail</span><b>${ex}</b></div>`:""}</div>`).join("");
+  const wfRows = GH.workflows.flatMap(w=>w.runs.slice(0,6).map(r=>({w:w.name,...r}))).sort((a,b)=>b.at.localeCompare(a.at)).slice(0,14).map(r=>
+    `<tr><td>${esc(r.w)}</td><td>${statusChip(r.status)}</td><td>${esc(r.event)}</td><td>${when(r.at)}</td><td class="num">${r.secs}s</td><td><a href="${esc(r.url)}" target="_blank">log ↗</a></td></tr>`).join("");
+  const runs = (S.runs||[]).slice().reverse().slice(0,25).map(r=>`<tr><td>${when(r.at)}</td><td>${esc(r.type)}</td><td>${statusChip(r.status)}</td><td>${r.format?fmtTag(r.format):""}</td>
+    <td>${esc(r.item?.title||r.hook||r.reason||"")}${(r.attempts||[]).some(a=>a.length)?`<details><summary>${r.attempts.filter(a=>a.length).length} rejected attempt(s)</summary>${r.attempts.filter(a=>a.length).map(a=>`<div style="color:var(--mute);font-size:12px;margin:4px 0">${a.map(esc).join("<br>")}</div>`).join("")}</details>`:""}${r.error?`<div style="color:var(--bad);font-size:12px">${esc(r.error)}</div>`:""}</td>
+    <td class="num">${r.tokens?num((r.tokens.input||0)+(r.tokens.output||0)):""}</td><td class="num">${r.cost_usd!=null?"$"+r.cost_usd.toFixed(3):""}</td></tr>`).join("");
+  return `${alerts()}<h2>Pipeline · last run ${g?ago(g.at):"never"}</h2>${flow}
+    <h2>Agents</h2><div class="grid kpis" style="grid-template-columns:repeat(auto-fill,minmax(270px,1fr))">${agents}</div>
+    <h2>GitHub Actions</h2><div class="card">${wfRows?`<table><tr><th>Workflow</th><th>Result</th><th>Trigger</th><th>Started</th><th class="num">Took</th><th></th></tr>${wfRows}</table>`:`<div class="empty">${esc(GH.error||"No runs found")}</div>`}
+      <p style="margin-top:10px"><a href="https://github.com/${REPO}/actions" target="_blank">All runs ↗</a></p></div>
+    <h2>Run history · this month ≈ $${monthCost().toFixed(2)}</h2><div class="card"><table><tr><th>When</th><th>Job</th><th>Result</th><th>Format</th><th>Item / reason</th><th class="num">Tokens</th><th class="num">Cost</th></tr>${runs||`<tr><td colspan="7" style="color:var(--mute)">No runs recorded yet.</td></tr>`}</table></div>
+    <h2>Configuration</h2><div class="card"><div class="kv"><dt>Repository</dt><dd><a href="https://github.com/${REPO}" target="_blank">${REPO}</a></dd><dt>Ranker model</dt><dd>${esc(m.models?.ranker)}</dd><dt>Writer model</dt><dd>${esc(m.models?.writer)} (effort ${esc(m.models?.effort)})</dd>
+    <dt>Designs</dt><dd>${(m.designs||[]).map(esc).join(", ")}${m.default_design?` · forced: ${esc(m.default_design)}`:" · A/B rotation"}</dd><dt>Dedupe window</dt><dd>${m.limits?.dedupe_days} days</dd><dt>Secrets</dt><dd><a href="https://github.com/${REPO}/settings/secrets/actions" target="_blank">ANTHROPIC_API_KEY, IG_ACCESS_TOKEN, IG_USER_ID ↗</a></dd>
+    <dt>Instagram</dt><dd><a href="https://www.instagram.com/${(m.handle||"@goranai.daily").replace("@","")}/" target="_blank">${esc(m.handle||"@goranai.daily")} ↗</a></dd></div></div>`;
+}
+
+/* ---------- modal ---------- */
+function openPost(dir){
+  const all = [...(S.posted||[]), ...(S.pending ? [S.pending] : [])], p = all.find(x=>x.dir===dir); if(!p) return;
+  const m = p.metrics||{}, prev = asset(p.preview);
+  $("#sheet").innerHTML = `<button class="x-btn" id="close">Close ✕</button>
+    <div style="font-size:12px;letter-spacing:.1em;font-weight:800">${fmtTag(p.format)} · <span style="color:${DESIGN_COLOR[p.design]}">${esc(DESIGN_NAME[p.design]||p.design)}</span></div>
+    <h1 style="font-size:26px;margin:6px 0 4px;max-width:85%">${esc(p.hook)}</h1>
+    <div style="color:var(--mute)">${p.posted_at?`Posted ${when(p.posted_at)}`:"Not posted yet"} · hook score ${p.hook_score??"–"}/5 (${esc(p.hook_style||"")})</div>
+    ${prev ? `<img class="prev" src="${esc(prev)}" alt="all 8 slides" onerror="this.remove()">` : ""}
+    <div class="grid kpis" style="grid-template-columns:repeat(6,1fr)">${[["Reach",m.reach],["Saves",m.saved],["Shares",m.shares],["Likes",m.likes],["Comments",m.comments],["Views",m.views]].map(([l,v])=>`<div class="card kpi"><div class="l">${l}</div><div class="v" style="font-size:22px">${num(v)}</div></div>`).join("")}</div>
+    <div class="kv" style="margin-top:14px"><dt>Save+share rate</dt><dd>${pct(rate(p),2)}</dd><dt>Source</dt><dd>${p.url?`<a href="${esc(p.url)}" target="_blank">${esc(p.title||p.url)}</a> · ${esc(p.source_name||"")}`:esc(p.title||"")}</dd>
+    <dt>Instagram</dt><dd>${p.permalink?`<a href="${esc(p.permalink)}" target="_blank">${esc(p.permalink)}</a>`:"–"}</dd><dt>Metrics fetched</dt><dd>${m.fetched_at?when(m.fetched_at):"not yet (about a day after posting)"}</dd></div>
+    ${p.slide_titles?`<h2>Slides</h2><ol style="padding-left:20px;color:var(--mute)">${p.slide_titles.map(t=>`<li>${esc(t)}</li>`).join("")}</ol>`:""}
+    <h2>Caption <button class="btn" id="copy" style="margin-left:8px">Copy</button></h2><pre class="cap" id="capt">${esc(p.caption||"(not stored for older posts)")}</pre>`;
+  $("#modal").classList.add("on");
+  $("#close").onclick = () => $("#modal").classList.remove("on");
+  $("#copy").onclick = e => { navigator.clipboard.writeText(p.caption||""); e.target.textContent="Copied"; };
+}
+$("#modal").addEventListener("click", e => { if(e.target.id==="modal") $("#modal").classList.remove("on"); });
+document.addEventListener("keydown", e => { if(e.key==="Escape") $("#modal").classList.remove("on"); });
+
+/* ---------- shell ---------- */
+const TABS = [["overview","Overview"],["posts","Posts"],["schedule","Schedule"],["insights","Insights"],["agents","Agents & runs"]];
+const VIEWS = {overview:viewOverview, posts:viewPosts, schedule:viewSchedule, insights:viewInsights, agents:viewAgents};
+function render(){
+  if(!VIEWS[TAB]) TAB="overview";
+  $("#nav").innerHTML = TABS.map(([k,l])=>`<button class="${k===TAB?"on":""}" data-tab="${k}">${l}</button>`).join("");
+  const m = meta();
+  $("#pills").innerHTML = `${m.posting_enabled ? '<span class="pill ok"><i class="dot"></i>Posting ON</span>' : '<span class="pill warn"><i class="dot"></i>Posting OFF</span>'}
+    <span class="pill" title="${esc(m.updated_at||"")}">Updated ${ago(m.updated_at)}</span><button class="btn" id="refresh">↻</button>
+    <a class="pill" href="https://www.instagram.com/${(m.handle||"@goranai.daily").replace("@","")}/" target="_blank">${esc(m.handle||"@goranai.daily")} ↗</a>`;
+  $("#main").innerHTML = VIEWS[TAB]();
+  document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{TAB=b.dataset.tab; location.hash=TAB; render(); scrollTo(0,0);});
+  document.querySelectorAll("[data-dir]").forEach(c=>{ if(!c.dataset.tab) c.onclick=()=>openPost(c.dataset.dir); });
+  const bind = (id,k)=>{ const e=$(id); if(e) e.onchange=()=>{FILTER[k]=e.value; render();}; };
+  bind("#f-fmt","fmt"); bind("#f-design","design"); bind("#f-sort","sort");
+  $("#refresh").onclick = boot;
+}
+async function boot(){
+  try{ await load(); render(); }
+  catch(e){ $("#main").innerHTML = `<div class="banner bad"><div><b>Couldn't load the data.</b><br>${esc(e.message)}<br>
+    Expected <code>${esc(STATE_URL)}</code>. If the repo is new, run the <i>Daily post</i> workflow once so it creates <code>state/state.json</code>, or add <code>?demo</code> to the address to preview with sample data.</div></div>`; }
+}
+window.addEventListener("hashchange", () => { TAB = location.hash.slice(1) || "overview"; if(S) render(); });
+boot(); setInterval(() => { if(!$("#modal").classList.contains("on")) boot(); }, 300000);
+</script>
+</body>
+</html>

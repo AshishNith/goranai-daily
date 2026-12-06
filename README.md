@@ -46,6 +46,22 @@ python src/sample_carousels.py               # re-render the hand-made design sa
 
 Environment knobs: `DEFAULT_DESIGN=D_photo` (repo variable) turns A/B off; `MODEL_WRITER`, `MODEL_RANKER`, `WRITER_EFFORT`.
 
+## Dashboard
+
+`docs/index.html` is a static control room: overview, every post with its insights, the schedule,
+the agents and their latest runs. It has no build step and reads `state/state.json` from this repo plus the
+public GitHub API (workflow runs, open `automation` issues).
+
+```powershell
+python -m http.server 8765 -d docs           # then open http://localhost:8765/
+# http://localhost:8765/?demo                  fills the page with sample data (docs/demo_state.json)
+python src/make_demo.py                      # regenerate that sample data
+```
+
+Optional: `?repo=owner/name` and `?state=<url>` point it at another repo or state file.
+The page is only a viewer. It never holds a token, so it cannot post or change anything.
+Thumbnails and previews (`docs/thumbs`, `docs/previews`) are committed by the daily workflow.
+
 ## Files
 
 `src/run.py` CLI · `src/pipeline/` sources, rank, writer, validate, build, publish, insights, state ·

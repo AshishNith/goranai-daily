@@ -46,3 +46,14 @@ def make_preview(out_dir: Path, total: int, w: int = 360, h: int = 450) -> None:
 def save_post_json(post: dict, out_dir: Path) -> None:
     (out_dir / "post.json").write_text(json.dumps(post, indent=2, ensure_ascii=False), encoding="utf-8")
     (out_dir / "caption.txt").write_text(post["caption"], encoding="utf-8")
+
+
+def save_web_assets(out_dir: Path, name: str) -> tuple[str, str]:
+    """Small cover + contact sheet committed to docs/ so the dashboard can show every post forever."""
+    from . import config
+    thumbs, previews = config.ROOT / "docs" / "thumbs", config.ROOT / "docs" / "previews"
+    thumbs.mkdir(parents=True, exist_ok=True)
+    previews.mkdir(parents=True, exist_ok=True)
+    Image.open(out_dir / "slide_01.jpg").convert("RGB").resize((360, 450)).save(thumbs / f"{name}.jpg", quality=80)
+    Image.open(out_dir / "preview.jpg").convert("RGB").resize((1040, 650)).save(previews / f"{name}.jpg", quality=78)
+    return f"docs/thumbs/{name}.jpg", f"docs/previews/{name}.jpg"

@@ -1,0 +1,1907 @@
+{
+ "posted": [
+  {
+   "dir": "2026-11-13-google-ai-study-mode",
+   "format": "news",
+   "design": "D_photo",
+   "title": "Google AI study mode",
+   "url": "https://example.com/2026-11-13-google-ai-study-mode",
+   "source_name": "Google AI",
+   "hook": "Google ships free AI study tools.",
+   "hook_style": "specific",
+   "hook_score": 4,
+   "caption": "Google AI study mode: one-line takeaway.\n\nSave this for later.\n\nSource: example.com\n\n#AI #AITools #Tech",
+   "slide_titles": [
+    "Hook",
+    "The problem",
+    "What it is",
+    "Why it matters",
+    "How to use it",
+    "Verify it yourself",
+    "The catch",
+    "Recap"
+   ],
+   "posted_at": "2026-11-13T13:02:00+00:00",
+   "media_id": "10000000000000023",
+   "permalink": "https://www.instagram.com/p/demo23/",
+   "metrics": {
+    "reach": 350,
+    "saved": 8,
+    "shares": 3,
+    "likes": 24,
+    "comments": 5,
+    "views": 560,
+    "fetched_at": "2026-12-05T14:02:00+00:00"
+   }
+  },
+  {
+   "dir": "2026-11-14-ollama-ollama",
+   "format": "repo",
+   "design": "C_editorial",
+   "title": "ollama/ollama",
+   "url": "https://example.com/2026-11-14-ollama-ollama",
+   "source_name": "GitHub",
+   "hook": "1 command. Any laptop. Zero AI bills.",
+   "hook_style": "contrarian",
+   "hook_score": 4,
+   "caption": "ollama/ollama: one-line takeaway.\n\nSave this for later.\n\nSource: example.com\n\n#AI #AITools #Tech",
+   "slide_titles": [
+    "Hook",
+    "The problem",
+    "What it is",
+    "Why it matters",
+    "How to use it",
+    "Verify it yourself",
+    "The catch",
+    "Recap"
+   ],
+   "posted_at": "2026-11-14T13:02:00+00:00",
+   "media_id": "10000000000000022",
+   "permalink": "https://www.instagram.com/p/demo22/",
+   "metrics": {
+    "reach": 535,
+    "saved": 28,
+    "shares": 2,
+    "likes": 37,
+    "comments": 9,
+    "views": 856,
+    "fetched_at": "2026-12-05T15:02:00+00:00"
+   }
+  },
+  {
+   "dir": "2026-11-15-gemini-notebook",
+   "format": "tool",
+   "design": "B_neutral",
+   "title": "Gemini Notebook",
+   "url": "https://example.com/2026-11-15-gemini-notebook",
+   "source_name": "Product Hunt",
+   "hook": "Turn 1 PDF into audio, video or slides.",
+   "hook_style": "plain",
+   "hook_score": 5,
+   "caption": "Gemini Notebook: one-line takeaway.\n\nSave this for later.\n\nSource: example.com\n\n#AI #AITools #Tech",
+   "slide_titles": [
+    "Hook",
+    "The problem",
+    "What it is",
+    "Why it matters",
+    "How to use it",
+    "Verify it yourself",
+    "The catch",
+    "Recap"
+   ],
+   "posted_at": "2026-11-15T13:02:00+00:00",
+   "media_id": "10000000000000021",
+   "permalink": "https://www.instagram.com/p/demo21/",
+   "metrics": {
+    "reach": 496,
+    "saved": 12,
+    "shares": 4,
+    "likes": 34,
+    "comments": 2,
+    "views": 793,
+    "fetched_at": "2026-12-05T16:02:00+00:00"
+   }
+  },
+  {
+   "dir": "2026-11-16-ai-labelling-law-explained",
+   "format": "news",
+   "design": "A_neon",
+   "title": "AI labelling law explained",
+   "url": "https://example.com/2026-11-16-ai-labelling-law-explained",
+   "source_name": "Hacker News",
+   "hook": "New rules for AI labels start next year.",
+   "hook_style": "specific",
+   "hook_score": 5,
+   "caption": "AI labelling law explained: one-line takeaway.\n\nSave this for later.\n\nSource: example.com\n\n#AI #AITools #Tech",
+   "slide_titles": [
+    "Hook",
+    "The problem",
+    "What it is",
+    "Why it matters",
+    "How to use it",
+    "Verify it yourself",
+    "The catch",
+    "Recap"
+   ],
+   "posted_at": "2026-11-16T13:02:00+00:00",
+   "media_id": "10000000000000020",
+   "permalink": "https://www.instagram.com/p/demo20/",
+   "metrics": {
+    "reach": 416,
+    "saved": 10,
+    "shares": 3,
+    "likes": 29,
+    "comments": 7,
+    "views": 665,
+    "fetched_at": "2026-12-05T17:02:00+00:00"
+   }
+  },
+  {
+   "dir": "2026-11-17-acme-docs-qa",
+   "format": "repo",
+   "design": "D_photo",
+   "title": "acme/docs-qa",
+   "url": "https://example.com/2026-11-17-acme-docs-qa",
+   "source_name": "GitHub",
+   "hook": "The repo that turns docs into answers.",
+   "hook_style": "specific",
+   "hook_score": 5,
+   "caption": "acme/docs-qa: one-line takeaway.\n\nSave this for later.\n\nSource: example.com\n\n#AI #AITools #Tech",
+   "slide_titles": [
+    "Hook",
+    "The problem",
+    "What it is",
+    "Why it matters",
+    "How to use it",
+    "Verify it yourself",
+    "The catch",
+    "Recap"
+   ],
+   "posted_at": "2026-11-17T13:02:00+00:00",
+   "media_id": "10000000000000019",
+   "permalink": "https://www.instagram.com/p/demo19/",
+   "metrics": {
+    "reach": 693,
+    "saved": 26,
+    "shares": 8,
+    "likes": 48,
+    "comments": 7,
+    "views": 1108,
+    "fetched_at": "2026-12-05T18:02:00+00:00"
+   }
+  },
+  {
+   "dir": "2026-11-18-clipchat",
+   "format": "tool",
+   "design": "C_editorial",
+   "title": "ClipChat",
+   "url": "https://example.com/2026-11-18-clipchat",
+   "source_name": "Product Hunt",
+   "hook": "This free tool edits video by chatting.",
+   "hook_style": "plain",
+   "hook_score": 5,
+   "caption": "ClipChat: one-line takeaway.\n\nSave this for later.\n\nSource: example.com\n\n#AI #AITools #Tech",
+   "slide_titles": [
+    "Hook",
+    "The problem",
+    "What it is",
+    "Why it matters",
+    "How to use it",
+    "Verify it yourself",
+    "The catch",
+    "Recap"
+   ],
+   "posted_at": "2026-11-18T13:02:00+00:00",
+   "media_id": "10000000000000018",
+   "permalink": "https://www.instagram.com/p/demo18/",
+   "metrics": {
+    "reach": 792,
+    "saved": 34,
+    "shares": 8,
+    "likes": 55,
+    "comments": 5,
+    "views": 1267,
+    "fetched_at": "2026-12-05T19:02:00+00:00"
+   }
+  },
+  {
+   "dir": "2026-11-19-writing-emails-you-actually-se",
+   "format": "prompt_tips",
+   "design": "B_neutral",
+   "title": "writing emails you actually send",
+   "url": "https://example.com/2026-11-19-writing-emails-you-actually-se",
+   "source_name": "GoRan AI Daily",
+   "hook": "5 prompt tricks. 0 tools. Better answers.",
+   "hook_style": "plain",
+   "hook_score": 5,
+   "caption": "writing emails you actually send: one-line takeaway.\n\nSave this for later.\n\nSource: example.com\n\n#AI #AITools #Tech",
+   "slide_titles": [
+    "Hook",
+    "The problem",
+    "What it is",
+    "Why it matters",
+    "How to use it",
+    "Verify it yourself",
+    "The catch",
+    "Recap"
+   ],
+   "posted_at": "2026-11-19T13:02:00+00:00",
+   "media_id": "10000000000000017",
+   "permalink": "https://www.instagram.com/p/demo17/",
+   "metrics": {
+    "reach": 611,
+    "saved": 16,
+    "shares": 2,
+    "likes": 42,
+    "comments": 4,
+    "views": 977,
+    "fetched_at": "2026-12-05T20:02:00+00:00"
+   }
+  },
+  {
+   "dir": "2026-11-20-google-ai-study-mode",
+   "format": "news",
+   "design": "A_neon",
+   "title": "Google AI study mode",
+   "url": "https://example.com/2026-11-20-google-ai-study-mode",
+   "source_name": "Google AI",
+   "hook": "Google ships free AI study tools.",
+   "hook_style": "plain",
+   "hook_score": 5,
+   "caption": "Google AI study mode: one-line takeaway.\n\nSave this for later.\n\nSource: example.com\n\n#AI #AITools #Tech",
+   "slide_titles": [
+    "Hook",
+    "The problem",
+    "What it is",
+    "Why it matters",
+    "How to use it",
+    "Verify it yourself",
+    "The catch",
+    "Recap"
+   ],
+   "posted_at": "2026-11-20T13:02:00+00:00",
+   "media_id": "10000000000000016",
+   "permalink": "https://www.instagram.com/p/demo16/",
+   "metrics": {
+    "reach": 428,
+    "saved": 5,
+    "shares": 1,
+    "likes": 29,
+    "comments": 2,
+    "views": 684,
+    "fetched_at": "2026-12-05T21:02:00+00:00"
+   }
+  },
+  {
+   "dir": "2026-11-21-demo-offline-notes",
+   "format": "repo",
+   "design": "D_photo",
+   "title": "demo/offline-notes",
+   "url": "https://example.com/2026-11-21-demo-offline-notes",
+   "source_name": "GitHub",
+   "hook": "12K stars in a week: an offline notetaker.",
+   "hook_style": "specific",
+   "hook_score": 5,
+   "caption": "demo/offline-notes: one-line takeaway.\n\nSave this for later.\n\nSource: example.com\n\n#AI #AITools #Tech",
+   "slide_titles": [
+    "Hook",
+    "The problem",
+    "What it is",
+    "Why it matters",
+    "How to use it",
+    "Verify it yourself",
+    "The catch",
+    "Recap"
+   ],
+   "posted_at": "2026-11-21T13:02:00+00:00",
+   "media_id": "10000000000000015",
+   "permalink": "https://www.instagram.com/p/demo15/",
+   "metrics": {
+    "reach": 1153,
+    "saved": 57,
+    "shares": 7,
+    "likes": 80,
+    "comments": 5,
+    "views": 1844,
+    "fetched_at": "2026-12-05T22:02:00+00:00"
+   }
+  },
+  {
+   "dir": "2026-11-22-gemini-notebook",
+   "format": "tool",
+   "design": "C_editorial",
+   "title": "Gemini Notebook",
+   "url": "https://example.com/2026-11-22-gemini-notebook",
+   "source_name": "Product Hunt",
+   "hook": "Turn 1 PDF into audio, video or slides.",
+   "hook_style": "specific",
+   "hook_score": 4,
+   "caption": "Gemini Notebook: one-line takeaway.\n\nSave this for later.\n\nSource: example.com\n\n#AI #AITools #Tech",
+   "slide_titles": [
+    "Hook",
+    "The problem",
+    "What it is",
+    "Why it matters",
+    "How to use it",
+    "Verify it yourself",
+    "The catch",
+    "Recap"
+   ],
+   "posted_at": "2026-11-22T13:02:00+00:00",
+   "media_id": "10000000000000014",
+   "permalink": "https://www.instagram.com/p/demo14/",
+   "metrics": {
+    "reach": 1630,
+    "saved": 83,
+    "shares": 10,
+    "likes": 114,
+    "comments": 2,
+    "views": 2608,
+    "fetched_at": "2026-12-05T23:02:00+00:00"
+   }
+  },
+  {
+   "dir": "2026-11-23-ai-labelling-law-explained",
+   "format": "news",
+   "design": "B_neutral",
+   "title": "AI labelling law explained",
+   "url": "https://example.com/2026-11-23-ai-labelling-law-explained",
+   "source_name": "Hacker News",
+   "hook": "New rules for AI labels start next year.",
+   "hook_style": "contrarian",
+   "hook_score": 5,
+   "caption": "AI labelling law explained: one-line takeaway.\n\nSave this for later.\n\nSource: example.com\n\n#AI #AITools #Tech",
+   "slide_titles": [
+    "Hook",
+    "The problem",
+    "What it is",
+    "Why it matters",
+    "How to use it",
+    "Verify it yourself",
+    "The catch",
+    "Recap"
+   ],
+   "posted_at": "2026-11-23T13:02:00+00:00",
+   "media_id": "10000000000000013",
+   "permalink": "https://www.instagram.com/p/demo13/",
+   "metrics": {
+    "reach": 936,
+    "saved": 29,
+    "shares": 7,
+    "likes": 65,
+    "comments": 8,
+    "views": 1497,
+    "fetched_at": "2026-12-06T00:02:00+00:00"
+   }
+  },
+  {
+   "dir": "2026-11-24-acme-docs-qa",
+   "format": "repo",
+   "design": "D_photo",
+   "title": "acme/docs-qa",
+   "url": "https://example.com/2026-11-24-acme-docs-qa",
+   "source_name": "GitHub",
+   "hook": "The repo that turns docs into answers.",
+   "hook_style": "plain",
+   "hook_score": 4,
+   "caption": "acme/docs-qa: one-line takeaway.\n\nSave this for later.\n\nSource: example.com\n\n#AI #AITools #Tech",
+   "slide_titles": [
+    "Hook",
+    "The problem",
+    "What it is",
+    "Why it matters",
+    "How to use it",
+    "Verify it yourself",
+    "The catch",
+    "Recap"
+   ],
+   "posted_at": "2026-11-24T13:02:00+00:00",
+   "media_id": "10000000000000012",
+   "permalink": "https://www.instagram.com/p/demo12/",
+   "metrics": {
+    "reach": 863,
+    "saved": 22,
+    "shares": 3,
+    "likes": 60,
+    "comments": 9,
+    "views": 1380,
+    "fetched_at": "2026-12-06T01:02:00+00:00"
+   }
+  },
+  {
+   "dir": "2026-11-25-quicknotes-ai",
+   "format": "tool",
+   "design": "C_editorial",
+   "title": "QuickNotes AI",
+   "url": "https://example.com/2026-11-25-quicknotes-ai",
+   "source_name": "Hacker News",
+   "hook": "Meeting notes in 10 seconds, no sign-up.",
+   "hook_style": "plain",
+   "hook_score": 4,
+   "caption": "QuickNotes AI: one-line takeaway.\n\nSave this for later.\n\nSource: example.com\n\n#AI #AITools #Tech",
+   "slide_titles": [
+    "Hook",
+    "The problem",
+    "What it is",
+    "Why it matters",
+    "How to use it",
+    "Verify it yourself",
+    "The catch",
+    "Recap"
+   ],
+   "posted_at": "2026-11-25T13:02:00+00:00",
+   "media_id": "10000000000000011",
+   "permalink": "https://www.instagram.com/p/demo11/",
+   "metrics": {
+    "reach": 2649,
+    "saved": 109,
+    "shares": 21,
+    "likes": 185,
+    "comments": 7,
+    "views": 4238,
+    "fetched_at": "2026-12-06T02:02:00+00:00"
+   }
+  },
+  {
+   "dir": "2026-11-26-studying-for-an-exam",
+   "format": "prompt_tips",
+   "design": "C_editorial",
+   "title": "studying for an exam",
+   "url": "https://example.com/2026-11-26-studying-for-an-exam",
+   "source_name": "GoRan AI Daily",
+   "hook": "Your prompt is why AI sounds generic.",
+   "hook_style": "plain",
+   "hook_score": 5,
+   "caption": "studying for an exam: one-line takeaway.\n\nSave this for later.\n\nSource: example.com\n\n#AI #AITools #Tech",
+   "slide_titles": [
+    "Hook",
+    "The problem",
+    "What it is",
+    "Why it matters",
+    "How to use it",
+    "Verify it yourself",
+    "The catch",
+    "Recap"
+   ],
+   "posted_at": "2026-11-26T13:02:00+00:00",
+   "media_id": "10000000000000010",
+   "permalink": "https://www.instagram.com/p/demo10/",
+   "metrics": {
+    "reach": 2006,
+    "saved": 54,
+    "shares": 8,
+    "likes": 140,
+    "comments": 5,
+    "views": 3209,
+    "fetched_at": "2026-12-06T03:02:00+00:00"
+   }
+  },
+  {
+   "dir": "2026-11-27-google-ai-study-mode",
+   "format": "news",
+   "design": "C_editorial",
+   "title": "Google AI study mode",
+   "url": "https://example.com/2026-11-27-google-ai-study-mode",
+   "source_name": "Google AI",
+   "hook": "Google ships free AI study tools.",
+   "hook_style": "contrarian",
+   "hook_score": 5,
+   "caption": "Google AI study mode: one-line takeaway.\n\nSave this for later.\n\nSource: example.com\n\n#AI #AITools #Tech",
+   "slide_titles": [
+    "Hook",
+    "The problem",
+    "What it is",
+    "Why it matters",
+    "How to use it",
+    "Verify it yourself",
+    "The catch",
+    "Recap"
+   ],
+   "posted_at": "2026-11-27T13:02:00+00:00",
+   "media_id": "10000000000000009",
+   "permalink": "https://www.instagram.com/p/demo9/",
+   "metrics": {
+    "reach": 1541,
+    "saved": 46,
+    "shares": 16,
+    "likes": 107,
+    "comments": 8,
+    "views": 2465,
+    "fetched_at": "2026-12-06T04:02:00+00:00"
+   }
+  },
+  {
+   "dir": "2026-11-28-acme-docs-qa",
+   "format": "repo",
+   "design": "B_neutral",
+   "title": "acme/docs-qa",
+   "url": "https://example.com/2026-11-28-acme-docs-qa",
+   "source_name": "GitHub",
+   "hook": "The repo that turns docs into answers.",
+   "hook_style": "plain",
+   "hook_score": 5,
+   "caption": "acme/docs-qa: one-line takeaway.\n\nSave this for later.\n\nSource: example.com\n\n#AI #AITools #Tech",
+   "slide_titles": [
+    "Hook",
+    "The problem",
+    "What it is",
+    "Why it matters",
+    "How to use it",
+    "Verify it yourself",
+    "The catch",
+    "Recap"
+   ],
+   "posted_at": "2026-11-28T13:02:00+00:00",
+   "media_id": "10000000000000008",
+   "permalink": "https://www.instagram.com/p/demo8/",
+   "metrics": {
+    "reach": 1308,
+    "saved": 23,
+    "shares": 11,
+    "likes": 91,
+    "comments": 0,
+    "views": 2092,
+    "fetched_at": "2026-12-06T05:02:00+00:00"
+   }
+  },
+  {
+   "dir": "2026-11-29-quicknotes-ai",
+   "format": "tool",
+   "design": "C_editorial",
+   "title": "QuickNotes AI",
+   "url": "https://example.com/2026-11-29-quicknotes-ai",
+   "source_name": "Hacker News",
+   "hook": "Meeting notes in 10 seconds, no sign-up.",
+   "hook_style": "plain",
+   "hook_score": 4,
+   "caption": "QuickNotes AI: one-line takeaway.\n\nSave this for later.\n\nSource: example.com\n\n#AI #AITools #Tech",
+   "slide_titles": [
+    "Hook",
+    "The problem",
+    "What it is",
+    "Why it matters",
+    "How to use it",
+    "Verify it yourself",
+    "The catch",
+    "Recap"
+   ],
+   "posted_at": "2026-11-29T13:02:00+00:00",
+   "media_id": "10000000000000007",
+   "permalink": "https://www.instagram.com/p/demo7/",
+   "metrics": {
+    "reach": 3256,
+    "saved": 109,
+    "shares": 19,
+    "likes": 227,
+    "comments": 7,
+    "views": 5209,
+    "fetched_at": "2026-12-06T06:02:00+00:00"
+   }
+  },
+  {
+   "dir": "2026-11-30-ai-labelling-law-explained",
+   "format": "news",
+   "design": "C_editorial",
+   "title": "AI labelling law explained",
+   "url": "https://example.com/2026-11-30-ai-labelling-law-explained",
+   "source_name": "Hacker News",
+   "hook": "New rules for AI labels start next year.",
+   "hook_style": "specific",
+   "hook_score": 5,
+   "caption": "AI labelling law explained: one-line takeaway.\n\nSave this for later.\n\nSource: example.com\n\n#AI #AITools #Tech",
+   "slide_titles": [
+    "Hook",
+    "The problem",
+    "What it is",
+    "Why it matters",
+    "How to use it",
+    "Verify it yourself",
+    "The catch",
+    "Recap"
+   ],
+   "posted_at": "2026-11-30T13:02:00+00:00",
+   "media_id": "10000000000000006",
+   "permalink": "https://www.instagram.com/p/demo6/",
+   "metrics": {
+    "reach": 2449,
+    "saved": 78,
+    "shares": 18,
+    "likes": 171,
+    "comments": 3,
+    "views": 3918,
+    "fetched_at": "2026-12-06T07:02:00+00:00"
+   }
+  },
+  {
+   "dir": "2026-12-01-demo-tiny-agent",
+   "format": "repo",
+   "design": "C_editorial",
+   "title": "demo/tiny-agent",
+   "url": "https://example.com/2026-12-01-demo-tiny-agent",
+   "source_name": "GitHub",
+   "hook": "Build an AI agent in 40 lines.",
+   "hook_style": "contrarian",
+   "hook_score": 4,
+   "caption": "demo/tiny-agent: one-line takeaway.\n\nSave this for later.\n\nSource: example.com\n\n#AI #AITools #Tech",
+   "slide_titles": [
+    "Hook",
+    "The problem",
+    "What it is",
+    "Why it matters",
+    "How to use it",
+    "Verify it yourself",
+    "The catch",
+    "Recap"
+   ],
+   "posted_at": "2026-12-01T13:02:00+00:00",
+   "media_id": "10000000000000005",
+   "permalink": "https://www.instagram.com/p/demo5/",
+   "metrics": {
+    "reach": 2726,
+    "saved": 136,
+    "shares": 14,
+    "likes": 190,
+    "comments": 0,
+    "views": 4361,
+    "fetched_at": "2026-12-06T08:02:00+00:00"
+   }
+  },
+  {
+   "dir": "2026-12-02-clipchat",
+   "format": "tool",
+   "design": "C_editorial",
+   "title": "ClipChat",
+   "url": "https://example.com/2026-12-02-clipchat",
+   "source_name": "Product Hunt",
+   "hook": "This free tool edits video by chatting.",
+   "hook_style": "specific",
+   "hook_score": 5,
+   "caption": "ClipChat: one-line takeaway.\n\nSave this for later.\n\nSource: example.com\n\n#AI #AITools #Tech",
+   "slide_titles": [
+    "Hook",
+    "The problem",
+    "What it is",
+    "Why it matters",
+    "How to use it",
+    "Verify it yourself",
+    "The catch",
+    "Recap"
+   ],
+   "posted_at": "2026-12-02T13:02:00+00:00",
+   "media_id": "10000000000000004",
+   "permalink": "https://www.instagram.com/p/demo4/",
+   "metrics": {
+    "reach": 2887,
+    "saved": 93,
+    "shares": 11,
+    "likes": 202,
+    "comments": 1,
+    "views": 4619,
+    "fetched_at": "2026-12-06T09:02:00+00:00"
+   }
+  },
+  {
+   "dir": "2026-12-03-studying-for-an-exam",
+   "format": "prompt_tips",
+   "design": "C_editorial",
+   "title": "studying for an exam",
+   "url": "https://example.com/2026-12-03-studying-for-an-exam",
+   "source_name": "GoRan AI Daily",
+   "hook": "Your prompt is why AI sounds generic.",
+   "hook_style": "plain",
+   "hook_score": 5,
+   "caption": "studying for an exam: one-line takeaway.\n\nSave this for later.\n\nSource: example.com\n\n#AI #AITools #Tech",
+   "slide_titles": [
+    "Hook",
+    "The problem",
+    "What it is",
+    "Why it matters",
+    "How to use it",
+    "Verify it yourself",
+    "The catch",
+    "Recap"
+   ],
+   "posted_at": "2026-12-03T13:02:00+00:00",
+   "media_id": "10000000000000003",
+   "permalink": "https://www.instagram.com/p/demo3/",
+   "metrics": {
+    "reach": 2305,
+    "saved": 112,
+    "shares": 10,
+    "likes": 161,
+    "comments": 5,
+    "views": 3688,
+    "fetched_at": "2026-12-06T10:02:00+00:00"
+   }
+  },
+  {
+   "dir": "2026-12-04-open-model-tops-coding-benchma",
+   "format": "news",
+   "design": "C_editorial",
+   "title": "Open model tops coding benchmark",
+   "url": "https://example.com/2026-12-04-open-model-tops-coding-benchma",
+   "source_name": "Hacker News",
+   "hook": "A smaller model just beat a giant one.",
+   "hook_style": "contrarian",
+   "hook_score": 5,
+   "caption": "Open model tops coding benchmark: one-line takeaway.\n\nSave this for later.\n\nSource: example.com\n\n#AI #AITools #Tech",
+   "slide_titles": [
+    "Hook",
+    "The problem",
+    "What it is",
+    "Why it matters",
+    "How to use it",
+    "Verify it yourself",
+    "The catch",
+    "Recap"
+   ],
+   "posted_at": "2026-12-04T13:02:00+00:00",
+   "media_id": "10000000000000002",
+   "permalink": "https://www.instagram.com/p/demo2/",
+   "metrics": {
+    "reach": 2338,
+    "saved": 129,
+    "shares": 25,
+    "likes": 163,
+    "comments": 0,
+    "views": 3740,
+    "fetched_at": "2026-12-06T11:02:00+00:00"
+   }
+  },
+  {
+   "dir": "2026-12-05-demo-tiny-agent",
+   "format": "repo",
+   "design": "D_photo",
+   "title": "demo/tiny-agent",
+   "url": "https://example.com/2026-12-05-demo-tiny-agent",
+   "source_name": "GitHub",
+   "hook": "Build an AI agent in 40 lines.",
+   "hook_style": "specific",
+   "hook_score": 4,
+   "caption": "demo/tiny-agent: one-line takeaway.\n\nSave this for later.\n\nSource: example.com\n\n#AI #AITools #Tech",
+   "slide_titles": [
+    "Hook",
+    "The problem",
+    "What it is",
+    "Why it matters",
+    "How to use it",
+    "Verify it yourself",
+    "The catch",
+    "Recap"
+   ],
+   "posted_at": "2026-12-05T13:02:00+00:00",
+   "media_id": "10000000000000001",
+   "permalink": "https://www.instagram.com/p/demo1/",
+   "metrics": {}
+  }
+ ],
+ "pending": {
+  "dir": "2026-12-06-open-model-tops-coding",
+  "format": "tool",
+  "design": "C_editorial",
+  "title": "Open model tops coding benchmark",
+  "url": "https://example.com/open-model",
+  "source_name": "Hacker News",
+  "hook": "A smaller model just beat a giant one.",
+  "hook_style": "specific",
+  "hook_score": 5,
+  "caption": "A smaller open model beat a much bigger one on a coding test.\n\nSave this to try it later.\n\nSource: example.com/open-model\n\n#AI #AINews #Tech",
+  "slide_titles": [
+   "Hook",
+   "What happened",
+   "Why it matters",
+   "What changes",
+   "What to do",
+   "Verify it",
+   "The catch",
+   "Recap"
+  ],
+  "created_at": "2026-12-06T13:02:00+00:00"
+ },
+ "seen": {},
+ "failures": 0,
+ "runs": [
+  {
+   "type": "generate",
+   "at": "2026-11-13T13:02:00+00:00",
+   "status": "generated",
+   "format": "news",
+   "design": "D_photo",
+   "item": {
+    "title": "Google AI study mode",
+    "source": "Google AI",
+    "url": ""
+   },
+   "sources": {
+    "Hacker News": 26,
+    "GitHub": 56,
+    "HF Papers": 25,
+    "Product Hunt": 4
+   },
+   "candidates": 8,
+   "attempts": [
+    []
+   ],
+   "tokens": {
+    "input": 3100,
+    "output": 988,
+    "cache_read": 0
+   },
+   "cost_usd": 0.0265,
+   "hook": "Google ships free AI study tools."
+  },
+  {
+   "type": "publish",
+   "at": "2026-11-13T13:04:00+00:00",
+   "status": "published",
+   "hook": "Google ships free AI study tools.",
+   "permalink": "https://www.instagram.com/p/demo23/"
+  },
+  {
+   "type": "generate",
+   "at": "2026-11-14T13:02:00+00:00",
+   "status": "generated",
+   "format": "repo",
+   "design": "C_editorial",
+   "item": {
+    "title": "ollama/ollama",
+    "source": "GitHub",
+    "url": ""
+   },
+   "sources": {
+    "Hacker News": 27,
+    "GitHub": 68,
+    "HF Papers": 25,
+    "Product Hunt": 7
+   },
+   "candidates": 8,
+   "attempts": [
+    []
+   ],
+   "tokens": {
+    "input": 3100,
+    "output": 950,
+    "cache_read": 0
+   },
+   "cost_usd": 0.0346,
+   "hook": "1 command. Any laptop. Zero AI bills."
+  },
+  {
+   "type": "publish",
+   "at": "2026-11-14T13:04:00+00:00",
+   "status": "published",
+   "hook": "1 command. Any laptop. Zero AI bills.",
+   "permalink": "https://www.instagram.com/p/demo22/"
+  },
+  {
+   "type": "generate",
+   "at": "2026-11-15T13:02:00+00:00",
+   "status": "generated",
+   "format": "tool",
+   "design": "B_neutral",
+   "item": {
+    "title": "Gemini Notebook",
+    "source": "Product Hunt",
+    "url": ""
+   },
+   "sources": {
+    "Hacker News": 27,
+    "GitHub": 70,
+    "HF Papers": 25,
+    "Product Hunt": 5
+   },
+   "candidates": 8,
+   "attempts": [
+    [
+     "slide 3 text is 214 chars (max 200)",
+     "numbers not found in the source text: 4,500"
+    ],
+    []
+   ],
+   "tokens": {
+    "input": 3100,
+    "output": 1281,
+    "cache_read": 0
+   },
+   "cost_usd": 0.0365,
+   "hook": "Turn 1 PDF into audio, video or slides."
+  },
+  {
+   "type": "publish",
+   "at": "2026-11-15T13:04:00+00:00",
+   "status": "published",
+   "hook": "Turn 1 PDF into audio, video or slides.",
+   "permalink": "https://www.instagram.com/p/demo21/"
+  },
+  {
+   "type": "insights",
+   "at": "2026-11-15T06:02:00+00:00",
+   "status": "ok",
+   "posts_updated": 7
+  },
+  {
+   "type": "generate",
+   "at": "2026-11-16T13:02:00+00:00",
+   "status": "generated",
+   "format": "news",
+   "design": "A_neon",
+   "item": {
+    "title": "AI labelling law explained",
+    "source": "Hacker News",
+    "url": ""
+   },
+   "sources": {
+    "Hacker News": 25,
+    "GitHub": 61,
+    "HF Papers": 25,
+    "Product Hunt": 6
+   },
+   "candidates": 8,
+   "attempts": [
+    []
+   ],
+   "tokens": {
+    "input": 3100,
+    "output": 1154,
+    "cache_read": 0
+   },
+   "cost_usd": 0.0319,
+   "hook": "New rules for AI labels start next year."
+  },
+  {
+   "type": "publish",
+   "at": "2026-11-16T13:04:00+00:00",
+   "status": "published",
+   "hook": "New rules for AI labels start next year.",
+   "permalink": "https://www.instagram.com/p/demo20/"
+  },
+  {
+   "type": "generate",
+   "at": "2026-11-17T13:02:00+00:00",
+   "status": "generated",
+   "format": "repo",
+   "design": "D_photo",
+   "item": {
+    "title": "acme/docs-qa",
+    "source": "GitHub",
+    "url": ""
+   },
+   "sources": {
+    "Hacker News": 19,
+    "GitHub": 53,
+    "HF Papers": 25,
+    "Product Hunt": 8
+   },
+   "candidates": 8,
+   "attempts": [
+    []
+   ],
+   "tokens": {
+    "input": 3100,
+    "output": 1328,
+    "cache_read": 0
+   },
+   "cost_usd": 0.0225,
+   "hook": "The repo that turns docs into answers."
+  },
+  {
+   "type": "publish",
+   "at": "2026-11-17T13:04:00+00:00",
+   "status": "published",
+   "hook": "The repo that turns docs into answers.",
+   "permalink": "https://www.instagram.com/p/demo19/"
+  },
+  {
+   "type": "generate",
+   "at": "2026-11-18T13:02:00+00:00",
+   "status": "generated",
+   "format": "tool",
+   "design": "C_editorial",
+   "item": {
+    "title": "ClipChat",
+    "source": "Product Hunt",
+    "url": ""
+   },
+   "sources": {
+    "Hacker News": 23,
+    "GitHub": 69,
+    "HF Papers": 25,
+    "Product Hunt": 7
+   },
+   "candidates": 8,
+   "attempts": [
+    []
+   ],
+   "tokens": {
+    "input": 3100,
+    "output": 1493,
+    "cache_read": 0
+   },
+   "cost_usd": 0.032,
+   "hook": "This free tool edits video by chatting."
+  },
+  {
+   "type": "publish",
+   "at": "2026-11-18T13:04:00+00:00",
+   "status": "published",
+   "hook": "This free tool edits video by chatting.",
+   "permalink": "https://www.instagram.com/p/demo18/"
+  },
+  {
+   "type": "generate",
+   "at": "2026-11-19T13:02:00+00:00",
+   "status": "generated",
+   "format": "prompt_tips",
+   "design": "B_neutral",
+   "item": {
+    "title": "writing emails you actually send",
+    "source": "GoRan AI Daily",
+    "url": ""
+   },
+   "sources": {
+    "Hacker News": 28,
+    "GitHub": 64,
+    "HF Papers": 25,
+    "Product Hunt": 6
+   },
+   "candidates": 8,
+   "attempts": [
+    []
+   ],
+   "tokens": {
+    "input": 3100,
+    "output": 1295,
+    "cache_read": 0
+   },
+   "cost_usd": 0.0333,
+   "hook": "5 prompt tricks. 0 tools. Better answers."
+  },
+  {
+   "type": "publish",
+   "at": "2026-11-19T13:04:00+00:00",
+   "status": "published",
+   "hook": "5 prompt tricks. 0 tools. Better answers.",
+   "permalink": "https://www.instagram.com/p/demo17/"
+  },
+  {
+   "type": "generate",
+   "at": "2026-11-20T13:02:00+00:00",
+   "status": "generated",
+   "format": "news",
+   "design": "A_neon",
+   "item": {
+    "title": "Google AI study mode",
+    "source": "Google AI",
+    "url": ""
+   },
+   "sources": {
+    "Hacker News": 24,
+    "GitHub": 62,
+    "HF Papers": 25,
+    "Product Hunt": 7
+   },
+   "candidates": 8,
+   "attempts": [
+    []
+   ],
+   "tokens": {
+    "input": 3100,
+    "output": 982,
+    "cache_read": 0
+   },
+   "cost_usd": 0.0225,
+   "hook": "Google ships free AI study tools."
+  },
+  {
+   "type": "publish",
+   "at": "2026-11-20T13:04:00+00:00",
+   "status": "published",
+   "hook": "Google ships free AI study tools.",
+   "permalink": "https://www.instagram.com/p/demo16/"
+  },
+  {
+   "type": "generate",
+   "at": "2026-11-21T13:02:00+00:00",
+   "status": "generated",
+   "format": "repo",
+   "design": "D_photo",
+   "item": {
+    "title": "demo/offline-notes",
+    "source": "GitHub",
+    "url": ""
+   },
+   "sources": {
+    "Hacker News": 24,
+    "GitHub": 57,
+    "HF Papers": 25,
+    "Product Hunt": 5
+   },
+   "candidates": 8,
+   "attempts": [
+    []
+   ],
+   "tokens": {
+    "input": 3100,
+    "output": 984,
+    "cache_read": 0
+   },
+   "cost_usd": 0.0226,
+   "hook": "12K stars in a week: an offline notetaker."
+  },
+  {
+   "type": "publish",
+   "at": "2026-11-21T13:04:00+00:00",
+   "status": "published",
+   "hook": "12K stars in a week: an offline notetaker.",
+   "permalink": "https://www.instagram.com/p/demo15/"
+  },
+  {
+   "type": "generate",
+   "at": "2026-11-22T13:02:00+00:00",
+   "status": "generated",
+   "format": "tool",
+   "design": "C_editorial",
+   "item": {
+    "title": "Gemini Notebook",
+    "source": "Product Hunt",
+    "url": ""
+   },
+   "sources": {
+    "Hacker News": 23,
+    "GitHub": 69,
+    "HF Papers": 25,
+    "Product Hunt": 8
+   },
+   "candidates": 8,
+   "attempts": [
+    []
+   ],
+   "tokens": {
+    "input": 3100,
+    "output": 1226,
+    "cache_read": 0
+   },
+   "cost_usd": 0.0343,
+   "hook": "Turn 1 PDF into audio, video or slides."
+  },
+  {
+   "type": "publish",
+   "at": "2026-11-22T13:04:00+00:00",
+   "status": "published",
+   "hook": "Turn 1 PDF into audio, video or slides.",
+   "permalink": "https://www.instagram.com/p/demo14/"
+  },
+  {
+   "type": "insights",
+   "at": "2026-11-22T06:02:00+00:00",
+   "status": "ok",
+   "posts_updated": 7
+  },
+  {
+   "type": "generate",
+   "at": "2026-11-23T13:02:00+00:00",
+   "status": "generated",
+   "format": "news",
+   "design": "B_neutral",
+   "item": {
+    "title": "AI labelling law explained",
+    "source": "Hacker News",
+    "url": ""
+   },
+   "sources": {
+    "Hacker News": 24,
+    "GitHub": 62,
+    "HF Papers": 25,
+    "Product Hunt": 4
+   },
+   "candidates": 8,
+   "attempts": [
+    []
+   ],
+   "tokens": {
+    "input": 3100,
+    "output": 1393,
+    "cache_read": 0
+   },
+   "cost_usd": 0.0295,
+   "hook": "New rules for AI labels start next year."
+  },
+  {
+   "type": "publish",
+   "at": "2026-11-23T13:04:00+00:00",
+   "status": "published",
+   "hook": "New rules for AI labels start next year.",
+   "permalink": "https://www.instagram.com/p/demo13/"
+  },
+  {
+   "type": "generate",
+   "at": "2026-11-24T13:02:00+00:00",
+   "status": "generated",
+   "format": "repo",
+   "design": "D_photo",
+   "item": {
+    "title": "acme/docs-qa",
+    "source": "GitHub",
+    "url": ""
+   },
+   "sources": {
+    "Hacker News": 19,
+    "GitHub": 61,
+    "HF Papers": 25,
+    "Product Hunt": 8
+   },
+   "candidates": 8,
+   "attempts": [
+    [
+     "slide 3 text is 214 chars (max 200)",
+     "numbers not found in the source text: 4,500"
+    ],
+    []
+   ],
+   "tokens": {
+    "input": 3100,
+    "output": 926,
+    "cache_read": 0
+   },
+   "cost_usd": 0.0358,
+   "hook": "The repo that turns docs into answers."
+  },
+  {
+   "type": "publish",
+   "at": "2026-11-24T13:04:00+00:00",
+   "status": "published",
+   "hook": "The repo that turns docs into answers.",
+   "permalink": "https://www.instagram.com/p/demo12/"
+  },
+  {
+   "type": "generate",
+   "at": "2026-11-25T13:02:00+00:00",
+   "status": "generated",
+   "format": "tool",
+   "design": "C_editorial",
+   "item": {
+    "title": "QuickNotes AI",
+    "source": "Hacker News",
+    "url": ""
+   },
+   "sources": {
+    "Hacker News": 25,
+    "GitHub": 65,
+    "HF Papers": 25,
+    "Product Hunt": 7
+   },
+   "candidates": 8,
+   "attempts": [
+    []
+   ],
+   "tokens": {
+    "input": 3100,
+    "output": 1219,
+    "cache_read": 0
+   },
+   "cost_usd": 0.0213,
+   "hook": "Meeting notes in 10 seconds, no sign-up."
+  },
+  {
+   "type": "publish",
+   "at": "2026-11-25T13:04:00+00:00",
+   "status": "published",
+   "hook": "Meeting notes in 10 seconds, no sign-up.",
+   "permalink": "https://www.instagram.com/p/demo11/"
+  },
+  {
+   "type": "generate",
+   "at": "2026-11-26T13:02:00+00:00",
+   "status": "generated",
+   "format": "prompt_tips",
+   "design": "C_editorial",
+   "item": {
+    "title": "studying for an exam",
+    "source": "GoRan AI Daily",
+    "url": ""
+   },
+   "sources": {
+    "Hacker News": 26,
+    "GitHub": 50,
+    "HF Papers": 25,
+    "Product Hunt": 8
+   },
+   "candidates": 8,
+   "attempts": [
+    [
+     "slide 3 text is 214 chars (max 200)",
+     "numbers not found in the source text: 4,500"
+    ],
+    []
+   ],
+   "tokens": {
+    "input": 3100,
+    "output": 1205,
+    "cache_read": 0
+   },
+   "cost_usd": 0.059,
+   "hook": "Your prompt is why AI sounds generic."
+  },
+  {
+   "type": "publish",
+   "at": "2026-11-26T13:04:00+00:00",
+   "status": "published",
+   "hook": "Your prompt is why AI sounds generic.",
+   "permalink": "https://www.instagram.com/p/demo10/"
+  },
+  {
+   "type": "generate",
+   "at": "2026-11-27T13:02:00+00:00",
+   "status": "generated",
+   "format": "news",
+   "design": "C_editorial",
+   "item": {
+    "title": "Google AI study mode",
+    "source": "Google AI",
+    "url": ""
+   },
+   "sources": {
+    "Hacker News": 23,
+    "GitHub": 70,
+    "HF Papers": 25,
+    "Product Hunt": 5
+   },
+   "candidates": 8,
+   "attempts": [
+    []
+   ],
+   "tokens": {
+    "input": 3100,
+    "output": 1527,
+    "cache_read": 0
+   },
+   "cost_usd": 0.0322,
+   "hook": "Google ships free AI study tools."
+  },
+  {
+   "type": "publish",
+   "at": "2026-11-27T13:04:00+00:00",
+   "status": "published",
+   "hook": "Google ships free AI study tools.",
+   "permalink": "https://www.instagram.com/p/demo9/"
+  },
+  {
+   "type": "generate",
+   "at": "2026-11-28T13:02:00+00:00",
+   "status": "generated",
+   "format": "repo",
+   "design": "B_neutral",
+   "item": {
+    "title": "acme/docs-qa",
+    "source": "GitHub",
+    "url": ""
+   },
+   "sources": {
+    "Hacker News": 30,
+    "GitHub": 58,
+    "HF Papers": 25,
+    "Product Hunt": 7
+   },
+   "candidates": 8,
+   "attempts": [
+    []
+   ],
+   "tokens": {
+    "input": 3100,
+    "output": 1165,
+    "cache_read": 0
+   },
+   "cost_usd": 0.0229,
+   "hook": "The repo that turns docs into answers."
+  },
+  {
+   "type": "publish",
+   "at": "2026-11-28T13:04:00+00:00",
+   "status": "published",
+   "hook": "The repo that turns docs into answers.",
+   "permalink": "https://www.instagram.com/p/demo8/"
+  },
+  {
+   "type": "generate",
+   "at": "2026-11-29T13:02:00+00:00",
+   "status": "generated",
+   "format": "tool",
+   "design": "C_editorial",
+   "item": {
+    "title": "QuickNotes AI",
+    "source": "Hacker News",
+    "url": ""
+   },
+   "sources": {
+    "Hacker News": 21,
+    "GitHub": 65,
+    "HF Papers": 25,
+    "Product Hunt": 8
+   },
+   "candidates": 8,
+   "attempts": [
+    [
+     "slide 3 text is 214 chars (max 200)",
+     "numbers not found in the source text: 4,500"
+    ],
+    []
+   ],
+   "tokens": {
+    "input": 3100,
+    "output": 1524,
+    "cache_read": 0
+   },
+   "cost_usd": 0.0554,
+   "hook": "Meeting notes in 10 seconds, no sign-up."
+  },
+  {
+   "type": "publish",
+   "at": "2026-11-29T13:04:00+00:00",
+   "status": "published",
+   "hook": "Meeting notes in 10 seconds, no sign-up.",
+   "permalink": "https://www.instagram.com/p/demo7/"
+  },
+  {
+   "type": "insights",
+   "at": "2026-11-29T06:02:00+00:00",
+   "status": "ok",
+   "posts_updated": 7
+  },
+  {
+   "type": "generate",
+   "at": "2026-11-30T13:02:00+00:00",
+   "status": "generated",
+   "format": "news",
+   "design": "C_editorial",
+   "item": {
+    "title": "AI labelling law explained",
+    "source": "Hacker News",
+    "url": ""
+   },
+   "sources": {
+    "Hacker News": 20,
+    "GitHub": 63,
+    "HF Papers": 25,
+    "Product Hunt": 6
+   },
+   "candidates": 8,
+   "attempts": [
+    []
+   ],
+   "tokens": {
+    "input": 3100,
+    "output": 988,
+    "cache_read": 0
+   },
+   "cost_usd": 0.032,
+   "hook": "New rules for AI labels start next year."
+  },
+  {
+   "type": "publish",
+   "at": "2026-11-30T13:04:00+00:00",
+   "status": "published",
+   "hook": "New rules for AI labels start next year.",
+   "permalink": "https://www.instagram.com/p/demo6/"
+  },
+  {
+   "type": "generate",
+   "at": "2026-12-01T13:02:00+00:00",
+   "status": "generated",
+   "format": "repo",
+   "design": "C_editorial",
+   "item": {
+    "title": "demo/tiny-agent",
+    "source": "GitHub",
+    "url": ""
+   },
+   "sources": {
+    "Hacker News": 25,
+    "GitHub": 70,
+    "HF Papers": 25,
+    "Product Hunt": 5
+   },
+   "candidates": 8,
+   "attempts": [
+    [
+     "slide 3 text is 214 chars (max 200)",
+     "numbers not found in the source text: 4,500"
+    ],
+    []
+   ],
+   "tokens": {
+    "input": 3100,
+    "output": 1526,
+    "cache_read": 0
+   },
+   "cost_usd": 0.0551,
+   "hook": "Build an AI agent in 40 lines."
+  },
+  {
+   "type": "publish",
+   "at": "2026-12-01T13:04:00+00:00",
+   "status": "published",
+   "hook": "Build an AI agent in 40 lines.",
+   "permalink": "https://www.instagram.com/p/demo5/"
+  },
+  {
+   "type": "generate",
+   "at": "2026-12-02T13:02:00+00:00",
+   "status": "generated",
+   "format": "tool",
+   "design": "C_editorial",
+   "item": {
+    "title": "ClipChat",
+    "source": "Product Hunt",
+    "url": ""
+   },
+   "sources": {
+    "Hacker News": 20,
+    "GitHub": 63,
+    "HF Papers": 25,
+    "Product Hunt": 5
+   },
+   "candidates": 8,
+   "attempts": [
+    []
+   ],
+   "tokens": {
+    "input": 3100,
+    "output": 1116,
+    "cache_read": 0
+   },
+   "cost_usd": 0.0204,
+   "hook": "This free tool edits video by chatting."
+  },
+  {
+   "type": "publish",
+   "at": "2026-12-02T13:04:00+00:00",
+   "status": "published",
+   "hook": "This free tool edits video by chatting.",
+   "permalink": "https://www.instagram.com/p/demo4/"
+  },
+  {
+   "type": "generate",
+   "at": "2026-12-03T13:02:00+00:00",
+   "status": "generated",
+   "format": "prompt_tips",
+   "design": "C_editorial",
+   "item": {
+    "title": "studying for an exam",
+    "source": "GoRan AI Daily",
+    "url": ""
+   },
+   "sources": {
+    "Hacker News": 28,
+    "GitHub": 68,
+    "HF Papers": 25,
+    "Product Hunt": 8
+   },
+   "candidates": 8,
+   "attempts": [
+    []
+   ],
+   "tokens": {
+    "input": 3100,
+    "output": 1330,
+    "cache_read": 0
+   },
+   "cost_usd": 0.0324,
+   "hook": "Your prompt is why AI sounds generic."
+  },
+  {
+   "type": "publish",
+   "at": "2026-12-03T13:04:00+00:00",
+   "status": "published",
+   "hook": "Your prompt is why AI sounds generic.",
+   "permalink": "https://www.instagram.com/p/demo3/"
+  },
+  {
+   "type": "generate",
+   "at": "2026-12-04T13:02:00+00:00",
+   "status": "generated",
+   "format": "news",
+   "design": "C_editorial",
+   "item": {
+    "title": "Open model tops coding benchmark",
+    "source": "Hacker News",
+    "url": ""
+   },
+   "sources": {
+    "Hacker News": 20,
+    "GitHub": 55,
+    "HF Papers": 25,
+    "Product Hunt": 5
+   },
+   "candidates": 8,
+   "attempts": [
+    []
+   ],
+   "tokens": {
+    "input": 3100,
+    "output": 1384,
+    "cache_read": 0
+   },
+   "cost_usd": 0.0293,
+   "hook": "A smaller model just beat a giant one."
+  },
+  {
+   "type": "publish",
+   "at": "2026-12-04T13:04:00+00:00",
+   "status": "error",
+   "hook": "A smaller model just beat a giant one.",
+   "permalink": "https://www.instagram.com/p/demo2/",
+   "error": "IGError: Publishing quota nearly used (demo)"
+  },
+  {
+   "type": "generate",
+   "at": "2026-12-05T13:02:00+00:00",
+   "status": "generated",
+   "format": "repo",
+   "design": "D_photo",
+   "item": {
+    "title": "demo/tiny-agent",
+    "source": "GitHub",
+    "url": ""
+   },
+   "sources": {
+    "Hacker News": 26,
+    "GitHub": 64,
+    "HF Papers": 25,
+    "Product Hunt": 8
+   },
+   "candidates": 8,
+   "attempts": [
+    []
+   ],
+   "tokens": {
+    "input": 3100,
+    "output": 928,
+    "cache_read": 0
+   },
+   "cost_usd": 0.0314,
+   "hook": "Build an AI agent in 40 lines."
+  },
+  {
+   "type": "publish",
+   "at": "2026-12-05T13:04:00+00:00",
+   "status": "published",
+   "hook": "Build an AI agent in 40 lines.",
+   "permalink": "https://www.instagram.com/p/demo1/"
+  }
+ ],
+ "followers": [
+  {
+   "date": "2026-11-13",
+   "followers": 5,
+   "media": 1
+  },
+  {
+   "date": "2026-11-14",
+   "followers": 10,
+   "media": 2
+  },
+  {
+   "date": "2026-11-15",
+   "followers": 28,
+   "media": 3
+  },
+  {
+   "date": "2026-11-16",
+   "followers": 46,
+   "media": 4
+  },
+  {
+   "date": "2026-11-17",
+   "followers": 58,
+   "media": 5
+  },
+  {
+   "date": "2026-11-18",
+   "followers": 66,
+   "media": 6
+  },
+  {
+   "date": "2026-11-19",
+   "followers": 79,
+   "media": 7
+  },
+  {
+   "date": "2026-11-20",
+   "followers": 94,
+   "media": 8
+  },
+  {
+   "date": "2026-11-21",
+   "followers": 106,
+   "media": 9
+  },
+  {
+   "date": "2026-11-22",
+   "followers": 127,
+   "media": 10
+  },
+  {
+   "date": "2026-11-23",
+   "followers": 138,
+   "media": 11
+  },
+  {
+   "date": "2026-11-24",
+   "followers": 152,
+   "media": 12
+  },
+  {
+   "date": "2026-11-25",
+   "followers": 165,
+   "media": 13
+  },
+  {
+   "date": "2026-11-26",
+   "followers": 192,
+   "media": 14
+  },
+  {
+   "date": "2026-11-27",
+   "followers": 222,
+   "media": 15
+  },
+  {
+   "date": "2026-11-28",
+   "followers": 245,
+   "media": 16
+  },
+  {
+   "date": "2026-11-29",
+   "followers": 267,
+   "media": 17
+  },
+  {
+   "date": "2026-11-30",
+   "followers": 298,
+   "media": 18
+  },
+  {
+   "date": "2026-12-01",
+   "followers": 330,
+   "media": 19
+  },
+  {
+   "date": "2026-12-02",
+   "followers": 349,
+   "media": 20
+  },
+  {
+   "date": "2026-12-03",
+   "followers": 380,
+   "media": 21
+  },
+  {
+   "date": "2026-12-04",
+   "followers": 398,
+   "media": 22
+  },
+  {
+   "date": "2026-12-05",
+   "followers": 431,
+   "media": 23
+  }
+ ],
+ "meta": {
+  "posting_enabled": true,
+  "models": {
+   "ranker": "claude-haiku-5-5",
+   "writer": "claude-sonnet-5-5",
+   "effort": "medium"
+  },
+  "schedule": {
+   "0": "news",
+   "1": "repo",
+   "2": "tool",
+   "3": "prompt_tips",
+   "4": "news",
+   "5": "repo",
+   "6": "tool"
+  },
+  "post_time_utc": "13:00",
+  "designs": [
+   "D_photo",
+   "C_editorial",
+   "B_neutral",
+   "A_neon"
+  ],
+  "default_design": null,
+  "limits": {
+   "max_grade": 8.5,
+   "max_sentence_words": 20,
+   "max_hashtags": 5,
+   "dedupe_days": 60
+  },
+  "handle": "@goranai.daily",
+  "updated_at": "2026-12-06T13:02:00+00:00"
+ },
+ "gh_demo": {
+  "error": null,
+  "issues": [],
+  "workflows": [
+   {
+    "name": "Daily post",
+    "runs": [
+     {
+      "id": 0,
+      "status": "success",
+      "at": "2026-12-06T13:02:00+00:00",
+      "event": "schedule",
+      "url": "https://github.com",
+      "secs": 74
+     },
+     {
+      "id": 1,
+      "status": "success",
+      "at": "2026-12-05T13:02:00+00:00",
+      "event": "schedule",
+      "url": "https://github.com",
+      "secs": 71
+     },
+     {
+      "id": 2,
+      "status": "failure",
+      "at": "2026-12-04T13:02:00+00:00",
+      "event": "schedule",
+      "url": "https://github.com",
+      "secs": 33
+     },
+     {
+      "id": 3,
+      "status": "success",
+      "at": "2026-12-03T13:02:00+00:00",
+      "event": "workflow_dispatch",
+      "url": "https://github.com",
+      "secs": 80
+     }
+    ]
+   },
+   {
+    "name": "Weekly insights",
+    "runs": [
+     {
+      "id": 0,
+      "status": "success",
+      "at": "2026-12-06T13:02:00+00:00",
+      "event": "schedule",
+      "url": "https://github.com",
+      "secs": 22
+     },
+     {
+      "id": 1,
+      "status": "success",
+      "at": "2026-11-29T13:02:00+00:00",
+      "event": "schedule",
+      "url": "https://github.com",
+      "secs": 19
+     }
+    ]
+   },
+   {
+    "name": "Token check",
+    "runs": [
+     {
+      "id": 0,
+      "status": "success",
+      "at": "2026-12-06T13:02:00+00:00",
+      "event": "schedule",
+      "url": "https://github.com",
+      "secs": 12
+     },
+     {
+      "id": 1,
+      "status": "success",
+      "at": "2026-11-29T13:02:00+00:00",
+      "event": "schedule",
+      "url": "https://github.com",
+      "secs": 11
+     }
+    ]
+   }
+  ]
+ }
+}

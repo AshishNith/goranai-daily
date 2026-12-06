@@ -1,0 +1,38 @@
+# @goranai.daily — profile content
+
+## Instagram fields
+- **Name** (searchable): `GoRan AI Daily | AI News & Tools`
+- **Username**: `goranai.daily` (final)
+- **Category** (Creator): `Digital creator` (or `Science & Tech`)
+- **Bio** (max 150 chars, ~130 used):
+
+```
+Daily AI news, tools & GitHub repos in 8 swipes.
+Checked against the source. No hype.
+By GoRan AI
+Save what you'll use
+```
+
+- **Link**: github.com/AshishNith/goranai-daily  (swap for the GoRan AI site when there is one)
+- **Pronouns / gender**: leave empty
+- **Show account suggestions**: on
+
+## Profile picture (ChatGPT image prompt)
+Matches the carousel look: near-black #0a0c12 background, light text #f4f6fb, one neon accent.
+
+```
+Square 1:1 Instagram profile picture for a brand called "GoRan AI Daily". Dark near-black navy
+background (#0a0c12), a single bold geometric monogram "G" built from a clean rounded ring with
+a small spark/star at its top right, in a bright neon cyan-to-mint gradient (#2de2c4 to #5ab8ff),
+subtle soft glow, flat vector style, very simple, centered with generous padding so it survives a
+circular crop. No other text, no letters besides the G, no gradients in the background, no
+photo-realism, no robots, no brains, no circuit boards.
+```
+
+## Highlight covers (optional, 3 sets)
+```
+Set of 4 matching Instagram story highlight cover icons on a near-black navy (#0a0c12) square,
+neon cyan (#2de2c4) thin line icons, flat vector, centered with padding, no text:
+1) newspaper (News) 2) wrench (Tools) 3) code brackets (Repos) 4) lightbulb (Prompts)
+```
+Generate each as a separate square image if ChatGPT merges them.

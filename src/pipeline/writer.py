@@ -82,6 +82,9 @@ def build_user_prompt(fmt: str, item: Item, feedback: str | None = None) -> str:
             f"<source>\n{item.text}\n</source>{fb}")
 
 
+LAST_USAGE: dict = {}
+
+
 class Refused(Exception):
     """The model declined to write this post; skip the item, do not retry."""
 
@@ -107,6 +110,7 @@ def write_post(client, fmt: str, item: Item, feedback: str | None = None) -> Dra
     if resp.parsed_output is None:
         raise ValueError(f"no parsed output (stop_reason={resp.stop_reason})")
     u = resp.usage
+    LAST_USAGE.update(input=u.input_tokens, output=u.output_tokens, cache_read=getattr(u, "cache_read_input_tokens", 0) or 0)
     print(f"  writer tokens: in={u.input_tokens} out={u.output_tokens} "
           f"cache_read={getattr(u, 'cache_read_input_tokens', 0)}")
     return resp.parsed_output
