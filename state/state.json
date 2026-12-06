@@ -38,33 +38,35 @@
     "4de04e53df76": "2026-12-06T21:08:11.889135+00:00",
     "3912d65ea660": "2026-12-06T21:08:13.368771+00:00",
     "3e80c0b11fdd": "2026-12-06T21:08:43.372683+00:00",
-    "d20bench.com": "2026-12-06T21:08:43.372687+00:00"
+    "d20bench.com": "2026-12-06T21:08:43.372687+00:00",
+    "62820b412c11": "2026-12-06T21:12:27.291381+00:00",
+    "blog.google/innovation-and-ai/products/gemini-app/holiday-trends-tips-prompts-2026": "2026-12-06T21:12:27.291385+00:00"
   },
   "pending": {
-    "dir": "2026-12-06-d20-bench-code-graded-benchmark-for-llms",
+    "dir": "2026-12-06-3-gemini-holiday-trends-and-prompts-to-t",
     "status": "generated",
     "format": "tool",
     "design": "C_editorial",
-    "title": "D20 Bench – Code-Graded Benchmark for LLMs as 5E Game Masters",
-    "url": "https://d20bench.com",
-    "source_name": "Hacker News",
-    "hook": "9 AI models tested as Dungeons & Dragons game masters",
+    "title": "3 Gemini holiday trends — and prompts to try",
+    "url": "https://blog.google/innovation-and-ai/products/gemini-app/holiday-trends-tips-prompts-2026/",
+    "source_name": "Google AI",
+    "hook": "3 holiday jobs Gemini can take off your list",
     "hook_style": "specific",
-    "hook_score": 4,
-    "caption": "D20 Bench ranks AI game masters using code, not opinion\n\nSave this post to check the scores before you pick an AI for your next game night.\n\nSource: d20bench.com\n\n#AI #DungeonsAndDragons #LLM #Benchmark #TabletopRPG",
+    "hook_score": 5,
+    "caption": "Use a ready-made prompt to ease your holiday to-do list\n\nSave this post so you have the prompts when you start planning gifts, trips or dinner.\n\nSource: blog.google/innovation-and-ai/products/gemi…\n\n#Gemini #AIPrompts #HolidayPlanning #AITools #GoRanAI",
     "slide_titles": [
-      "9 AI models tested as Dungeons & Dragons game masters",
-      "Which AI is a good game master?",
-      "A scoreboard for AI game masters",
-      "Code checks the answers, not another AI",
-      "Read the results in 3 steps",
-      "What the page states",
+      "3 holiday jobs Gemini can take off your list",
+      "The holidays are a lot to juggle",
+      "Google shares what people ask Gemini",
+      "Copy a prompt, then make it yours",
+      "Try a holiday prompt in 3 steps",
+      "What the source states",
       "Know the limits",
-      "D20 Bench ranks AI game masters using code, not opinion"
+      "Use a ready-made prompt to ease your holiday to-do list"
     ],
-    "thumb": "docs/thumbs/2026-12-06-d20-bench-code-graded-benchmark-for-llms.jpg",
-    "preview": "docs/previews/2026-12-06-d20-bench-code-graded-benchmark-for-llms.jpg",
-    "created_at": "2026-12-06T21:08:43.372657+00:00"
+    "thumb": "docs/thumbs/2026-12-06-3-gemini-holiday-trends-and-prompts-to-t.jpg",
+    "preview": "docs/previews/2026-12-06-3-gemini-holiday-trends-and-prompts-to-t.jpg",
+    "created_at": "2026-12-06T21:12:27.291348+00:00"
   },
   "failures": 0,
   "runs": [
@@ -154,6 +156,52 @@
       "status": "dry_run",
       "hook": "9 AI models tested as Dungeons & Dragons game masters",
       "at": "2026-12-06T21:08:49.920603+00:00"
+    },
+    {
+      "type": "generate",
+      "at": "2026-12-06T21:11:56.976606+00:00",
+      "status": "generated",
+      "attempts": [
+        []
+      ],
+      "tokens": {
+        "input": 3073,
+        "output": 1056,
+        "cache_read": 2861
+      },
+      "format_requested": "tool",
+      "sources": {
+        "Hacker News": 27,
+        "GitHub": 79,
+        "Hugging Face Papers": 25,
+        "Hugging Face Blog": 3,
+        "Google AI": 3,
+        "OpenAI": 10,
+        "Product Hunt": 5,
+        "The Verge": 7,
+        "TechCrunch": 7,
+        "Wired": 8,
+        "The Decoder": 10,
+        "Ars Technica": 3,
+        "MIT Technology Review": 2
+      },
+      "candidates": 6,
+      "format": "tool",
+      "item": {
+        "title": "3 Gemini holiday trends — and prompts to try",
+        "source": "Google AI",
+        "url": "https://blog.google/innovation-and-ai/products/gemini-app/holiday-trends-tips-prompts-2026/"
+      },
+      "design": "C_editorial",
+      "hook": "3 holiday jobs Gemini can take off your list",
+      "dir": "2026-12-06-3-gemini-holiday-trends-and-prompts-to-t",
+      "cost_usd": 0.0167
+    },
+    {
+      "type": "publish",
+      "status": "dry_run",
+      "hook": "3 holiday jobs Gemini can take off your list",
+      "at": "2026-12-06T21:12:35.725631+00:00"
     }
   ],
   "followers": [
@@ -194,6 +242,6 @@
       "dedupe_days": 60
     },
     "handle": "@goranai.daily",
-    "updated_at": "2026-12-06T21:08:49.920632+00:00"
+    "updated_at": "2026-12-06T21:12:35.725657+00:00"
   }
 }
