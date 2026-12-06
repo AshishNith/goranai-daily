@@ -36,3 +36,8 @@ neon cyan (#2de2c4) thin line icons, flat vector, centered with padding, no text
 1) newspaper (News) 2) wrench (Tools) 3) code brackets (Repos) 4) lightbulb (Prompts)
 ```
 Generate each as a separate square image if ChatGPT merges them.
+
+## Status (2026-12-06)
+- DONE: profile photo = `profile/profile_pic.png` (white circuit-style G on black, made in ChatGPT, chosen by Ashish), name "GoRan AI Daily", bio saved (118/150).
+- TODO on the phone app (web can't do these): website link, category label, highlight covers.
+- The neon G in the ChatGPT chat "Create Instagram Profile Picture" was not used.

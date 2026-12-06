@@ -5,6 +5,7 @@ import hashlib
 import html as htmllib
 import re
 import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
 from urllib.parse import urlparse
@@ -91,11 +92,22 @@ def page_text(url: str, limit: int = config.SOURCE_TEXT_CHARS) -> str:
 # ---------------------------------------------------------------- collectors
 def hacker_news() -> list[Item]:
     since = int((datetime.now(timezone.utc) - timedelta(hours=config.LOOKBACK_HOURS)).timestamp())
+    queries = ("AI", "LLM", "GPT", "Claude", "open source model", "AI agent")
+
+    def one(q: str) -> list[dict]:
+        try:
+            r = _get("https://hn.algolia.com/api/v1/search_by_date", timeout=10, params={
+                "tags": "story", "query": q, "numericFilters": f"points>25,created_at_i>{since}", "hitsPerPage": 30})
+            return r.json().get("hits", [])
+        except Exception as e:  # noqa: BLE001  one slow query must not stall the run
+            log(f"  hn query '{q}' skipped: {e}")
+            return []
+
+    with ThreadPoolExecutor(max_workers=len(queries)) as ex:
+        results = list(ex.map(one, queries))
     out: dict[str, Item] = {}
-    for q in ("AI", "LLM", "GPT", "Claude", "open source model", "AI agent"):
-        r = _get("https://hn.algolia.com/api/v1/search_by_date", params={
-            "tags": "story", "query": q, "numericFilters": f"points>25,created_at_i>{since}", "hitsPerPage": 30})
-        for h in r.json().get("hits", []):
+    for hits in results:
+        for h in hits:
             url = h.get("url") or f"https://news.ycombinator.com/item?id={h['objectID']}"
             title = h.get("title") or ""
             if not _is_ai(title):
@@ -121,14 +133,25 @@ def github_trending() -> list[Item]:
         hdr["Authorization"] = f"Bearer {token}"
     out: dict[str, Item] = {}
     day = lambda d: (datetime.now(timezone.utc) - timedelta(days=d)).strftime("%Y-%m-%d")  # noqa: E731
-    queries = [f"topic:llm created:>{day(10)} stars:>80", f"topic:ai-agents created:>{day(14)} stars:>80",
-               f"topic:generative-ai created:>{day(14)} stars:>80", f"topic:mcp created:>{day(21)} stars:>80",
-               f"topic:llm pushed:>{day(3)} stars:>3000"]
+    queries = [f"topic:llm created:>{day(10)} stars:>200", f"topic:ai-agents created:>{day(14)} stars:>200",
+               f"topic:generative-ai created:>{day(14)} stars:>200", f"topic:mcp created:>{day(21)} stars:>200",
+               f"topic:chatgpt created:>{day(30)} stars:>200", f"topic:ai-tools created:>{day(30)} stars:>150",
+               f"topic:prompt-engineering pushed:>{day(7)} stars:>1500",
+               f"topic:llm pushed:>{day(3)} stars:>3000", f"topic:ai pushed:>{day(3)} stars:>8000"]
     for q in queries:
-        r = _get("https://api.github.com/search/repositories", headers=hdr,
-                 params={"q": q, "sort": "stars", "order": "desc", "per_page": 15})
+        try:
+            r = _get("https://api.github.com/search/repositories", headers=hdr,
+                     params={"q": q, "sort": "stars", "order": "desc", "per_page": 15})
+        except Exception as e:  # noqa: BLE001  rate limit on one query must not drop the rest
+            log(f"  github query skipped ({q[:30]}...): {e}")
+            continue
         for repo in r.json().get("items", []):
             url = repo["html_url"]
+            desc = repo.get("description") or ""
+            ascii_share = sum(c.isascii() for c in desc) / max(1, len(desc))
+            if (repo.get("fork") or re.search(r"fork|mirror|clone of", desc, re.I) or ascii_share < 0.9
+                    or len(desc) < 25 or repo.get("archived")):
+                continue                              # forks, mirrors, farmed clones and non-English blurbs
             age_days = max(1, (datetime.now(timezone.utc) - datetime.fromisoformat(
                 repo["created_at"].replace("Z", "+00:00"))).days)
             out[url] = Item(
@@ -190,7 +213,12 @@ RSS_FEEDS = [
     ("Google AI", "https://blog.google/technology/ai/rss/", "news", 60),
     ("OpenAI", "https://openai.com/news/rss.xml", "news", 80),
     ("Product Hunt", "https://www.producthunt.com/feed?category=artificial-intelligence", "tool", 30),
-    ("r/LocalLLaMA", "https://www.reddit.com/r/LocalLLaMA/top.rss?t=day", "news", 25),
+    ("The Verge", "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml", "news", 70),
+    ("TechCrunch", "https://techcrunch.com/category/artificial-intelligence/feed/", "news", 60),
+    ("Wired", "https://www.wired.com/feed/tag/ai/latest/rss", "news", 55),
+    ("The Decoder", "https://the-decoder.com/feed/", "news", 50),
+    ("Ars Technica", "https://arstechnica.com/ai/feed/", "news", 45),
+    ("MIT Technology Review", "https://www.technologyreview.com/topic/artificial-intelligence/feed", "news", 40),
 ]
 
 

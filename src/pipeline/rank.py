@@ -5,7 +5,7 @@ import math
 import re
 from datetime import datetime, timezone
 
-from . import config
+from . import audience, config
 from .models import Item, Pick
 
 STOP = set("the a an of to in for and on with is are from how why what new this that your you at by as it its be "
@@ -52,21 +52,33 @@ def _age_hours(it: Item) -> float:
 
 def heuristic_score(it: Item) -> float:
     """Engagement (log-scaled, per-source) with a recency decay."""
-    return math.log1p(max(it.score, 0)) * (0.5 ** (_age_hours(it) / 48))
+    return math.log1p(max(it.score, 0)) * (0.5 ** (_age_hours(it) / 48)) * audience.fit(it)
 
 
 def candidates_for(fmt: str, items: list[Item], state: dict) -> list[Item]:
-    kinds = {"repo": {"repo"}, "tool": {"tool"}, "news": {"news", "paper"}}[fmt]
-    pool = [i for i in dedupe(items, state) if i.kind in kinds]
-    if fmt == "tool" and len(pool) < 3:                      # few launches today: allow repos/news that ship a product
-        pool += [i for i in dedupe(items, state) if i.kind == "repo"][:3]
+    fresh = dedupe(items, state)
+    if fmt == "repo":
+        pool = [i for i in fresh if audience.is_real_repo(i)]
+    elif fmt == "tool":
+        pool = [i for i in fresh if i.kind == "tool"]
+        if len(pool) < 3:                                    # few launches today: allow repos that ship a product
+            pool += [i for i in fresh if audience.is_real_repo(i)][:3]
+    else:                                                    # news: papers only if the day is otherwise empty
+        pool = [i for i in fresh if i.kind == "news"]
+        if len(pool) < 3:
+            pool += [i for i in fresh if i.kind == "paper"]
     return sorted(pool, key=heuristic_score, reverse=True)[:config.MAX_CANDIDATES_FOR_LLM]
 
 
-RANK_SYSTEM = """You pick the single best topic for an Instagram carousel page about AI for curious beginners.
-Prefer: concrete and useful (something the reader can try today), verifiable, new this week, free or open source.
-Avoid: pure funding/valuation news, rumors, politics, anything where the source text is too thin to teach from,
-and anything a 12-year-old could not follow after one slide of explanation. Return the index of the best candidate."""
+RANK_SYSTEM = """You pick the single best topic for an Instagram carousel page about AI. The audience is the GENERAL
+PUBLIC: students, office workers, parents, small-business owners. They are not engineers.
+Choose the topic that is simple to explain, useful or surprising in everyday life, and still has real substance.
+Prefer: something the reader can try today for free, a clear before/after, a well-known product (ChatGPT, Gemini,
+Claude, Google, Apple, Microsoft...), a clear "what this means for you", verifiable facts, new this week.
+Avoid: research papers, benchmarks, model-size or version-number news, developer infrastructure (SDKs, frameworks,
+kernels, inference engines), funding or valuation news, rumors, politics, and anything that needs more than one
+plain sentence of background. Also avoid candidates whose source text is too thin to teach from.
+If every candidate is technical, pick the one that can be explained most simply. Return the index of the best one."""
 
 
 def llm_pick(client, fmt: str, cands: list[Item]) -> Item:

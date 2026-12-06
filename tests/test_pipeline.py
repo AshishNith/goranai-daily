@@ -37,6 +37,22 @@ def mutated(fn) -> DraftPost:
 
 
 # ---- validator
+# ---- audience fit: general public first, specialists last
+from pipeline import audience, rank  # noqa: E402
+from pipeline.models import Item as _It  # noqa: E402
+def _it(title, kind="news", text=""):
+    return _It(id=title, kind=kind, title=title, url="https://x.test/" + title.replace(" ", "-"), source="t", text=text, score=50.0)
+easy = _it("Google adds free AI study helper to Chrome for students", text="A free app that helps students learn")
+hard = _it("Qwen4-35B-A3B MoE quantization benchmark on CUDA kernels", text="inference latency throughput")
+paper = _it("A theorem about attention", kind="paper")
+ok("audience: everyday beats jargon", audience.fit(easy) > 1.2 > 0.8 > audience.fit(hard), f"{audience.fit(easy):.2f} {audience.fit(hard):.2f}")
+ok("audience: papers are penalised", audience.fit(paper) < 0.5)
+_state = {"seen": {}, "posted": []}
+_news = rank.candidates_for("news", [paper, hard, easy, _it("Apple may open an AI App Store"), _it("Microsoft adds AI notes to Windows")], _state)
+ok("news shortlist: no papers when enough news", all(c.kind != "paper" for c in _news) and _news[0].title != hard.title, [c.title for c in _news])
+_pseudo = _it("some story about a repo", kind="repo")          # kind repo but no full_name: not a real repo
+ok("repo shortlist needs a real repo", rank.candidates_for("repo", [_pseudo], _state) == [])
+
 ok("good draft passes", validate.check(GOOD, "repo", ITEM) == [], str(validate.check(GOOD, "repo", ITEM)))
 bad = validate.check(mutated(lambda d: d["slides"][2].update(text="Stars jumped 450000% overnight. This is a game-changer!")), "repo", ITEM)
 ok("ungrounded number + banned phrase + '!' caught",
