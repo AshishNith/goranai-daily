@@ -202,11 +202,22 @@
       "status": "dry_run",
       "hook": "3 holiday jobs Gemini can take off your list",
       "at": "2026-12-06T21:12:35.725631+00:00"
+    },
+    {
+      "type": "insights",
+      "status": "ok",
+      "posts_updated": 0,
+      "at": "2026-12-07T18:29:50.191760+00:00"
     }
   ],
   "followers": [
     {
       "date": "2026-12-06",
+      "followers": 0,
+      "media": 1
+    },
+    {
+      "date": "2026-12-07",
       "followers": 0,
       "media": 1
     }
@@ -242,6 +253,6 @@
       "dedupe_days": 60
     },
     "handle": "@goranai.daily",
-    "updated_at": "2026-12-06T21:12:35.725657+00:00"
+    "updated_at": "2026-12-07T18:29:50.191789+00:00"
   }
 }
