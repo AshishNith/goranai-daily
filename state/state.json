@@ -220,6 +220,11 @@
       "date": "2026-12-07",
       "followers": 0,
       "media": 1
+    },
+    {
+      "date": "2026-12-08",
+      "followers": 0,
+      "media": 1
     }
   ],
   "meta": {
@@ -253,6 +258,6 @@
       "dedupe_days": 60
     },
     "handle": "@goranai.daily",
-    "updated_at": "2026-12-07T18:29:50.191789+00:00"
+    "updated_at": "2026-12-08T02:41:58.789476+00:00"
   }
 }
