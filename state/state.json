@@ -40,33 +40,35 @@
     "3e80c0b11fdd": "2026-12-06T21:08:43.372683+00:00",
     "d20bench.com": "2026-12-06T21:08:43.372687+00:00",
     "62820b412c11": "2026-12-06T21:12:27.291381+00:00",
-    "blog.google/innovation-and-ai/products/gemini-app/holiday-trends-tips-prompts-2026": "2026-12-06T21:12:27.291385+00:00"
+    "blog.google/innovation-and-ai/products/gemini-app/holiday-trends-tips-prompts-2026": "2026-12-06T21:12:27.291385+00:00",
+    "5f2a21e9819a": "2026-12-08T23:51:45.394994+00:00",
+    "github.com/riseandignite/minimail": "2026-12-08T23:51:45.394998+00:00"
   },
   "pending": {
-    "dir": "2026-12-06-3-gemini-holiday-trends-and-prompts-to-t",
+    "dir": "2026-12-08-minimail-a-gmail-client-for-multiple-acc",
     "status": "generated",
-    "format": "tool",
+    "format": "repo",
     "design": "C_editorial",
-    "title": "3 Gemini holiday trends — and prompts to try",
-    "url": "https://blog.google/innovation-and-ai/products/gemini-app/holiday-trends-tips-prompts-2026/",
-    "source_name": "Google AI",
-    "hook": "3 holiday jobs Gemini can take off your list",
+    "title": "Minimail – A Gmail client for multiple accounts and AI agents",
+    "url": "https://github.com/riseandignite/minimail",
+    "source_name": "Hacker News",
+    "hook": "One inbox for all your Gmail accounts",
     "hook_style": "specific",
     "hook_score": 5,
-    "caption": "Use a ready-made prompt to ease your holiday to-do list\n\nSave this post so you have the prompts when you start planning gifts, trips or dinner.\n\nSource: blog.google/innovation-and-ai/products/gemi…\n\n#Gemini #AIPrompts #HolidayPlanning #AITools #GoRanAI",
+    "caption": "One keyboard-driven inbox for all your Gmail accounts\n\nSave this post so you can try the demo when you have ten minutes.\n\nSource: github.com/riseandignite/minimail\n\n#Gmail #Productivity #OpenSource #AITools #Email",
     "slide_titles": [
-      "3 holiday jobs Gemini can take off your list",
-      "The holidays are a lot to juggle",
-      "Google shares what people ask Gemini",
-      "Copy a prompt, then make it yours",
-      "Try a holiday prompt in 3 steps",
-      "What the source states",
+      "One inbox for all your Gmail accounts",
+      "Many Gmail accounts, many tabs",
+      "Meet minimail",
+      "Less clutter, more control",
+      "Try the demo first",
+      "Check the repo page",
       "Know the limits",
-      "Use a ready-made prompt to ease your holiday to-do list"
+      "One keyboard-driven inbox for all your Gmail accounts"
     ],
-    "thumb": "docs/thumbs/2026-12-06-3-gemini-holiday-trends-and-prompts-to-t.jpg",
-    "preview": "docs/previews/2026-12-06-3-gemini-holiday-trends-and-prompts-to-t.jpg",
-    "created_at": "2026-12-06T21:12:27.291348+00:00"
+    "thumb": "docs/thumbs/2026-12-08-minimail-a-gmail-client-for-multiple-acc.jpg",
+    "preview": "docs/previews/2026-12-08-minimail-a-gmail-client-for-multiple-acc.jpg",
+    "created_at": "2026-12-08T23:51:45.394967+00:00"
   },
   "failures": 0,
   "runs": [
@@ -208,6 +210,52 @@
       "status": "ok",
       "posts_updated": 0,
       "at": "2026-12-07T18:29:50.191760+00:00"
+    },
+    {
+      "type": "generate",
+      "at": "2026-12-08T23:51:01.869464+00:00",
+      "status": "generated",
+      "attempts": [
+        []
+      ],
+      "tokens": {
+        "input": 1433,
+        "output": 994,
+        "cache_read": 0
+      },
+      "format_requested": "repo",
+      "sources": {
+        "Hacker News": 29,
+        "GitHub": 80,
+        "Hugging Face Papers": 25,
+        "Hugging Face Blog": 2,
+        "Google AI": 3,
+        "OpenAI": 6,
+        "Product Hunt": 9,
+        "The Verge": 10,
+        "TechCrunch": 12,
+        "Wired": 6,
+        "The Decoder": 10,
+        "Ars Technica": 7,
+        "MIT Technology Review": 3
+      },
+      "candidates": 8,
+      "format": "repo",
+      "item": {
+        "title": "Minimail – A Gmail client for multiple accounts and AI agents",
+        "source": "Hacker News",
+        "url": "https://github.com/riseandignite/minimail"
+      },
+      "design": "C_editorial",
+      "hook": "One inbox for all your Gmail accounts",
+      "dir": "2026-12-08-minimail-a-gmail-client-for-multiple-acc",
+      "cost_usd": 0.0128
+    },
+    {
+      "type": "publish",
+      "status": "dry_run",
+      "hook": "One inbox for all your Gmail accounts",
+      "at": "2026-12-08T23:51:53.212170+00:00"
     }
   ],
   "followers": [
@@ -258,6 +306,6 @@
       "dedupe_days": 60
     },
     "handle": "@goranai.daily",
-    "updated_at": "2026-12-08T02:41:58.789476+00:00"
+    "updated_at": "2026-12-08T23:51:53.212198+00:00"
   }
 }
