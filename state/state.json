@@ -44,33 +44,8 @@
     "5f2a21e9819a": "2026-12-08T23:51:45.394994+00:00",
     "github.com/riseandignite/minimail": "2026-12-08T23:51:45.394998+00:00"
   },
-  "pending": {
-    "dir": "2026-12-08-minimail-a-gmail-client-for-multiple-acc",
-    "status": "generated",
-    "format": "repo",
-    "design": "C_editorial",
-    "title": "Minimail – A Gmail client for multiple accounts and AI agents",
-    "url": "https://github.com/riseandignite/minimail",
-    "source_name": "Hacker News",
-    "hook": "One inbox for all your Gmail accounts",
-    "hook_style": "specific",
-    "hook_score": 5,
-    "caption": "One keyboard-driven inbox for all your Gmail accounts\n\nSave this post so you can try the demo when you have ten minutes.\n\nSource: github.com/riseandignite/minimail\n\n#Gmail #Productivity #OpenSource #AITools #Email",
-    "slide_titles": [
-      "One inbox for all your Gmail accounts",
-      "Many Gmail accounts, many tabs",
-      "Meet minimail",
-      "Less clutter, more control",
-      "Try the demo first",
-      "Check the repo page",
-      "Know the limits",
-      "One keyboard-driven inbox for all your Gmail accounts"
-    ],
-    "thumb": "docs/thumbs/2026-12-08-minimail-a-gmail-client-for-multiple-acc.jpg",
-    "preview": "docs/previews/2026-12-08-minimail-a-gmail-client-for-multiple-acc.jpg",
-    "created_at": "2026-12-08T23:51:45.394967+00:00"
-  },
-  "failures": 0,
+  "pending": null,
+  "failures": 1,
   "runs": [
     {
       "type": "generate",
@@ -256,6 +231,50 @@
       "status": "dry_run",
       "hook": "One inbox for all your Gmail accounts",
       "at": "2026-12-08T23:51:53.212170+00:00"
+    },
+    {
+      "type": "generate",
+      "at": "2026-12-11T06:16:58.174066+00:00",
+      "status": "rejected",
+      "attempts": [
+        [
+          "no exclamation marks"
+        ],
+        [
+          "no exclamation marks"
+        ]
+      ],
+      "tokens": {
+        "input": 4077,
+        "output": 2405,
+        "cache_read": 2861
+      },
+      "format_requested": "news",
+      "sources": {
+        "Hacker News": 35,
+        "GitHub": 79,
+        "Hugging Face Papers": 25,
+        "Hugging Face Blog": 6,
+        "Google AI": 6,
+        "OpenAI": 10,
+        "Product Hunt": 12,
+        "The Verge": 9,
+        "TechCrunch": 10,
+        "Wired": 8,
+        "The Decoder": 10,
+        "Ars Technica": 9,
+        "MIT Technology Review": 4
+      },
+      "candidates": 8,
+      "format": "news",
+      "item": {
+        "title": "GitLab pushes a prompt injection to every instance",
+        "source": "Hacker News",
+        "url": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/"
+      },
+      "design": "C_editorial",
+      "reason": "failed quality gates twice",
+      "cost_usd": 0.0322
     }
   ],
   "followers": [
@@ -276,6 +295,11 @@
     },
     {
       "date": "2026-12-10",
+      "followers": 0,
+      "media": 1
+    },
+    {
+      "date": "2026-12-11",
       "followers": 0,
       "media": 1
     }
@@ -311,6 +335,6 @@
       "dedupe_days": 60
     },
     "handle": "@goranai.daily",
-    "updated_at": "2026-12-10T03:49:42.757917+00:00"
+    "updated_at": "2026-12-11T06:17:44.035784+00:00"
   }
 }
