@@ -30,7 +30,7 @@ def dedupe(items: list[Item], state: dict) -> list[Item]:
     posted_titles = [Item(id="", kind="news", title=p.get("title", ""), url=p.get("url", ""), source="") for p in state["posted"]]
     keep: list[Item] = []
     for it in sorted(items, key=lambda i: -i.score):
-        if it.id in seen or _canon(it.url) in seen:
+        if it.id in seen or _canon(it.url) in seen or not audience.safe(it):
             continue
         if any(similar(it, p) for p in posted_titles):
             continue
@@ -51,8 +51,9 @@ def _age_hours(it: Item) -> float:
 
 
 def heuristic_score(it: Item) -> float:
-    """Engagement (log-scaled, per-source) with a recency decay."""
-    return math.log1p(max(it.score, 0)) * (0.5 ** (_age_hours(it) / 48)) * audience.fit(it)
+    """Engagement (log-scaled, per-source) with a recency decay. Repos are judged on standing, not on creation date."""
+    decay = 1.0 if it.kind == "repo" else 0.5 ** (_age_hours(it) / 48)
+    return math.log1p(max(it.score, 0)) * decay * audience.fit(it)
 
 
 LAUNCH = re.compile(r"\b(launch\w*|introduc\w*|rolls? out|rolling out|adds?|now (?:lets|has|can)|unveils?|releases?|"

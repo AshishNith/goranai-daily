@@ -133,11 +133,13 @@ def github_trending() -> list[Item]:
         hdr["Authorization"] = f"Bearer {token}"
     out: dict[str, Item] = {}
     day = lambda d: (datetime.now(timezone.utc) - timedelta(days=d)).strftime("%Y-%m-%d")  # noqa: E731
-    queries = [f"topic:llm created:>{day(10)} stars:>200", f"topic:ai-agents created:>{day(14)} stars:>200",
-               f"topic:generative-ai created:>{day(14)} stars:>200", f"topic:mcp created:>{day(21)} stars:>200",
-               f"topic:chatgpt created:>{day(30)} stars:>200", f"topic:ai-tools created:>{day(30)} stars:>150",
+    # Established projects only: brand-new repos with sudden star counts are too often farmed or unsafe.
+    queries = [f"topic:llm pushed:>{day(7)} stars:>3000", f"topic:ai pushed:>{day(7)} stars:>8000",
+               f"topic:ai-tools pushed:>{day(14)} stars:>1000", f"topic:chatgpt pushed:>{day(14)} stars:>3000",
+               f"topic:generative-ai pushed:>{day(7)} stars:>2000",
                f"topic:prompt-engineering pushed:>{day(7)} stars:>1500",
-               f"topic:llm pushed:>{day(3)} stars:>3000", f"topic:ai pushed:>{day(3)} stars:>8000"]
+               f"topic:ai-agents created:{day(400)}..{day(60)} stars:>2000",
+               f"topic:mcp created:{day(400)}..{day(60)} stars:>2000"]
     for q in queries:
         try:
             r = _get("https://api.github.com/search/repositories", headers=hdr,
@@ -177,6 +179,37 @@ def github_meta(item: Item) -> None:
                           language=r.get("language"), topics=r.get("topics", []))
     except Exception as e:  # noqa: BLE001
         log(f"  repo meta failed for {item.title}: {e}")
+
+
+MIN_REPO_AGE_DAYS, MIN_REPO_STARS, MIN_OWNER_AGE_DAYS = 60, 500, 180
+
+
+def _days_since(iso: str) -> int:
+    return (datetime.now(timezone.utc) - datetime.fromisoformat(iso.replace("Z", "+00:00"))).days
+
+
+def repo_distrust(item: Item) -> str:
+    """Why this repo should not be recommended to followers, or "" if it looks trustworthy. Fails closed."""
+    token = config.env("GITHUB_TOKEN")
+    hdr = {"Accept": "application/vnd.github+json"}
+    if token:
+        hdr["Authorization"] = f"Bearer {token}"
+    try:
+        repo = _get(f"https://api.github.com/repos/{item.extra['full_name']}", headers=hdr).json()
+        owner = _get(f"https://api.github.com/users/{repo['owner']['login']}", headers=hdr).json()
+        if repo.get("fork") or repo.get("archived"):
+            return "fork or archived"
+        if _days_since(repo["created_at"]) < MIN_REPO_AGE_DAYS:
+            return f"repo is younger than {MIN_REPO_AGE_DAYS} days"
+        if repo["stargazers_count"] < MIN_REPO_STARS:
+            return f"fewer than {MIN_REPO_STARS} stars"
+        if _days_since(owner["created_at"]) < MIN_OWNER_AGE_DAYS:
+            return "owner account is very new"
+        if not repo.get("license"):
+            return "no license"
+    except Exception as e:  # noqa: BLE001
+        return f"could not check the repo: {e}"
+    return ""
 
 
 def github_readme(item: Item) -> str:

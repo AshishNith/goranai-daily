@@ -77,6 +77,7 @@ jobs:
           [ -f state/state.json ] || { echo "No state yet."; exit 0; }
           DIR=$(python -c "import json;p=json.load(open('state/state.json'))['pending'];print(p['dir'] if p and p['status']=='generated' else '')")
           if [ -z "$DIR" ]; then echo "Nothing pending."; exit 0; fi
+          if [ ! -d "output/posts/$DIR" ]; then echo "Images were pushed by an earlier run."; exit 0; fi
           REMOTE="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           rm -rf /tmp/media
           if git ls-remote --exit-code --heads "$REMOTE" media >/dev/null 2>&1; then

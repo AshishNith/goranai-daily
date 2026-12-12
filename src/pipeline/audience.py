@@ -29,6 +29,21 @@ EVERYDAY = re.compile(
 PAPER_PENALTY = 0.35        # research papers are rarely a good first post for beginners
 
 
+# Never post these, whatever the format.
+UNSAFE = re.compile(r"\b(porn\w*|nsfw|nudif\w*|undress\w*|casino|gambling)\b", re.I)
+# Never recommend a repo or tool that advertises these.
+UNSAFE_PRODUCT = re.compile(
+    r"\b(uncensored|abliterat\w*|jailbr\w*|crack(?:ed|er)?|keygen|aimbot|cheats?|stealer|deepfakes?|face[- ]?swap\w*|"
+    r"free (?:api )?(?:keys?|tokens?|credits)|\d+ (?:billion|million) tokens|unlimited tokens)\b", re.I)
+
+
+def safe(it: Item) -> bool:
+    text = f"{it.title.replace('-', ' ').replace('_', ' ')} {it.title} {it.text[:600]}"
+    if UNSAFE.search(text):
+        return False
+    return not (it.kind in ("repo", "tool") and UNSAFE_PRODUCT.search(text))
+
+
 def fit(it: Item) -> float:
     text = f"{it.title} {it.text[:400]}"
     jargon = len(JARGON.findall(it.title)) * 2 + len(JARGON.findall(it.text[:400]))

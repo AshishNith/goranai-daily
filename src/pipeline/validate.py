@@ -15,6 +15,7 @@ BANNED = ["link in bio", "game-changer", "game changer", "revolutionary", "mind-
 EMOJI = re.compile("[\U0001F300-\U0001FAFF☀-➿⭐⬆]")
 NUM = re.compile(r"\d[\d,]*(?:\.\d+)?\s?[kKmMbB]?\b\+?")
 MARK = re.compile(r"\*\*|==")
+PIPE_TO_SHELL = re.compile(r"\|\s*(?:sudo\s+)?(?:ba|z)?sh\b|\b(?:iex|Invoke-Expression)\b", re.I)
 
 
 def plain(s: str) -> str:
@@ -79,6 +80,19 @@ def ungrounded_numbers(claims: str, source: str) -> list[str]:
     return sorted(set(bad))
 
 
+# ------------------------------------------------------------------ repair
+def repair(draft: DraftPost) -> DraftPost:
+    """Fix slips that need no rewrite: a hook with no highlighted word gets its first number or longest word marked."""
+    for h in draft.hooks:
+        if h.text.count("==") != 2:
+            bare = h.text.replace("==", "")
+            m = re.search(r"\d[\d,.]*\+?", bare) or max(re.finditer(r"[A-Za-z']+", bare), key=lambda x: len(x[0]),
+                                                        default=None)
+            if m:
+                h.text = f"{bare[:m.start()]}=={m[0]}=={bare[m.end():]}"
+    return draft
+
+
 # ------------------------------------------------------------------ checks
 def _limit(problems: list[str], label: str, s: str, n: int) -> None:
     if len(plain(s)) > n:
@@ -124,8 +138,11 @@ def check(draft: DraftPost, fmt: str, item: Item) -> list[str]:
             if not 1 <= len(s.code) <= 3:
                 p.append(f"{tag} needs 1-3 code lines")
             for line in s.code:
+                if PIPE_TO_SHELL.search(line):
+                    p.append(f"{tag} never show a download-and-run command; use a 'steps' slide instead")
                 if len(line) > config.MAX_CODE_LINE:
-                    p.append(f"{tag} code line too long ({len(line)} > {config.MAX_CODE_LINE}): {line!r}")
+                    p.append(f"{tag} code line too long ({len(line)} > {config.MAX_CODE_LINE}): {line!r}. "
+                             "Do not shorten the command; use a 'steps' slide instead")
         if s.kind == "proscons":
             for lab in (s.good_h, s.good, s.bad_h, s.bad):
                 if not lab.strip():

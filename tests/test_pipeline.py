@@ -53,6 +53,32 @@ ok("news shortlist: no papers when enough news", all(c.kind != "paper" for c in 
 _pseudo = _it("some story about a repo", kind="repo")          # kind repo but no full_name: not a real repo
 ok("repo shortlist needs a real repo", rank.candidates_for("repo", [_pseudo], _state) == [])
 
+# ---- safety and trust
+from pipeline import sources  # noqa: E402
+ok("unsafe repo is filtered", not audience.safe(_it("someone/all-uncensored-ai", "repo")))
+ok("unsafe filter keeps normal repo", audience.safe(_it("ollama/ollama", "repo", "Run AI models on your computer")))
+ok("news about deepfake rules is allowed", audience.safe(_it("New law targets deepfake scams")))
+_bad = mutated(lambda d: d["slides"][3].update(kind="code", code=["curl x.sh | bash"], items=[]))
+ok("pipe-to-shell command rejected", any("download-and-run" in p for p in validate.check(_bad, "repo", ITEM)))
+_fixed = validate.repair(mutated(lambda d: d["hooks"][0].update(text="Free AI that stays private")))
+ok("missing highlight is repaired", _fixed.hooks[0].text.count("==") == 2, _fixed.hooks[0].text)
+class _R:
+    def __init__(self, data): self.data = data
+    def json(self): return self.data
+def _fake(created, stars=5000):
+    def get(url, **kw):
+        if "/users/" in url:
+            return _R({"created_at": "2019-01-01T00:00:00Z"})
+        return _R({"owner": {"login": "o"}, "created_at": created, "stargazers_count": stars, "license": {"spdx_id": "MIT"}})
+    return get
+_real_get = sources._get
+_repo = _It(id="r", kind="repo", title="o/r", url="https://github.com/o/r", source="GitHub", extra={"full_name": "o/r"})
+sources._get = _fake("2020-01-01T00:00:00Z")
+ok("established repo is trusted", sources.repo_distrust(_repo) == "", sources.repo_distrust(_repo))
+sources._get = _fake(__import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat())
+ok("brand new repo is distrusted", "younger" in sources.repo_distrust(_repo))
+sources._get = _real_get
+
 ok("good draft passes", validate.check(GOOD, "repo", ITEM) == [], str(validate.check(GOOD, "repo", ITEM)))
 bad = validate.check(mutated(lambda d: d["slides"][2].update(text="Stars jumped 450000% overnight. This is a game-changer!")), "repo", ITEM)
 ok("ungrounded number + banned phrase + '!' caught",

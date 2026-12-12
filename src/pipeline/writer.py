@@ -47,7 +47,8 @@ SLIDES (you write slides 2-8, exactly 7, in the order and kinds given in the pla
 - text: max 190 characters, 1-2 short sentences. **bold** up to two key phrases.
 - steps / facts items: 2-4 items for steps, exactly 3 for facts. item title max 44 chars, detail max 56 chars.
 - code slide: 1-3 lines of a real command or snippet taken from the source (max 30 chars per line; start a comment
-  line with #). Only use a code slide if the source contains a real command; otherwise use steps.
+  line with #). Only use a code slide if the source contains a real command of 30 characters or fewer per line;
+  otherwise use steps. Never show a download-and-run command (anything piped into sh, bash or iex).
 - proscons: good_h/bad_h short labels in CAPS (e.g. "GOOD FOR", "KEEP IN MIND"); good/bad max 120 chars each.
 - compare: before = a weak prompt, after = the improved prompt (max 150 chars each).
 - cta (last slide): title max 70 chars restating the one-sentence takeaway; text = ONE ask only

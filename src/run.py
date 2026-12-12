@@ -39,6 +39,9 @@ def pick_prompt_theme(s: dict) -> Item:
     return Item(id=f"theme:{theme}", kind="news", title=theme, url="", source="GoRan AI Daily", text="")
 
 
+WRITE_TRIES, TOPIC_TRIES = 3, 3
+
+
 def pick_item(client, s: dict, fmt: str, items: list[Item]) -> Item | None:
     """Walk the ranked shortlist until one has enough source text to teach from."""
     cands = rank.candidates_for(fmt, items, s)
@@ -46,6 +49,13 @@ def pick_item(client, s: dict, fmt: str, items: list[Item]) -> Item | None:
     while cands:
         item = rank.llm_pick(client, fmt, [c for c in cands if c.id not in tried] or cands)
         tried.add(item.id)
+        if fmt == "repo" or item.kind == "repo":
+            why = sources.repo_distrust(item)
+            if why:
+                print(f"  skipping '{item.title}': {why}")
+                st.mark_seen(s, item.id)
+                cands = [c for c in cands if c.id not in tried]
+                continue
         sources.hydrate(item)
         if len(item.text) >= 500:
             return item
@@ -93,79 +103,92 @@ def generate(args) -> int:
 
 def _generate(args, s: dict, rec: dict) -> int:
     if s["pending"] and not args.force:
+        # Only a real, recent, unfinished publish is retried. A dry-run preview is replaced by today's post.
         age_h = (st.now() - datetime.fromisoformat(s["pending"]["created_at"])).total_seconds() / 3600
-        if age_h < 30:
+        live = config.env("POSTING_ENABLED").lower() == "true"
+        if live and age_h < 30 and s["pending"].get("slides"):
             print(f"A post is already pending ({s['pending']['dir']}); publish will retry it.")
             rec["status"] = "kept_pending"
             return 0
-        print(f"Dropping stale pending post {s['pending']['dir']} ({age_h:.0f}h old, never published).")
+        print(f"Dropping pending post {s['pending']['dir']} ({age_h:.0f}h old).")
         s["pending"] = None
     fmt = args.format or config.SCHEDULE[st.now().weekday()]
     rec["format_requested"] = fmt
     client = None if args.offline else writer.make_client()
 
-    item: Item | None = None
-    if args.offline:
-        fx = json.loads(Path(args.offline).read_text(encoding="utf-8"))
-        item, fmt = Item(**fx["item"]), fx["format"]
-    elif fmt == "prompt_tips":
-        item = pick_prompt_theme(s)
-    else:
+    items: list[Item] = []
+    if not args.offline and fmt != "prompt_tips":
         print("Collecting sources ...")
         items = sources.collect()
         rec["sources"] = dict(Counter(i.source for i in items))
-        for f in [fmt] + FALLBACK[fmt]:
-            rec["candidates"] = len(rank.candidates_for(f, items, s))
-            item = pick_item(client, s, f, items)
-            if item:
-                fmt = f
-                break
-    if not item:
-        print("No suitable item found today; skipping (nothing is posted).")
-        rec["status"] = "skipped"
-        rec["reason"] = "no suitable item"
-        return 0
-    rec.update(format=fmt, item={"title": item.title, "source": item.source, "url": item.url})
-    print(f"Format: {fmt} | Item: {item.title} ({item.source})")
 
-    design = st.choose_design(s, seed=st.now().strftime("%Y-%m-%d"))
-    rec["design"] = design
-    out_dir = config.POSTS_DIR / f"{st.now():%Y-%m-%d}-{slugify(item.title)}"
-    if out_dir.exists():
-        shutil.rmtree(out_dir)
-
-    feedback, post = None, None
-    for attempt in (1, 2):
-        try:
-            if args.offline:
-                draft = DraftPost(**json.loads(Path(args.offline).read_text(encoding="utf-8"))["draft"])
-            else:
-                writer.LAST_USAGE.clear()
-                draft = writer.write_post(client, fmt, item, feedback)
-                for k_src, k_dst in (("input", "input"), ("output", "output"), ("cache_read", "cache_read")):
-                    rec["tokens"][k_dst] += writer.LAST_USAGE.get(k_src, 0)
-        except writer.Refused:
-            print("Model declined this topic; skipping it.")
-            st.mark_seen(s, item.id)
-            rec.update(status="skipped", reason="model declined the topic")
+    post, wanted = None, fmt
+    for topic in range(1, TOPIC_TRIES + 1):
+        item: Item | None = None
+        fmt = wanted
+        if args.offline:
+            fx = json.loads(Path(args.offline).read_text(encoding="utf-8"))
+            item, fmt = Item(**fx["item"]), fx["format"]
+        elif fmt == "prompt_tips":
+            item = pick_prompt_theme(s)
+        else:
+            for f in [wanted] + FALLBACK[wanted]:
+                rec["candidates"] = len(rank.candidates_for(f, items, s))
+                item = pick_item(client, s, f, items)
+                if item:
+                    fmt = f
+                    break
+        if not item:
+            print("No suitable item found today; skipping (nothing is posted).")
+            rec.update(status="skipped", reason="no suitable item")
             return 0
-        problems = validate.check(draft, fmt, item)
-        if not problems:
-            post = validate.finalize(draft, fmt, item)
-            post["id"] = out_dir.name
-            overflow = build.build(post, design, out_dir)
-            if not overflow:
-                rec["attempts"].append([])
+        rec.update(format=fmt, item={"title": item.title, "source": item.source, "url": item.url})
+        print(f"Format: {fmt} | Item: {item.title} ({item.source})")
+
+        design = st.choose_design(s, seed=st.now().strftime("%Y-%m-%d"))
+        rec["design"] = design
+        out_dir = config.POSTS_DIR / f"{st.now():%Y-%m-%d}-{slugify(item.title)}"
+        if out_dir.exists():
+            shutil.rmtree(out_dir)
+
+        feedback, refused = None, False
+        for attempt in range(1, WRITE_TRIES + 1):
+            try:
+                if args.offline:
+                    draft = DraftPost(**json.loads(Path(args.offline).read_text(encoding="utf-8"))["draft"])
+                else:
+                    writer.LAST_USAGE.clear()
+                    draft = writer.write_post(client, fmt, item, feedback)
+                    for key in ("input", "output", "cache_read"):
+                        rec["tokens"][key] += writer.LAST_USAGE.get(key, 0)
+            except writer.Refused:
+                print("Model declined this topic; skipping it.")
+                refused = True
                 break
-            problems = [f"slide {n} text does not fit the layout: shorten its title/text/items" for n in overflow]
-        print(f"  attempt {attempt} rejected:\n    " + "\n    ".join(problems))
-        rec["attempts"].append(problems[:6])
-        feedback = "\n".join(f"- {p}" for p in problems)
-        post = None
+            draft = validate.repair(draft)
+            problems = validate.check(draft, fmt, item)
+            if not problems:
+                post = validate.finalize(draft, fmt, item)
+                post["id"] = out_dir.name
+                overflow = build.build(post, design, out_dir)
+                if not overflow:
+                    rec["attempts"].append([])
+                    break
+                problems = [f"slide {n} text does not fit the layout: shorten its title/text/items" for n in overflow]
+            print(f"  attempt {attempt} rejected:\n    " + "\n    ".join(problems))
+            rec["attempts"].append(problems[:6])
+            feedback = "\n".join(f"- {p}" for p in problems)
+            post = None
+        if post is not None:
+            break
+        st.mark_seen(s, item.id)              # this topic will not be tried again; move to the next one
+        print(f"Topic {topic}/{TOPIC_TRIES} did not pass" + (" (declined)." if refused else " the quality gates."))
+        if args.offline:
+            break
     if post is None:
         print("Could not produce a post that passes the quality gates; skipping (nothing is posted).")
         s["failures"] += 1
-        rec.update(status="rejected", reason="failed quality gates twice")
+        rec.update(status="rejected", reason="failed quality gates")
         return 1
 
     build.save_post_json(post, out_dir)
@@ -174,7 +197,7 @@ def _generate(args, s: dict, rec: dict) -> int:
                     "url": item.url, "source_name": item.source, "hook": validate.plain(post["slides"][0]["title"]),
                     "hook_style": post["hook_style"], "hook_score": post["hook_score"], "caption": post["caption"],
                     "slide_titles": [validate.plain(x.get("title", "")) for x in post["slides"]],
-                    "thumb": thumb, "preview": preview, "created_at": st.now().isoformat()}
+                    "thumb": thumb, "preview": preview, "slides": len(post["slides"]), "created_at": st.now().isoformat()}
     st.mark_seen(s, item.id, *([rank._canon(item.url)] if item.url else []))
     s["failures"] = 0
     rec.update(status="generated", hook=s["pending"]["hook"], dir=out_dir.name)
@@ -193,9 +216,10 @@ def publish_cmd(args) -> int:
     repo = config.env("GITHUB_REPOSITORY")
     base = f"https://raw.githubusercontent.com/{repo}/{config.MEDIA_BRANCH}/posts/{p['dir']}"
     out_dir = config.POSTS_DIR / p["dir"]
-    n = len(list(out_dir.glob("slide_*.jpg")))
+    n = len(list(out_dir.glob("slide_*.jpg"))) or p.get("slides", 0)
     urls = [f"{base}/slide_{i:02d}.jpg" for i in range(1, n + 1)]
-    caption = (out_dir / "caption.txt").read_text(encoding="utf-8")
+    cap_file = out_dir / "caption.txt"
+    caption = cap_file.read_text(encoding="utf-8") if cap_file.exists() else p["caption"]
     print(f"Post: {p['hook']}\nSlides: {n}\nFirst image URL: {urls[0]}\nCaption:\n{caption}\n")
     if args.dry_run or config.env("POSTING_ENABLED").lower() != "true":
         print("DRY RUN: not posting (set POSTING_ENABLED=true to post for real).")
