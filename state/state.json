@@ -45,7 +45,7 @@
     "github.com/riseandignite/minimail": "2026-12-08T23:51:45.394998+00:00"
   },
   "pending": null,
-  "failures": 1,
+  "failures": 2,
   "runs": [
     {
       "type": "generate",
@@ -275,6 +275,52 @@
       "design": "C_editorial",
       "reason": "failed quality gates twice",
       "cost_usd": 0.0322
+    },
+    {
+      "type": "generate",
+      "at": "2026-12-12T06:15:14.824715+00:00",
+      "status": "rejected",
+      "attempts": [
+        [
+          "hook must wrap exactly one word in ==...==: '5,243 stars for a free AI that stays on your PC'",
+          "slide 5 (code) code line too long (94 > 32): 'curl -fsSL https://raw.githubusercontent.com/51bodila/all-uncensored-ai/main/install.sh | bash'",
+          "sentence too long (21 words): 'It is a tool that checks your device, picks a ranked model that fits, '"
+        ],
+        [
+          "slide 5 (code) code line too long (59 > 32): 'git clone https://github.com/51bodila/all-uncensored-ai.git'"
+        ]
+      ],
+      "tokens": {
+        "input": 6621,
+        "output": 1874,
+        "cache_read": 2861
+      },
+      "format_requested": "repo",
+      "sources": {
+        "Hacker News": 36,
+        "GitHub": 79,
+        "Hugging Face Papers": 25,
+        "Hugging Face Blog": 6,
+        "Google AI": 6,
+        "OpenAI": 12,
+        "Product Hunt": 10,
+        "The Verge": 8,
+        "TechCrunch": 9,
+        "Wired": 8,
+        "The Decoder": 10,
+        "Ars Technica": 9,
+        "MIT Technology Review": 4
+      },
+      "candidates": 8,
+      "format": "repo",
+      "item": {
+        "title": "51bodila/all-uncensored-ai",
+        "source": "GitHub",
+        "url": "https://github.com/51bodila/all-uncensored-ai"
+      },
+      "design": "C_editorial",
+      "reason": "failed quality gates twice",
+      "cost_usd": 0.032
     }
   ],
   "followers": [
@@ -300,6 +346,11 @@
     },
     {
       "date": "2026-12-11",
+      "followers": 0,
+      "media": 1
+    },
+    {
+      "date": "2026-12-12",
       "followers": 0,
       "media": 1
     }
@@ -335,6 +386,6 @@
       "dedupe_days": 60
     },
     "handle": "@goranai.daily",
-    "updated_at": "2026-12-11T06:17:44.035784+00:00"
+    "updated_at": "2026-12-12T06:15:53.822000+00:00"
   }
 }
