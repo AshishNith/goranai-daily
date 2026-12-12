@@ -42,10 +42,38 @@
     "62820b412c11": "2026-12-06T21:12:27.291381+00:00",
     "blog.google/innovation-and-ai/products/gemini-app/holiday-trends-tips-prompts-2026": "2026-12-06T21:12:27.291385+00:00",
     "5f2a21e9819a": "2026-12-08T23:51:45.394994+00:00",
-    "github.com/riseandignite/minimail": "2026-12-08T23:51:45.394998+00:00"
+    "github.com/riseandignite/minimail": "2026-12-08T23:51:45.394998+00:00",
+    "951e467dcf0c": "2026-12-12T19:18:39.107750+00:00",
+    "github.com/f/prompts.chat": "2026-12-12T19:18:39.107753+00:00"
   },
-  "pending": null,
-  "failures": 2,
+  "pending": {
+    "dir": "2026-12-12-f-prompts-chat",
+    "status": "generated",
+    "format": "repo",
+    "design": "C_editorial",
+    "title": "f/prompts.chat",
+    "url": "https://github.com/f/prompts.chat",
+    "source_name": "GitHub",
+    "hook": "179,907 stars: a free library of AI prompts",
+    "hook_style": "specific",
+    "hook_score": 5,
+    "caption": "Copy a proven prompt instead of starting from zero\n\nSave this post so you can find the prompt library next time you open an AI chat.\n\nSource: github.com/f/prompts.chat\n\n#AI #ChatGPT #Prompts #OpenSource #PromptEngineering",
+    "slide_titles": [
+      "179,907 stars: a free library of AI prompts",
+      "Staring at a blank chat box",
+      "prompts.chat is a prompt library",
+      "Borrow a good prompt, skip the guessing",
+      "Try it in three steps",
+      "Check these on the repo page",
+      "Good start, not magic",
+      "Copy a proven prompt instead of starting from zero"
+    ],
+    "thumb": "docs/thumbs/2026-12-12-f-prompts-chat.jpg",
+    "preview": "docs/previews/2026-12-12-f-prompts-chat.jpg",
+    "slides": 8,
+    "created_at": "2026-12-12T19:18:39.107712+00:00"
+  },
+  "failures": 0,
   "runs": [
     {
       "type": "generate",
@@ -321,6 +349,52 @@
       "design": "C_editorial",
       "reason": "failed quality gates twice",
       "cost_usd": 0.032
+    },
+    {
+      "type": "generate",
+      "at": "2026-12-12T19:18:07.603327+00:00",
+      "status": "generated",
+      "attempts": [
+        []
+      ],
+      "tokens": {
+        "input": 3032,
+        "output": 1128,
+        "cache_read": 0
+      },
+      "format_requested": "repo",
+      "sources": {
+        "Hacker News": 36,
+        "GitHub": 77,
+        "Hugging Face Papers": 25,
+        "Hugging Face Blog": 6,
+        "Google AI": 5,
+        "OpenAI": 12,
+        "Product Hunt": 7,
+        "The Verge": 8,
+        "TechCrunch": 9,
+        "Wired": 8,
+        "The Decoder": 10,
+        "Ars Technica": 7,
+        "MIT Technology Review": 2
+      },
+      "candidates": 8,
+      "format": "repo",
+      "item": {
+        "title": "f/prompts.chat",
+        "source": "GitHub",
+        "url": "https://github.com/f/prompts.chat"
+      },
+      "design": "C_editorial",
+      "hook": "179,907 stars: a free library of AI prompts",
+      "dir": "2026-12-12-f-prompts-chat",
+      "cost_usd": 0.0173
+    },
+    {
+      "type": "publish",
+      "status": "dry_run",
+      "hook": "179,907 stars: a free library of AI prompts",
+      "at": "2026-12-12T19:18:45.997236+00:00"
     }
   ],
   "followers": [
@@ -386,6 +460,6 @@
       "dedupe_days": 60
     },
     "handle": "@goranai.daily",
-    "updated_at": "2026-12-12T06:15:53.822000+00:00"
+    "updated_at": "2026-12-12T19:18:45.997268+00:00"
   }
 }
