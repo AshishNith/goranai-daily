@@ -44,34 +44,36 @@
     "5f2a21e9819a": "2026-12-08T23:51:45.394994+00:00",
     "github.com/riseandignite/minimail": "2026-12-08T23:51:45.394998+00:00",
     "951e467dcf0c": "2026-12-12T19:18:39.107750+00:00",
-    "github.com/f/prompts.chat": "2026-12-12T19:18:39.107753+00:00"
+    "github.com/f/prompts.chat": "2026-12-12T19:18:39.107753+00:00",
+    "9caa8b5fa149": "2026-12-13T04:59:12.113996+00:00",
+    "wired.com/story/whatsapp-launches-a-scam-alert-tool-heres-how-it-works-and-how-to-turn-it-on": "2026-12-13T04:59:12.113999+00:00"
   },
   "pending": {
-    "dir": "2026-12-12-f-prompts-chat",
+    "dir": "2026-12-13-whatsapp-is-launching-a-scam-alert-tool-",
     "status": "generated",
-    "format": "repo",
+    "format": "tool",
     "design": "C_editorial",
-    "title": "f/prompts.chat",
-    "url": "https://github.com/f/prompts.chat",
-    "source_name": "GitHub",
-    "hook": "179,907 stars: a free library of AI prompts",
+    "title": "WhatsApp Is Launching a Scam Alert Tool. Here’s How It Works",
+    "url": "https://www.wired.com/story/whatsapp-launches-a-scam-alert-tool-heres-how-it-works-and-how-to-turn-it-on/",
+    "source_name": "Wired",
+    "hook": "43% of messaging scams used WhatsApp. Get an alert",
     "hook_style": "specific",
-    "hook_score": 5,
-    "caption": "Copy a proven prompt instead of starting from zero\n\nSave this post so you can find the prompt library next time you open an AI chat.\n\nSource: github.com/f/prompts.chat\n\n#AI #ChatGPT #Prompts #OpenSource #PromptEngineering",
+    "hook_score": 4,
+    "caption": "Turn on Scam Alert to get a warning before you reply\n\nSave this post so you can find the steps when you need them.\n\nSource: wired.com/story/whatsapp-launches-a-scam-al…\n\n#WhatsApp #ScamAlert #OnlineSafety #Privacy #AI",
     "slide_titles": [
-      "179,907 stars: a free library of AI prompts",
-      "Staring at a blank chat box",
-      "prompts.chat is a prompt library",
-      "Borrow a good prompt, skip the guessing",
-      "Try it in three steps",
-      "Check these on the repo page",
-      "Good start, not magic",
-      "Copy a proven prompt instead of starting from zero"
+      "43% of messaging scams used WhatsApp. Get an alert",
+      "Scammers love WhatsApp",
+      "A warning inside your chat",
+      "Your chats stay private",
+      "Turn it on in 3 steps",
+      "What the source states",
+      "Know the limits",
+      "Turn on Scam Alert to get a warning before you reply"
     ],
-    "thumb": "docs/thumbs/2026-12-12-f-prompts-chat.jpg",
-    "preview": "docs/previews/2026-12-12-f-prompts-chat.jpg",
+    "thumb": "docs/thumbs/2026-12-13-whatsapp-is-launching-a-scam-alert-tool-.jpg",
+    "preview": "docs/previews/2026-12-13-whatsapp-is-launching-a-scam-alert-tool-.jpg",
     "slides": 8,
-    "created_at": "2026-12-12T19:18:39.107712+00:00"
+    "created_at": "2026-12-13T04:59:12.113965+00:00"
   },
   "failures": 0,
   "runs": [
@@ -395,6 +397,56 @@
       "status": "dry_run",
       "hook": "179,907 stars: a free library of AI prompts",
       "at": "2026-12-12T19:18:45.997236+00:00"
+    },
+    {
+      "type": "generate",
+      "at": "2026-12-13T04:58:37.415157+00:00",
+      "status": "generated",
+      "attempts": [
+        [
+          "slide 7 (proscons) bad is 130 chars (max 125): 'It is in Beta and starts in English-speaking countries. Othe'",
+          "sentence too long (21 words): 'WhatsApp is rolling out a feature that warns you when an unknown sende'"
+        ],
+        []
+      ],
+      "tokens": {
+        "input": 3195,
+        "output": 2067,
+        "cache_read": 2900
+      },
+      "format_requested": "tool",
+      "sources": {
+        "Hacker News": 32,
+        "GitHub": 76,
+        "Hugging Face Papers": 25,
+        "Hugging Face Blog": 6,
+        "Google AI": 5,
+        "OpenAI": 12,
+        "Product Hunt": 6,
+        "The Verge": 8,
+        "TechCrunch": 8,
+        "Wired": 8,
+        "The Decoder": 10,
+        "Ars Technica": 7,
+        "MIT Technology Review": 2
+      },
+      "candidates": 8,
+      "format": "tool",
+      "item": {
+        "title": "WhatsApp Is Launching a Scam Alert Tool. Here’s How It Works",
+        "source": "Wired",
+        "url": "https://www.wired.com/story/whatsapp-launches-a-scam-alert-tool-heres-how-it-works-and-how-to-turn-it-on/"
+      },
+      "design": "C_editorial",
+      "hook": "43% of messaging scams used WhatsApp. Get an alert",
+      "dir": "2026-12-13-whatsapp-is-launching-a-scam-alert-tool-",
+      "cost_usd": 0.0271
+    },
+    {
+      "type": "publish",
+      "status": "dry_run",
+      "hook": "43% of messaging scams used WhatsApp. Get an alert",
+      "at": "2026-12-13T04:59:18.069763+00:00"
     }
   ],
   "followers": [
@@ -425,6 +477,11 @@
     },
     {
       "date": "2026-12-12",
+      "followers": 0,
+      "media": 1
+    },
+    {
+      "date": "2026-12-13",
       "followers": 0,
       "media": 1
     }
@@ -460,6 +517,6 @@
       "dedupe_days": 60
     },
     "handle": "@goranai.daily",
-    "updated_at": "2026-12-12T19:18:45.997268+00:00"
+    "updated_at": "2026-12-13T04:59:18.069790+00:00"
   }
 }
