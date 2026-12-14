@@ -46,34 +46,36 @@
     "951e467dcf0c": "2026-12-12T19:18:39.107750+00:00",
     "github.com/f/prompts.chat": "2026-12-12T19:18:39.107753+00:00",
     "9caa8b5fa149": "2026-12-13T04:59:12.113996+00:00",
-    "wired.com/story/whatsapp-launches-a-scam-alert-tool-heres-how-it-works-and-how-to-turn-it-on": "2026-12-13T04:59:12.113999+00:00"
+    "wired.com/story/whatsapp-launches-a-scam-alert-tool-heres-how-it-works-and-how-to-turn-it-on": "2026-12-13T04:59:12.113999+00:00",
+    "3e65dc8e5205": "2026-12-14T04:03:19.815697+00:00",
+    "the-decoder.com/people-worry-theyll-forget-how-to-think-for-themselves-anthropic-survey-finds": "2026-12-14T04:03:19.815701+00:00"
   },
   "pending": {
-    "dir": "2026-12-13-whatsapp-is-launching-a-scam-alert-tool-",
+    "dir": "2026-12-14-people-worry-they-ll-forget-how-to-think",
     "status": "generated",
-    "format": "tool",
+    "format": "news",
     "design": "C_editorial",
-    "title": "WhatsApp Is Launching a Scam Alert Tool. Here’s How It Works",
-    "url": "https://www.wired.com/story/whatsapp-launches-a-scam-alert-tool-heres-how-it-works-and-how-to-turn-it-on/",
-    "source_name": "Wired",
-    "hook": "43% of messaging scams used WhatsApp. Get an alert",
+    "title": "People worry they'll forget how to think for themselves, Anthropic survey finds",
+    "url": "https://the-decoder.com/people-worry-theyll-forget-how-to-think-for-themselves-anthropic-survey-finds/",
+    "source_name": "The Decoder",
+    "hook": "62% of AI users who worried saw overreliance already",
     "hook_style": "specific",
     "hook_score": 4,
-    "caption": "Turn on Scam Alert to get a warning before you reply\n\nSave this post so you can find the steps when you need them.\n\nSource: wired.com/story/whatsapp-launches-a-scam-al…\n\n#WhatsApp #ScamAlert #OnlineSafety #Privacy #AI",
+    "caption": "Many AI users worry they are forgetting how to think\n\nSave this post, and next time try thinking first before you ask AI.\n\nSource: the-decoder.com/people-worry-theyll-forget-…\n\n#AI #Anthropic #Claude #CriticalThinking #AINews",
     "slide_titles": [
-      "43% of messaging scams used WhatsApp. Get an alert",
-      "Scammers love WhatsApp",
-      "A warning inside your chat",
-      "Your chats stay private",
-      "Turn it on in 3 steps",
-      "What the source states",
-      "Know the limits",
-      "Turn on Scam Alert to get a warning before you reply"
+      "62% of AI users who worried saw overreliance already",
+      "Anthropic asked 490,074 people about AI",
+      "Many users already notice the habit",
+      "Asking AI first can become a habit",
+      "Notice your own habit",
+      "Check the numbers yourself",
+      "What the survey can't tell you",
+      "Many AI users worry they are forgetting how to think"
     ],
-    "thumb": "docs/thumbs/2026-12-13-whatsapp-is-launching-a-scam-alert-tool-.jpg",
-    "preview": "docs/previews/2026-12-13-whatsapp-is-launching-a-scam-alert-tool-.jpg",
+    "thumb": "docs/thumbs/2026-12-14-people-worry-they-ll-forget-how-to-think.jpg",
+    "preview": "docs/previews/2026-12-14-people-worry-they-ll-forget-how-to-think.jpg",
     "slides": 8,
-    "created_at": "2026-12-13T04:59:12.113965+00:00"
+    "created_at": "2026-12-14T04:03:19.815667+00:00"
   },
   "failures": 0,
   "runs": [
@@ -447,6 +449,52 @@
       "status": "dry_run",
       "hook": "43% of messaging scams used WhatsApp. Get an alert",
       "at": "2026-12-13T04:59:18.069763+00:00"
+    },
+    {
+      "type": "generate",
+      "at": "2026-12-14T04:02:42.771859+00:00",
+      "status": "generated",
+      "attempts": [
+        []
+      ],
+      "tokens": {
+        "input": 1059,
+        "output": 1048,
+        "cache_read": 0
+      },
+      "format_requested": "news",
+      "sources": {
+        "Hacker News": 23,
+        "GitHub": 77,
+        "Hugging Face Papers": 25,
+        "Hugging Face Blog": 5,
+        "Google AI": 3,
+        "OpenAI": 9,
+        "Product Hunt": 5,
+        "The Verge": 8,
+        "TechCrunch": 8,
+        "Wired": 8,
+        "The Decoder": 10,
+        "Ars Technica": 2,
+        "MIT Technology Review": 1
+      },
+      "candidates": 8,
+      "format": "news",
+      "item": {
+        "title": "People worry they'll forget how to think for themselves, Anthropic survey finds",
+        "source": "The Decoder",
+        "url": "https://the-decoder.com/people-worry-theyll-forget-how-to-think-for-themselves-anthropic-survey-finds/"
+      },
+      "design": "C_editorial",
+      "hook": "62% of AI users who worried saw overreliance already",
+      "dir": "2026-12-14-people-worry-they-ll-forget-how-to-think",
+      "cost_usd": 0.0126
+    },
+    {
+      "type": "publish",
+      "status": "dry_run",
+      "hook": "62% of AI users who worried saw overreliance already",
+      "at": "2026-12-14T04:03:27.782976+00:00"
     }
   ],
   "followers": [
@@ -484,6 +532,11 @@
       "date": "2026-12-13",
       "followers": 0,
       "media": 1
+    },
+    {
+      "date": "2026-12-14",
+      "followers": 0,
+      "media": 1
     }
   ],
   "meta": {
@@ -517,6 +570,6 @@
       "dedupe_days": 60
     },
     "handle": "@goranai.daily",
-    "updated_at": "2026-12-13T04:59:18.069790+00:00"
+    "updated_at": "2026-12-14T04:03:27.783023+00:00"
   }
 }
