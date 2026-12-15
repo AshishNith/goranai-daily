@@ -48,34 +48,36 @@
     "9caa8b5fa149": "2026-12-13T04:59:12.113996+00:00",
     "wired.com/story/whatsapp-launches-a-scam-alert-tool-heres-how-it-works-and-how-to-turn-it-on": "2026-12-13T04:59:12.113999+00:00",
     "3e65dc8e5205": "2026-12-14T04:03:19.815697+00:00",
-    "the-decoder.com/people-worry-theyll-forget-how-to-think-for-themselves-anthropic-survey-finds": "2026-12-14T04:03:19.815701+00:00"
+    "the-decoder.com/people-worry-theyll-forget-how-to-think-for-themselves-anthropic-survey-finds": "2026-12-14T04:03:19.815701+00:00",
+    "3ee3cc6dee00": "2026-12-15T10:26:18.796934+00:00",
+    "github.com/linshenkx/prompt-optimizer": "2026-12-15T10:26:18.796938+00:00"
   },
   "pending": {
-    "dir": "2026-12-14-people-worry-they-ll-forget-how-to-think",
+    "dir": "2026-12-15-linshenkx-prompt-optimizer",
     "status": "generated",
-    "format": "news",
+    "format": "repo",
     "design": "C_editorial",
-    "title": "People worry they'll forget how to think for themselves, Anthropic survey finds",
-    "url": "https://the-decoder.com/people-worry-theyll-forget-how-to-think-for-themselves-anthropic-survey-finds/",
-    "source_name": "The Decoder",
-    "hook": "62% of AI users who worried saw overreliance already",
+    "title": "linshenkx/prompt-optimizer",
+    "url": "https://github.com/linshenkx/prompt-optimizer",
+    "source_name": "GitHub",
+    "hook": "43,700 stars for a tool that fixes your AI prompts",
     "hook_style": "specific",
     "hook_score": 4,
-    "caption": "Many AI users worry they are forgetting how to think\n\nSave this post, and next time try thinking first before you ask AI.\n\nSource: the-decoder.com/people-worry-theyll-forget-…\n\n#AI #Anthropic #Claude #CriticalThinking #AINews",
+    "caption": "A clearer prompt gets you a better AI answer\n\nSave this post so you can try Prompt Optimizer on your next AI chat.\n\nSource: github.com/linshenkx/prompt-optimizer\n\n#AItools #PromptEngineering #GitHub #ChatGPT #Productivity",
     "slide_titles": [
-      "62% of AI users who worried saw overreliance already",
-      "Anthropic asked 490,074 people about AI",
-      "Many users already notice the habit",
-      "Asking AI first can become a habit",
-      "Notice your own habit",
-      "Check the numbers yourself",
-      "What the survey can't tell you",
-      "Many AI users worry they are forgetting how to think"
+      "43,700 stars for a tool that fixes your AI prompts",
+      "AI answers are only as good as your ask",
+      "Meet Prompt Optimizer",
+      "Better asks save you time",
+      "Try it in 3 steps",
+      "Check the repo page",
+      "Know what you need first",
+      "A clearer prompt gets you a better AI answer"
     ],
-    "thumb": "docs/thumbs/2026-12-14-people-worry-they-ll-forget-how-to-think.jpg",
-    "preview": "docs/previews/2026-12-14-people-worry-they-ll-forget-how-to-think.jpg",
+    "thumb": "docs/thumbs/2026-12-15-linshenkx-prompt-optimizer.jpg",
+    "preview": "docs/previews/2026-12-15-linshenkx-prompt-optimizer.jpg",
     "slides": 8,
-    "created_at": "2026-12-14T04:03:19.815667+00:00"
+    "created_at": "2026-12-15T10:26:18.796904+00:00"
   },
   "failures": 0,
   "runs": [
@@ -501,6 +503,55 @@
       "status": "ok",
       "posts_updated": 0,
       "at": "2026-12-15T00:35:42.470107+00:00"
+    },
+    {
+      "type": "generate",
+      "at": "2026-12-15T10:25:26.712811+00:00",
+      "status": "generated",
+      "attempts": [
+        [
+          "slide 7 (proscons) bad is 147 chars (max 125): 'You must connect your own AI model first. The license shows '"
+        ],
+        []
+      ],
+      "tokens": {
+        "input": 6495,
+        "output": 2276,
+        "cache_read": 2900
+      },
+      "format_requested": "repo",
+      "sources": {
+        "Hacker News": 27,
+        "GitHub": 76,
+        "Hugging Face Papers": 25,
+        "Hugging Face Blog": 2,
+        "Google AI": 1,
+        "OpenAI": 9,
+        "Product Hunt": 10,
+        "The Verge": 9,
+        "TechCrunch": 12,
+        "Wired": 8,
+        "The Decoder": 9,
+        "Ars Technica": 4,
+        "MIT Technology Review": 3
+      },
+      "candidates": 8,
+      "format": "repo",
+      "item": {
+        "title": "linshenkx/prompt-optimizer",
+        "source": "GitHub",
+        "url": "https://github.com/linshenkx/prompt-optimizer"
+      },
+      "design": "C_editorial",
+      "hook": "43,700 stars for a tool that fixes your AI prompts",
+      "dir": "2026-12-15-linshenkx-prompt-optimizer",
+      "cost_usd": 0.0357
+    },
+    {
+      "type": "publish",
+      "status": "dry_run",
+      "hook": "43,700 stars for a tool that fixes your AI prompts",
+      "at": "2026-12-15T10:26:27.005452+00:00"
     }
   ],
   "followers": [
@@ -581,6 +632,6 @@
       "dedupe_days": 60
     },
     "handle": "@goranai.daily",
-    "updated_at": "2026-12-15T00:35:42.470136+00:00"
+    "updated_at": "2026-12-15T10:26:27.005480+00:00"
   }
 }
