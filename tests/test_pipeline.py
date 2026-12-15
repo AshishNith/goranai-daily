@@ -57,6 +57,8 @@ ok("repo shortlist needs a real repo", rank.candidates_for("repo", [_pseudo], _s
 from pipeline import sources  # noqa: E402
 ok("unsafe repo is filtered", not audience.safe(_it("someone/all-uncensored-ai", "repo")))
 ok("unsafe filter keeps normal repo", audience.safe(_it("ollama/ollama", "repo", "Run AI models on your computer")))
+ok("suggestive news is filtered", not audience.safe(_it("Google\u2019s Latest AI Model Let Me Strip My Selfie\u2014and Yank the Briefs Down")))
+ok("everyday news stays", audience.safe(_it("Gemini now edits your photos from a text request")))
 ok("news about deepfake rules is allowed", audience.safe(_it("New law targets deepfake scams")))
 _bad = mutated(lambda d: d["slides"][3].update(kind="code", code=["curl x.sh | bash"], items=[]))
 ok("pipe-to-shell command rejected", any("download-and-run" in p for p in validate.check(_bad, "repo", ITEM)))

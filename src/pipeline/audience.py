@@ -30,7 +30,9 @@ PAPER_PENALTY = 0.35        # research papers are rarely a good first post for b
 
 
 # Never post these, whatever the format.
-UNSAFE = re.compile(r"\b(porn\w*|nsfw|nudif\w*|undress\w*|casino|gambling)\b", re.I)
+UNSAFE = re.compile(r"\b(porn\w*|nsfw|nudif\w*|undress\w*|casino|gambling|nude|naked|lingerie|bikini|underwear|"
+                    r"briefs|strip(?:s|ped|ping)? (?:my|her|his|their)|sex|sexual\w*|explicit|erotic\w*|onlyfans|"
+                    r"child abuse|self[- ]harm|suicide)\b", re.I)
 # Never recommend a repo or tool that advertises these.
 UNSAFE_PRODUCT = re.compile(
     r"\b(uncensored|abliterat\w*|jailbr\w*|crack(?:ed|er)?|keygen|aimbot|cheats?|stealer|deepfakes?|face[- ]?swap\w*|"
