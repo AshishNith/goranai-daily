@@ -495,6 +495,12 @@
       "status": "dry_run",
       "hook": "62% of AI users who worried saw overreliance already",
       "at": "2026-12-14T04:03:27.782976+00:00"
+    },
+    {
+      "type": "insights",
+      "status": "ok",
+      "posts_updated": 0,
+      "at": "2026-12-15T00:35:42.470107+00:00"
     }
   ],
   "followers": [
@@ -537,6 +543,11 @@
       "date": "2026-12-14",
       "followers": 0,
       "media": 1
+    },
+    {
+      "date": "2026-12-15",
+      "followers": 0,
+      "media": 1
     }
   ],
   "meta": {
@@ -570,6 +581,6 @@
       "dedupe_days": 60
     },
     "handle": "@goranai.daily",
-    "updated_at": "2026-12-14T04:03:27.783023+00:00"
+    "updated_at": "2026-12-15T00:35:42.470136+00:00"
   }
 }
