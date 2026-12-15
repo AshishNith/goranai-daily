@@ -50,34 +50,36 @@
     "3e65dc8e5205": "2026-12-14T04:03:19.815697+00:00",
     "the-decoder.com/people-worry-theyll-forget-how-to-think-for-themselves-anthropic-survey-finds": "2026-12-14T04:03:19.815701+00:00",
     "3ee3cc6dee00": "2026-12-15T10:26:18.796934+00:00",
-    "github.com/linshenkx/prompt-optimizer": "2026-12-15T10:26:18.796938+00:00"
+    "github.com/linshenkx/prompt-optimizer": "2026-12-15T10:26:18.796938+00:00",
+    "b6f0c9e2b566": "2026-12-15T12:06:06.560062+00:00",
+    "wired.com/story/google-nano-banana-3-ai-model-let-me-strip-my-selfie-and-yank-the-briefs-down": "2026-12-15T12:06:06.560065+00:00"
   },
   "pending": {
-    "dir": "2026-12-15-linshenkx-prompt-optimizer",
+    "dir": "2026-12-15-google-s-latest-ai-model-let-me-strip-my",
     "status": "generated",
-    "format": "repo",
+    "format": "news",
     "design": "C_editorial",
-    "title": "linshenkx/prompt-optimizer",
-    "url": "https://github.com/linshenkx/prompt-optimizer",
-    "source_name": "GitHub",
-    "hook": "43,700 stars for a tool that fixes your AI prompts",
+    "title": "Google’s Latest AI Model Let Me Strip My Selfie—and Yank the Briefs Down",
+    "url": "https://www.wired.com/story/google-nano-banana-3-ai-model-let-me-strip-my-selfie-and-yank-the-briefs-down/",
+    "source_name": "Wired",
+    "hook": "Nano Banana 3 edits your photo with no typing at all",
     "hook_style": "specific",
     "hook_score": 4,
-    "caption": "A clearer prompt gets you a better AI answer\n\nSave this post so you can try Prompt Optimizer on your next AI chat.\n\nSource: github.com/linshenkx/prompt-optimizer\n\n#AItools #PromptEngineering #GitHub #ChatGPT #Productivity",
+    "caption": "New AI photo tools are easy, free, and need care\n\nShare this with someone who posts selfies online.\n\nSource: wired.com/story/google-nano-banana-3-ai-mod…\n\n#AI #Google #NanoBanana3 #Deepfakes #DigitalSafety",
     "slide_titles": [
-      "43,700 stars for a tool that fixes your AI prompts",
-      "AI answers are only as good as your ask",
-      "Meet Prompt Optimizer",
-      "Better asks save you time",
-      "Try it in 3 steps",
-      "Check the repo page",
-      "Know what you need first",
-      "A clearer prompt gets you a better AI answer"
+      "Nano Banana 3 edits your photo with no typing at all",
+      "Google's new image tool is very easy to use",
+      "Anyone can now fake a photo of a person",
+      "Editing no longer needs words",
+      "Use it for normal edits",
+      "Three things to check in the Wired story",
+      "Safeguards exist, but they are not perfect",
+      "New AI photo tools are easy, free, and need care"
     ],
-    "thumb": "docs/thumbs/2026-12-15-linshenkx-prompt-optimizer.jpg",
-    "preview": "docs/previews/2026-12-15-linshenkx-prompt-optimizer.jpg",
+    "thumb": "docs/thumbs/2026-12-15-google-s-latest-ai-model-let-me-strip-my.jpg",
+    "preview": "docs/previews/2026-12-15-google-s-latest-ai-model-let-me-strip-my.jpg",
     "slides": 8,
-    "created_at": "2026-12-15T10:26:18.796904+00:00"
+    "created_at": "2026-12-15T12:06:06.560007+00:00"
   },
   "failures": 0,
   "runs": [
@@ -552,6 +554,55 @@
       "status": "dry_run",
       "hook": "43,700 stars for a tool that fixes your AI prompts",
       "at": "2026-12-15T10:26:27.005452+00:00"
+    },
+    {
+      "type": "generate",
+      "at": "2026-12-15T12:05:17.222123+00:00",
+      "status": "generated",
+      "attempts": [
+        [
+          "need exactly 7 slides (2-8), got 6"
+        ],
+        []
+      ],
+      "tokens": {
+        "input": 3947,
+        "output": 2293,
+        "cache_read": 2900
+      },
+      "format_requested": "news",
+      "sources": {
+        "Hacker News": 27,
+        "GitHub": 76,
+        "Hugging Face Papers": 25,
+        "Hugging Face Blog": 2,
+        "Google AI": 1,
+        "OpenAI": 8,
+        "Product Hunt": 8,
+        "The Verge": 9,
+        "TechCrunch": 12,
+        "Wired": 8,
+        "The Decoder": 9,
+        "Ars Technica": 4,
+        "MIT Technology Review": 3
+      },
+      "candidates": 8,
+      "format": "news",
+      "item": {
+        "title": "Google’s Latest AI Model Let Me Strip My Selfie—and Yank the Briefs Down",
+        "source": "Wired",
+        "url": "https://www.wired.com/story/google-nano-banana-3-ai-model-let-me-strip-my-selfie-and-yank-the-briefs-down/"
+      },
+      "design": "C_editorial",
+      "hook": "Nano Banana 3 edits your photo with no typing at all",
+      "dir": "2026-12-15-google-s-latest-ai-model-let-me-strip-my",
+      "cost_usd": 0.0308
+    },
+    {
+      "type": "publish",
+      "status": "dry_run",
+      "hook": "Nano Banana 3 edits your photo with no typing at all",
+      "at": "2026-12-15T12:06:14.618187+00:00"
     }
   ],
   "followers": [
@@ -632,6 +683,6 @@
       "dedupe_days": 60
     },
     "handle": "@goranai.daily",
-    "updated_at": "2026-12-15T10:26:27.005480+00:00"
+    "updated_at": "2026-12-15T12:06:14.618214+00:00"
   }
 }
