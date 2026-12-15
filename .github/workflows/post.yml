@@ -2,7 +2,15 @@ name: Daily post
 
 on:
   schedule:
-    - cron: "0 13 * * *"        # 13:00 UTC = 18:30 IST. Change to move the posting time.
+    # GitHub starts cron runs late (sometimes hours) and may skip some, so it fires several times and
+    # src/gate.py lets exactly one through: after 18:25 IST, before 23:30 IST, once per India day.
+    - cron: "58 12 * * *"       # 18:28 IST  (first chance)
+    - cron: "28 13 * * *"
+    - cron: "58 13 * * *"
+    - cron: "28 14 * * *"
+    - cron: "28 15 * * *"
+    - cron: "28 16 * * *"
+    - cron: "28 17 * * *"       # 23:00 IST  (last chance)
   workflow_dispatch:
     inputs:
       format:
@@ -23,7 +31,21 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      go: ${{ steps.gate.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: gate
+        run: python3 src/gate.py
+        env:
+          POSTING_ENABLED: ${{ vars.POSTING_ENABLED }}
+
   post:
+    needs: gate
+    if: needs.gate.outputs.go == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:

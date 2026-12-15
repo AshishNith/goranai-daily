@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import os
+from datetime import timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
@@ -19,7 +20,10 @@ MODEL_RANKER = os.environ.get("MODEL_RANKER", "claude-haiku-5-5")
 MODEL_WRITER = os.environ.get("MODEL_WRITER", "claude-sonnet-5-5")
 WRITER_EFFORT = os.environ.get("WRITER_EFFORT", "medium")
 
-# --- what to post, by weekday (Mon=0). One carousel a day. ---
+# --- India time: the audience's day decides the weekday format ---
+IST = timezone(timedelta(hours=5, minutes=30))
+
+# --- what to post, by weekday (Mon=0, India time). One carousel a day. ---
 SCHEDULE = {0: "news", 1: "repo", 2: "tool", 3: "prompt_tips", 4: "news", 5: "repo", 6: "tool"}
 FORMAT_LABEL = {"repo": "REPO OF THE DAY", "tool": "TOOL OF THE DAY", "news": "AI NEWS", "prompt_tips": "PROMPT TIPS"}
 FORMAT_ACCENT = {"repo": "#22d3ee", "tool": "#a78bfa", "news": "#fbbf24", "prompt_tips": "#a3e635"}

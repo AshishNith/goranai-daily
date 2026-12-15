@@ -112,7 +112,7 @@ def _generate(args, s: dict, rec: dict) -> int:
             return 0
         print(f"Dropping pending post {s['pending']['dir']} ({age_h:.0f}h old).")
         s["pending"] = None
-    fmt = args.format or config.SCHEDULE[st.now().weekday()]
+    fmt = args.format or config.SCHEDULE[st.now().astimezone(config.IST).weekday()]
     rec["format_requested"] = fmt
     client = None if args.offline else writer.make_client()
 
@@ -145,9 +145,9 @@ def _generate(args, s: dict, rec: dict) -> int:
         rec.update(format=fmt, item={"title": item.title, "source": item.source, "url": item.url})
         print(f"Format: {fmt} | Item: {item.title} ({item.source})")
 
-        design = st.choose_design(s, seed=st.now().strftime("%Y-%m-%d"))
+        design = st.choose_design(s, seed=st.now().astimezone(config.IST).strftime("%Y-%m-%d"))
         rec["design"] = design
-        out_dir = config.POSTS_DIR / f"{st.now():%Y-%m-%d}-{slugify(item.title)}"
+        out_dir = config.POSTS_DIR / f"{st.now().astimezone(config.IST):%Y-%m-%d}-{slugify(item.title)}"
         if out_dir.exists():
             shutil.rmtree(out_dir)
 

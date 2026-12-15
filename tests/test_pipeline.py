@@ -79,6 +79,32 @@ sources._get = _fake(__import__("datetime").datetime.now(__import__("datetime").
 ok("brand new repo is distrusted", "younger" in sources.repo_distrust(_repo))
 sources._get = _real_get
 
+# ---- gate: one post per India day, inside the window
+import gate  # noqa: E402
+from datetime import datetime, timezone  # noqa: E402
+def _utc(h, m=0, day=15): return datetime(2026, 12, day, h, m, tzinfo=timezone.utc)
+def _g(state, now, live=True, manual=False): return gate.decide(state, now, live, manual)[0]
+_empty = {"posted": [], "runs": [], "pending": None}
+ok("gate: too early", not _g(_empty, _utc(12, 40)))
+ok("gate: opens at 18:30 IST", _g(_empty, _utc(13, 0)))
+ok("gate: late delay still posts", _g(_empty, _utc(17, 50)))
+ok("gate: closed after 23:30 IST", not _g(_empty, _utc(18, 10)))
+ok("gate: manual always goes", _g({"posted": [], "runs": []}, _utc(3, 0), manual=True))
+_done = {"posted": [{"posted_at": _utc(13, 5).isoformat()}], "runs": [], "pending": None}
+ok("gate: already posted today", not _g(_done, _utc(14, 30)))
+ok("gate: next India day is fresh", _g(_done, _utc(13, 0, day=16)))
+_midnight = {"posted": [{"posted_at": _utc(18, 40, day=15).isoformat()}], "runs": [], "pending": None}   # 00:10 IST on the 16th
+ok("gate: India date, not UTC date", not _g(_midnight, _utc(13, 0, day=16)) and _g(_midnight, _utc(13, 0, day=17)))
+_fails = {"posted": [], "pending": None, "runs": [{"type": "generate", "status": "rejected", "at": _utc(13, 5).isoformat()}] * 3}
+ok("gate: stops after 3 failures", not _g(_fails, _utc(15, 0)))
+_two = {"posted": [], "pending": None, "runs": [{"type": "generate", "status": "error", "at": _utc(13, 5).isoformat()}] * 2}
+ok("gate: retries after 2 failures", _g(_two, _utc(15, 0)))
+_dry = {"posted": [], "pending": None, "runs": [{"type": "generate", "status": "generated", "at": _utc(13, 5).isoformat()}]}
+ok("gate: dry run done once a day", not _g(_dry, _utc(15, 0), live=False))
+_stuck = {"posted": [], "pending": {"status": "generated"}, "runs": [{"type": "generate", "status": "generated", "at": _utc(13, 5).isoformat()}]}
+ok("gate: live retry of an unpublished post", _g(_stuck, _utc(15, 0), live=True))
+ok("gate: skipped topic not retried", not _g({"posted": [], "pending": None, "runs": [{"type": "generate", "status": "skipped", "at": _utc(13, 5).isoformat()}]}, _utc(15, 0)))
+
 ok("good draft passes", validate.check(GOOD, "repo", ITEM) == [], str(validate.check(GOOD, "repo", ITEM)))
 bad = validate.check(mutated(lambda d: d["slides"][2].update(text="Stars jumped 450000% overnight. This is a game-changer!")), "repo", ITEM)
 ok("ungrounded number + banned phrase + '!' caught",
