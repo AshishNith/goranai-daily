@@ -26,6 +26,34 @@
       "media_id": "18361457650222360",
       "permalink": "https://www.instagram.com/p/DgnbpYqjdnl/",
       "posted_at": "2026-12-06T17:51:25.596985+00:00"
+    },
+    {
+      "dir": "2026-12-18-claude-s-new-quick-write-feature-lets-yo",
+      "format": "news",
+      "design": "C_editorial",
+      "title": "Claude's new Quick Write feature lets you dictate into almost any desktop app",
+      "url": "https://the-decoder.com/claudes-new-quick-write-feature-lets-you-dictate-into-almost-any-desktop-app/",
+      "source_name": "The Decoder",
+      "hook": "Claude now understands 60 languages when you dictate",
+      "hook_style": "specific",
+      "hook_score": 5,
+      "caption": "Claude can now type what you say, in almost any app\n\nSave this post so you remember to try Quick Write on your desktop.\n\nSource: the-decoder.com/claudes-new-quick-write-fea…\n\n#Claude #Anthropic #AI #Dictation #Productivity",
+      "slide_titles": [
+        "Claude now understands 60 languages when you dictate",
+        "Claude can now type what you say",
+        "Less typing, tidier words",
+        "Dictation grows to 60 languages",
+        "How you would use it",
+        "Check these on the source",
+        "What to keep in mind",
+        "Claude can now type what you say, in almost any app"
+      ],
+      "thumb": "docs/thumbs/2026-12-18-claude-s-new-quick-write-feature-lets-yo.jpg",
+      "preview": "docs/previews/2026-12-18-claude-s-new-quick-write-feature-lets-yo.jpg",
+      "slides": 8,
+      "media_id": "18113138081263092",
+      "permalink": "https://www.instagram.com/p/DhEroqMDqIa/",
+      "posted_at": "2026-12-18T02:29:08.912420+00:00"
     }
   ],
   "seen": {
@@ -52,35 +80,11 @@
     "3ee3cc6dee00": "2026-12-15T10:26:18.796934+00:00",
     "github.com/linshenkx/prompt-optimizer": "2026-12-15T10:26:18.796938+00:00",
     "b6f0c9e2b566": "2026-12-15T12:06:06.560062+00:00",
-    "wired.com/story/google-nano-banana-3-ai-model-let-me-strip-my-selfie-and-yank-the-briefs-down": "2026-12-15T12:06:06.560065+00:00"
+    "wired.com/story/google-nano-banana-3-ai-model-let-me-strip-my-selfie-and-yank-the-briefs-down": "2026-12-15T12:06:06.560065+00:00",
+    "4226f7c11204": "2026-12-18T02:28:09.001566+00:00",
+    "the-decoder.com/claudes-new-quick-write-feature-lets-you-dictate-into-almost-any-desktop-app": "2026-12-18T02:28:09.001570+00:00"
   },
-  "pending": {
-    "dir": "2026-12-15-google-s-latest-ai-model-let-me-strip-my",
-    "status": "generated",
-    "format": "news",
-    "design": "C_editorial",
-    "title": "Google’s Latest AI Model Let Me Strip My Selfie—and Yank the Briefs Down",
-    "url": "https://www.wired.com/story/google-nano-banana-3-ai-model-let-me-strip-my-selfie-and-yank-the-briefs-down/",
-    "source_name": "Wired",
-    "hook": "Nano Banana 3 edits your photo with no typing at all",
-    "hook_style": "specific",
-    "hook_score": 4,
-    "caption": "New AI photo tools are easy, free, and need care\n\nShare this with someone who posts selfies online.\n\nSource: wired.com/story/google-nano-banana-3-ai-mod…\n\n#AI #Google #NanoBanana3 #Deepfakes #DigitalSafety",
-    "slide_titles": [
-      "Nano Banana 3 edits your photo with no typing at all",
-      "Google's new image tool is very easy to use",
-      "Anyone can now fake a photo of a person",
-      "Editing no longer needs words",
-      "Use it for normal edits",
-      "Three things to check in the Wired story",
-      "Safeguards exist, but they are not perfect",
-      "New AI photo tools are easy, free, and need care"
-    ],
-    "thumb": "docs/thumbs/2026-12-15-google-s-latest-ai-model-let-me-strip-my.jpg",
-    "preview": "docs/previews/2026-12-15-google-s-latest-ai-model-let-me-strip-my.jpg",
-    "slides": 8,
-    "created_at": "2026-12-15T12:06:06.560007+00:00"
-  },
+  "pending": null,
   "failures": 0,
   "runs": [
     {
@@ -603,6 +607,53 @@
       "status": "dry_run",
       "hook": "Nano Banana 3 edits your photo with no typing at all",
       "at": "2026-12-15T12:06:14.618187+00:00"
+    },
+    {
+      "type": "generate",
+      "at": "2026-12-18T02:27:29.383475+00:00",
+      "status": "generated",
+      "attempts": [
+        []
+      ],
+      "tokens": {
+        "input": 1143,
+        "output": 1286,
+        "cache_read": 0
+      },
+      "format_requested": "news",
+      "sources": {
+        "Hacker News": 35,
+        "GitHub": 77,
+        "Hugging Face Papers": 25,
+        "Hugging Face Blog": 5,
+        "Google AI": 6,
+        "OpenAI": 11,
+        "Product Hunt": 10,
+        "The Verge": 9,
+        "TechCrunch": 9,
+        "Wired": 9,
+        "The Decoder": 9,
+        "Ars Technica": 10,
+        "MIT Technology Review": 6
+      },
+      "candidates": 8,
+      "format": "news",
+      "item": {
+        "title": "Claude's new Quick Write feature lets you dictate into almost any desktop app",
+        "source": "The Decoder",
+        "url": "https://the-decoder.com/claudes-new-quick-write-feature-lets-you-dictate-into-almost-any-desktop-app/"
+      },
+      "design": "C_editorial",
+      "hook": "Claude now understands 60 languages when you dictate",
+      "dir": "2026-12-18-claude-s-new-quick-write-feature-lets-yo",
+      "cost_usd": 0.0151
+    },
+    {
+      "type": "publish",
+      "status": "published",
+      "hook": "Claude now understands 60 languages when you dictate",
+      "permalink": "https://www.instagram.com/p/DhEroqMDqIa/",
+      "at": "2026-12-18T02:29:08.912428+00:00"
     }
   ],
   "followers": [
@@ -650,10 +701,15 @@
       "date": "2026-12-15",
       "followers": 0,
       "media": 1
+    },
+    {
+      "date": "2026-12-18",
+      "followers": 0,
+      "media": 1
     }
   ],
   "meta": {
-    "posting_enabled": false,
+    "posting_enabled": true,
     "models": {
       "ranker": "claude-haiku-5-5",
       "writer": "claude-sonnet-5-5",
@@ -683,6 +739,6 @@
       "dedupe_days": 60
     },
     "handle": "@goranai.daily",
-    "updated_at": "2026-12-15T12:06:14.618214+00:00"
+    "updated_at": "2026-12-18T02:29:08.912450+00:00"
   }
 }
