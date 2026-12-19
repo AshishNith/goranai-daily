@@ -54,6 +54,34 @@
       "media_id": "18113138081263092",
       "permalink": "https://www.instagram.com/p/DhEroqMDqIa/",
       "posted_at": "2026-12-18T02:29:08.912420+00:00"
+    },
+    {
+      "dir": "2026-12-19-browser-use-browser-use",
+      "format": "repo",
+      "design": "B_neutral",
+      "title": "browser-use/browser-use",
+      "url": "https://github.com/browser-use/browser-use",
+      "source_name": "GitHub",
+      "hook": "123,905 stars for an AI that browses the web",
+      "hook_style": "specific",
+      "hook_score": 4,
+      "caption": "Browser Use lets an AI do web tasks in a real browser\n\nSave this post so you can try Browser Use when you are ready.\n\nSource: github.com/browser-use/browser-use\n\n#AI #BrowserUse #AIAgents #OpenSource #Automation",
+      "slide_titles": [
+        "123,905 stars for an AI that browses the web",
+        "Web chores eat your time",
+        "Meet Browser Use",
+        "AI that acts, not just talks",
+        "Try it with your AI helper",
+        "Check these on the repo page",
+        "Not a one-click app",
+        "Browser Use lets an AI do web tasks in a real browser"
+      ],
+      "thumb": "docs/thumbs/2026-12-19-browser-use-browser-use.jpg",
+      "preview": "docs/previews/2026-12-19-browser-use-browser-use.jpg",
+      "slides": 8,
+      "media_id": "18127528613286353",
+      "permalink": "https://www.instagram.com/p/DhI2_v_jrDB/",
+      "posted_at": "2026-12-19T17:25:26.419439+00:00"
     }
   ],
   "seen": {
@@ -82,7 +110,9 @@
     "b6f0c9e2b566": "2026-12-15T12:06:06.560062+00:00",
     "wired.com/story/google-nano-banana-3-ai-model-let-me-strip-my-selfie-and-yank-the-briefs-down": "2026-12-15T12:06:06.560065+00:00",
     "4226f7c11204": "2026-12-18T02:28:09.001566+00:00",
-    "the-decoder.com/claudes-new-quick-write-feature-lets-you-dictate-into-almost-any-desktop-app": "2026-12-18T02:28:09.001570+00:00"
+    "the-decoder.com/claudes-new-quick-write-feature-lets-you-dictate-into-almost-any-desktop-app": "2026-12-18T02:28:09.001570+00:00",
+    "44f0426e6105": "2026-12-19T17:24:15.638461+00:00",
+    "github.com/browser-use/browser-use": "2026-12-19T17:24:15.638464+00:00"
   },
   "pending": null,
   "failures": 0,
@@ -654,6 +684,53 @@
       "hook": "Claude now understands 60 languages when you dictate",
       "permalink": "https://www.instagram.com/p/DhEroqMDqIa/",
       "at": "2026-12-18T02:29:08.912428+00:00"
+    },
+    {
+      "type": "generate",
+      "at": "2026-12-19T17:23:36.671912+00:00",
+      "status": "generated",
+      "attempts": [
+        []
+      ],
+      "tokens": {
+        "input": 3220,
+        "output": 962,
+        "cache_read": 0
+      },
+      "format_requested": "repo",
+      "sources": {
+        "Hacker News": 25,
+        "GitHub": 77,
+        "Hugging Face Papers": 25,
+        "Hugging Face Blog": 5,
+        "Google AI": 7,
+        "OpenAI": 13,
+        "Product Hunt": 5,
+        "The Verge": 9,
+        "TechCrunch": 10,
+        "Wired": 9,
+        "The Decoder": 10,
+        "Ars Technica": 11,
+        "MIT Technology Review": 5
+      },
+      "candidates": 8,
+      "format": "repo",
+      "item": {
+        "title": "browser-use/browser-use",
+        "source": "GitHub",
+        "url": "https://github.com/browser-use/browser-use"
+      },
+      "design": "B_neutral",
+      "hook": "123,905 stars for an AI that browses the web",
+      "dir": "2026-12-19-browser-use-browser-use",
+      "cost_usd": 0.0161
+    },
+    {
+      "type": "publish",
+      "status": "published",
+      "hook": "123,905 stars for an AI that browses the web",
+      "permalink": "https://www.instagram.com/p/DhI2_v_jrDB/",
+      "at": "2026-12-19T17:25:26.419449+00:00"
     }
   ],
   "followers": [
@@ -706,6 +783,11 @@
       "date": "2026-12-18",
       "followers": 0,
       "media": 1
+    },
+    {
+      "date": "2026-12-19",
+      "followers": 0,
+      "media": 2
     }
   ],
   "meta": {
@@ -739,6 +821,6 @@
       "dedupe_days": 60
     },
     "handle": "@goranai.daily",
-    "updated_at": "2026-12-18T02:29:08.912450+00:00"
+    "updated_at": "2026-12-19T17:25:26.419477+00:00"
   }
 }
