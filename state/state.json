@@ -82,6 +82,34 @@
       "media_id": "18127528613286353",
       "permalink": "https://www.instagram.com/p/DhI2_v_jrDB/",
       "posted_at": "2026-12-19T17:25:26.419439+00:00"
+    },
+    {
+      "dir": "2026-12-20-openai-adds-live-video-chat-to-chatgpt",
+      "format": "tool",
+      "design": "A_neon",
+      "title": "OpenAI adds live video chat to ChatGPT",
+      "url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/",
+      "source_name": "TechCrunch",
+      "hook": "15 new voices join ChatGPT voice mode",
+      "hook_style": "specific",
+      "hook_score": 4,
+      "caption": "ChatGPT can now see through your camera and answer live\n\nSave this post so you remember to try video chat on your next confusing menu or part.\n\nSource: techcrunch.com/2026/12/18/openai-adds-live-…\n\n#ChatGPT #OpenAI #AITools #AIForBeginners #TechNews",
+      "slide_titles": [
+        "15 new voices join ChatGPT voice mode",
+        "Some things are hard to describe",
+        "ChatGPT can now see what you see",
+        "You can also share your screen",
+        "Try it in 3 steps",
+        "What the source states",
+        "Know what you get",
+        "ChatGPT can now see through your camera and answer live"
+      ],
+      "thumb": "docs/thumbs/2026-12-20-openai-adds-live-video-chat-to-chatgpt.jpg",
+      "preview": "docs/previews/2026-12-20-openai-adds-live-video-chat-to-chatgpt.jpg",
+      "slides": 8,
+      "media_id": "17973497619207123",
+      "permalink": "https://www.instagram.com/p/DhLc7B2j2Gh/",
+      "posted_at": "2026-12-20T17:35:16.645602+00:00"
     }
   ],
   "seen": {
@@ -112,7 +140,9 @@
     "4226f7c11204": "2026-12-18T02:28:09.001566+00:00",
     "the-decoder.com/claudes-new-quick-write-feature-lets-you-dictate-into-almost-any-desktop-app": "2026-12-18T02:28:09.001570+00:00",
     "44f0426e6105": "2026-12-19T17:24:15.638461+00:00",
-    "github.com/browser-use/browser-use": "2026-12-19T17:24:15.638464+00:00"
+    "github.com/browser-use/browser-use": "2026-12-19T17:24:15.638464+00:00",
+    "d714817ae2f9": "2026-12-20T17:34:09.349341+00:00",
+    "techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt": "2026-12-20T17:34:09.349344+00:00"
   },
   "pending": null,
   "failures": 0,
@@ -731,6 +761,56 @@
       "hook": "123,905 stars for an AI that browses the web",
       "permalink": "https://www.instagram.com/p/DhI2_v_jrDB/",
       "at": "2026-12-19T17:25:26.419449+00:00"
+    },
+    {
+      "type": "generate",
+      "at": "2026-12-20T17:33:12.115915+00:00",
+      "status": "generated",
+      "attempts": [
+        [
+          "sentence too long (21 words): 'The source says it helps with translating a menu, understanding a spar'"
+        ],
+        []
+      ],
+      "tokens": {
+        "input": 2652,
+        "output": 2305,
+        "cache_read": 2900
+      },
+      "format_requested": "tool",
+      "sources": {
+        "Hacker News": 28,
+        "GitHub": 77,
+        "Hugging Face Papers": 25,
+        "Hugging Face Blog": 3,
+        "Google AI": 4,
+        "OpenAI": 11,
+        "Product Hunt": 5,
+        "The Verge": 9,
+        "TechCrunch": 10,
+        "Wired": 9,
+        "The Decoder": 10,
+        "Ars Technica": 11,
+        "MIT Technology Review": 3
+      },
+      "candidates": 8,
+      "format": "tool",
+      "item": {
+        "title": "OpenAI adds live video chat to ChatGPT",
+        "source": "TechCrunch",
+        "url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/"
+      },
+      "design": "A_neon",
+      "hook": "15 new voices join ChatGPT voice mode",
+      "dir": "2026-12-20-openai-adds-live-video-chat-to-chatgpt",
+      "cost_usd": 0.0284
+    },
+    {
+      "type": "publish",
+      "status": "published",
+      "hook": "15 new voices join ChatGPT voice mode",
+      "permalink": "https://www.instagram.com/p/DhLc7B2j2Gh/",
+      "at": "2026-12-20T17:35:16.645610+00:00"
     }
   ],
   "followers": [
@@ -788,6 +868,11 @@
       "date": "2026-12-19",
       "followers": 0,
       "media": 2
+    },
+    {
+      "date": "2026-12-20",
+      "followers": 0,
+      "media": 3
     }
   ],
   "meta": {
@@ -821,6 +906,6 @@
       "dedupe_days": 60
     },
     "handle": "@goranai.daily",
-    "updated_at": "2026-12-19T17:25:26.419477+00:00"
+    "updated_at": "2026-12-20T17:35:16.645631+00:00"
   }
 }
