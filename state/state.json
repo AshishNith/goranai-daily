@@ -811,6 +811,12 @@
       "hook": "15 new voices join ChatGPT voice mode",
       "permalink": "https://www.instagram.com/p/DhLc7B2j2Gh/",
       "at": "2026-12-20T17:35:16.645610+00:00"
+    },
+    {
+      "type": "insights",
+      "status": "ok",
+      "posts_updated": 0,
+      "at": "2026-12-21T14:16:25.382281+00:00"
     }
   ],
   "followers": [
@@ -873,6 +879,11 @@
       "date": "2026-12-20",
       "followers": 0,
       "media": 3
+    },
+    {
+      "date": "2026-12-21",
+      "followers": 0,
+      "media": 4
     }
   ],
   "meta": {
@@ -906,6 +917,6 @@
       "dedupe_days": 60
     },
     "handle": "@goranai.daily",
-    "updated_at": "2026-12-20T17:35:16.645631+00:00"
+    "updated_at": "2026-12-21T14:16:25.382309+00:00"
   }
 }
