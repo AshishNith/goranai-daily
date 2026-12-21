@@ -2,13 +2,16 @@ name: Scheduled Reels
 
 on:
   schedule:
-    # Several firings because GitHub cron starts late or skips; src/reels_queue.py lets one through per day:
-    # inside 12:55-17:30 IST, once a day, only when a queued Reel is due. (The carousel posts at 18:25 IST or later.)
-    - cron: "30 7 * * *"        # 13:00 IST
-    - cron: "30 8 * * *"
-    - cron: "30 9 * * *"
-    - cron: "30 10 * * *"
-    - cron: "30 11 * * *"       # 17:00 IST
+    # Two Reels a day: morning 09:00 IST and evening 20:00 IST. GitHub cron starts late or skips, so each slot has
+    # several firings; src/reels_queue.py posts a Reel only when one is due (up to 5 h late), one at a time.
+    - cron: "35 3 * * *"        # 09:05 IST
+    - cron: "35 4 * * *"
+    - cron: "35 5 * * *"
+    - cron: "35 6 * * *"        # 12:05 IST
+    - cron: "35 14 * * *"       # 20:05 IST
+    - cron: "35 15 * * *"
+    - cron: "35 16 * * *"
+    - cron: "35 17 * * *"       # 23:05 IST
   workflow_dispatch:
 
 permissions:
@@ -16,7 +19,7 @@ permissions:
   issues: write
 
 concurrency:
-  group: reel-post
+  group: daily-post          # same group as the carousel, so the two never write state.json at once
   cancel-in-progress: false
 
 jobs:

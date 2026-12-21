@@ -8,9 +8,10 @@ Instagram's API cannot schedule a Reel, so we do it ourselves: each queue item h
     python src/reels_queue.py status    # prints the queue
 
 Rules (decide() below):
-  - only inside the posting window 12:55-17:30 IST, so it never collides with the 18:25 IST carousel
-  - at most one Reel per India day
-  - an item is due once its scheduled_at has passed; items go in order
+  - an item is due once its scheduled_at (IST) has passed; items go in order
+  - up to MAX_LATE_H hours late is still posted (GitHub cron runs late); later than that it is marked "missed"
+    and skipped, and never posted at night (after 23:30 IST)
+  - at least MIN_GAP_H hours after the previous Reel, so a late run can't bunch two together
   - three failed attempts on an item -> it is marked failed and skipped (the workflow opens an issue)
 The Reel videos live on the orphan branch `reels-media` (<slug>.mp4 + <slug>.jpg) so Instagram can fetch them.
 """
@@ -23,8 +24,9 @@ from datetime import datetime, time, timedelta, timezone
 from pathlib import Path
 
 IST = timezone(timedelta(hours=5, minutes=30))
-WINDOW_START = time(12, 55)
-WINDOW_END = time(17, 30)
+NIGHT = time(23, 30)
+MAX_LATE_H = 5
+MIN_GAP_H = 6
 MAX_ATTEMPTS = 3
 MEDIA_BRANCH = "reels-media"
 STATE_PATH = Path(__file__).resolve().parent.parent / "state" / "state.json"
@@ -39,26 +41,29 @@ def _ist(iso: str) -> datetime | None:
 
 
 def decide(state: dict, now: datetime) -> tuple[dict | None, str]:
-    """Returns (the queue item to post now, or None, and the reason)."""
+    """Returns (the queue item to post now, or None, and the reason). May mark stale items "missed"/"failed"."""
     t = now.astimezone(IST)
-    if t.time() < WINDOW_START:
-        return None, f"too early ({t:%H:%M} IST, Reel window opens {WINDOW_START:%H:%M})"
-    if t.time() > WINDOW_END:
-        return None, f"too late ({t:%H:%M} IST), today's Reel window has closed"
     queue = state.get("reel_queue") or []
-    if any(q.get("status") == "posted" and (d := _ist(q.get("posted_at", ""))) and d.date() == t.date() for q in queue):
-        return None, "a Reel was already posted today"
+    last = max((d for q in queue if q.get("status") == "posted" and (d := _ist(q.get("posted_at", "")))), default=None)
     for q in queue:
-        if q.get("status") == "scheduled":
-            due = _ist(q.get("scheduled_at", ""))
-            if due is None:
-                return None, f"{q.get('slug')}: bad scheduled_at"
-            if due > t:
-                return None, f"next Reel '{q['slug']}' is scheduled for {due:%Y-%m-%d %H:%M} IST"
-            if q.get("attempts", 0) >= MAX_ATTEMPTS:
-                q["status"] = "failed"
-                continue
-            return q, f"'{q['slug']}' is due"
+        if q.get("status") != "scheduled":
+            continue
+        due = _ist(q.get("scheduled_at", ""))
+        if due is None:
+            return None, f"{q.get('slug')}: bad scheduled_at"
+        if due > t:
+            return None, f"next Reel '{q['slug']}' is scheduled for {due:%Y-%m-%d %H:%M} IST"
+        if q.get("attempts", 0) >= MAX_ATTEMPTS:
+            q["status"] = "failed"
+            continue
+        if t - due > timedelta(hours=MAX_LATE_H):
+            q["status"] = "missed"
+            continue
+        if t.time() > NIGHT:
+            return None, f"too late ({t:%H:%M} IST), not posting a Reel at night"
+        if last and t - last < timedelta(hours=MIN_GAP_H):
+            return None, f"last Reel was posted {last:%H:%M} IST, waiting for the {MIN_GAP_H} h gap"
+        return q, f"'{q['slug']}' is due"
     return None, "no Reels scheduled"
 
 

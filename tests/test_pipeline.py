@@ -261,34 +261,45 @@ except ValueError:
     ok("publish: 1 image rejected", True)
 
 
-# ---- scheduled Reels queue (gate rules: window, one a day, in order, attempts)
+# ---- scheduled Reels queue (due time, lateness, spacing, attempts)
 import reels_queue as rq  # noqa: E402
 from datetime import datetime, timedelta, timezone  # noqa: E402
 
 IST_ = timezone(timedelta(hours=5, minutes=30))
 at = lambda d, h, m=0: datetime(2026, 12, d, h, m, tzinfo=IST_)  # noqa: E731
-Q = lambda **kw: {"reel_queue": [  # noqa: E731
-    {"slug": "a", "scheduled_at": at(22, 13).isoformat(), "status": "scheduled", "caption": "x"},
-    {"slug": "b", "scheduled_at": at(23, 13).isoformat(), "status": "scheduled", "caption": "y"}], **kw}
-it, why = rq.decide(Q(), at(22, 13, 5))
-ok("reel queue: due item is posted in the window", it is not None and it["slug"] == "a", why)
-it, why = rq.decide(Q(), at(22, 9))
-ok("reel queue: too early is held", it is None and "too early" in why, why)
-it, why = rq.decide(Q(), at(22, 19))
-ok("reel queue: after the window is held (carousel time)", it is None and "too late" in why, why)
-it, why = rq.decide(Q(), at(21, 14))
-ok("reel queue: not before its scheduled day", it is None and "scheduled for" in why, why)
+Q = lambda: {"reel_queue": [  # noqa: E731
+    {"slug": "a", "scheduled_at": at(22, 9).isoformat(), "status": "scheduled", "caption": "x"},
+    {"slug": "b", "scheduled_at": at(22, 20).isoformat(), "status": "scheduled", "caption": "y"},
+    {"slug": "c", "scheduled_at": at(23, 9).isoformat(), "status": "scheduled", "caption": "z"}]}
+it, why = rq.decide(Q(), at(22, 9, 5))
+ok("reel queue: due item is posted", it is not None and it["slug"] == "a", why)
+it, why = rq.decide(Q(), at(22, 8, 30))
+ok("reel queue: not before its time", it is None and "scheduled for" in why, why)
+it, why = rq.decide(Q(), at(22, 13, 59))
+ok("reel queue: up to 5 h late is still posted", it is not None and it["slug"] == "a", why)
 s_ = Q()
-s_["reel_queue"][0].update(status="posted", posted_at=at(22, 13, 10).isoformat())
-it, why = rq.decide(s_, at(22, 15))
-ok("reel queue: one Reel per day", it is None and "already posted" in why, why)
-it, why = rq.decide(s_, at(23, 13, 5))
-ok("reel queue: next day posts the next one in order", it is not None and it["slug"] == "b", why)
+it, why = rq.decide(s_, at(22, 14, 30))
+ok("reel queue: more than 5 h late is marked missed, next one is not due yet",
+   it is None and s_["reel_queue"][0]["status"] == "missed" and "'b'" in why, why)
+s_ = Q()
+s_["reel_queue"][0].update(status="posted", posted_at=at(22, 9, 10).isoformat())
+it, why = rq.decide(s_, at(22, 20, 5))
+ok("reel queue: evening Reel follows the morning one", it is not None and it["slug"] == "b", why)
+s_ = Q()
+s_["reel_queue"][0].update(status="posted", posted_at=at(22, 18, 0).isoformat())
+s_["reel_queue"][1]["scheduled_at"] = at(22, 19).isoformat()
+it, why = rq.decide(s_, at(22, 20, 0))
+ok("reel queue: 6 h gap after the previous Reel", it is None and "gap" in why, why)
+s_ = Q()
+s_["reel_queue"][0].update(status="posted", posted_at=at(22, 9, 10).isoformat())
+s_["reel_queue"][1]["scheduled_at"] = at(22, 20).isoformat()
+it, why = rq.decide(s_, at(22, 23, 45))
+ok("reel queue: never at night (and past 5 h late anyway)", it is None, why)
 s_ = Q()
 s_["reel_queue"][0]["attempts"] = 3
-it, why = rq.decide(s_, at(22, 14))
-ok("reel queue: failed item is skipped, not retried forever", it is None and s_["reel_queue"][0]["status"] == "failed", why)
-ok("reel queue: UTC time is converted (07:40 UTC = 13:10 IST)", rq.decide(Q(), datetime(2026, 12, 22, 7, 40, tzinfo=timezone.utc))[0] is not None)
+it, why = rq.decide(s_, at(22, 10))
+ok("reel queue: failed item is skipped, not retried forever", s_["reel_queue"][0]["status"] == "failed" and it is None, why)
+ok("reel queue: UTC time is converted (03:40 UTC = 09:10 IST)", rq.decide(Q(), datetime(2026, 12, 22, 3, 40, tzinfo=timezone.utc))[0] is not None)
 ok("reel queue: empty queue", rq.decide({}, at(22, 14))[0] is None)
 
 print(f"\n{passed} checks passed")

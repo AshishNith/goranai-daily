@@ -1,7 +1,7 @@
 """Prepare the Reels for posting and put them in the schedule.
 
     python reels/schedule.py finalize                 # re-encode reels/out/*.mp4 -> reels/final/ (smaller, Instagram-friendly)
-    python reels/schedule.py queue --start 2026-12-22 # write the queue into state/state.json (13:00 IST, one a day)
+    python reels/schedule.py queue --start 2026-12-22 [--force] # write the queue into state/state.json (09:00 and 20:00 IST, two a day)
     python reels/schedule.py push-media               # force-push reels/final/* to the orphan branch `reels-media`
 
 Nothing here posts anything; posting is done by .github/workflows/reels.yml via src/reels_queue.py.
@@ -43,21 +43,30 @@ def finalize() -> None:
         print(f"{slug}: {src.stat().st_size / 1e6:.1f} MB -> {dst.stat().st_size / 1e6:.1f} MB")
 
 
-def queue(start: str) -> None:
+SLOTS = [(9, 0), (20, 0)]          # IST: one in the morning, one in the evening
+
+
+def queue(start: str, force: bool = False) -> None:
+    """Write the schedule. With force, unposted items are re-timed (posted ones are never touched)."""
     s = json.loads(STATE.read_text(encoding="utf-8"))
     q = s.setdefault("reel_queue", [])
-    have = {x["slug"] for x in q}
-    day = datetime.fromisoformat(start).replace(hour=13, minute=0, tzinfo=IST)
     specs = {x["slug"]: x for x in SPECS}
-    n = 0
-    for slug in ORDER:
-        if slug in have:
-            continue
-        q.append({"slug": slug, "title": specs[slug]["title"], "caption": specs[slug]["caption"],
-                  "scheduled_at": (day + timedelta(days=n)).isoformat(), "status": "scheduled", "attempts": 0})
-        n += 1
+    keep = [x for x in q if x["status"] == "posted"]
+    todo = [x for x in q if x["status"] != "posted" and x["slug"] in ORDER]
+    have = {x["slug"] for x in q}
+    if not force:
+        keep, todo = q, []
+    new = [specs_item for specs_item in ORDER if specs_item not in have or any(t["slug"] == specs_item for t in todo)]
+    day = datetime.fromisoformat(start).replace(tzinfo=IST)
+    out = list(keep)
+    for n, slug in enumerate(new):
+        d = day + timedelta(days=n // len(SLOTS))
+        h, m = SLOTS[n % len(SLOTS)]
+        out.append({"slug": slug, "title": specs[slug]["title"], "caption": specs[slug]["caption"],
+                    "scheduled_at": d.replace(hour=h, minute=m).isoformat(), "status": "scheduled", "attempts": 0})
+    s["reel_queue"] = out
     STATE.write_text(json.dumps(s, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    for x in q:
+    for x in out:
         print(x["scheduled_at"][:16], x["status"], x["slug"])
 
 
@@ -83,7 +92,7 @@ if __name__ == "__main__":
     if cmd == "finalize":
         finalize()
     elif cmd == "queue":
-        queue(sys.argv[sys.argv.index("--start") + 1] if "--start" in sys.argv else "2026-12-22")
+        queue(sys.argv[sys.argv.index("--start") + 1] if "--start" in sys.argv else "2026-12-22", "--force" in sys.argv)
     elif cmd == "push-media":
         push_media()
     else:

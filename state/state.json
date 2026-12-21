@@ -951,7 +951,7 @@
       "slug": "ask-first",
       "title": "Ask me first",
       "caption": "Don't send that prompt yet.\n\nAdd this one line first:\n\"Before you answer, ask me 3 questions.\"\n\nThe AI stops guessing and asks what you actually need. Save this and try it on your next prompt.\n\nFollow @goranai.daily for one useful AI thing a day.\n\n#chatgpt #aitips #promptengineering #claude",
-      "scheduled_at": "2026-12-22T13:00:00+05:30",
+      "scheduled_at": "2026-12-22T09:00:00+05:30",
       "status": "scheduled",
       "attempts": 0
     },
@@ -959,7 +959,7 @@
       "slug": "ollama-free",
       "title": "AI on your laptop",
       "caption": "You can run AI on your own laptop, for free.\n\nIt's called Ollama. Open source (MIT license), 190K+ stars on GitHub. Install it, pick a model, chat. After the first download it works offline, and your prompts stay on your computer.\n\nBigger models need more memory, so start small.\n\nSave this for the weekend. Follow @goranai.daily.\n\n#ollama #localai #opensource #aitools",
-      "scheduled_at": "2026-12-23T13:00:00+05:30",
+      "scheduled_at": "2026-12-22T20:00:00+05:30",
       "status": "scheduled",
       "attempts": 0
     },
@@ -967,7 +967,7 @@
       "slug": "catch-ai-lies",
       "title": "Catch AI lies",
       "caption": "AI will lie to you with total confidence.\n\nHere's how to catch it:\n1) Ask: \"What in your answer could be wrong?\"\n2) Ask for sources you can open.\n3) Open them. If the page doesn't say it, don't trust it.\n\nConfident doesn't mean correct. Save this.\n\nFollow @goranai.daily.\n\n#aitips #chatgpt #factcheck #claude",
-      "scheduled_at": "2026-12-24T13:00:00+05:30",
+      "scheduled_at": "2026-12-23T09:00:00+05:30",
       "status": "scheduled",
       "attempts": 0
     },
@@ -975,7 +975,7 @@
       "slug": "quiz-me",
       "title": "Let AI quiz you",
       "caption": "Stop reading. Let AI quiz you instead.\n\nPrompt: \"Explain this like I'm twelve. Then quiz me, one question at a time, and tell me when I'm wrong.\"\n\nWrong answers are where you learn. Try it on a new skill, a new job, or an exam. Save this for your next study session.\n\nFollow @goranai.daily.\n\n#studytips #aitips #chatgpt #learning",
-      "scheduled_at": "2026-12-25T13:00:00+05:30",
+      "scheduled_at": "2026-12-23T20:00:00+05:30",
       "status": "scheduled",
       "attempts": 0
     },
@@ -983,7 +983,7 @@
       "slug": "job-gaps",
       "title": "Job application gaps",
       "caption": "Do this before you send your next job application.\n\nPaste the job post and your resume into your AI, then ask: \"What does this job want that my resume doesn't show?\"\n\nFix the gaps, but only with things that are true. And remove your phone number and address first.\n\nSave this. Follow @goranai.daily.\n\n#jobsearch #resume #aitips #chatgpt",
-      "scheduled_at": "2026-12-26T13:00:00+05:30",
+      "scheduled_at": "2026-12-24T09:00:00+05:30",
       "status": "scheduled",
       "attempts": 0
     }
