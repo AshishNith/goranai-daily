@@ -286,6 +286,16 @@ function viewPosts(){
     ${ps.length ? `<div class="grid posts">${ps.map(p=>postCard(p)).join("")}</div>` : `<div class="empty">No posts match. ${S.posted.length?"":"Nothing has been published yet."}</div>`}`;
 }
 
+function reelQueue(){
+  const q = S.reel_queue||[];
+  if(!q.length) return "";
+  const st = {scheduled:["info","scheduled"],posted:["ok","posted"],failed:["bad","failed"]};
+  const rows = q.map(r=>{ const [c,l]=st[r.status]||["mute",r.status];
+    return `<tr><td>${new Date(r.scheduled_at).toLocaleString(undefined,{weekday:"short",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"})}</td><td>${esc(r.title||r.slug)}</td><td>${stat(c,l)}</td><td>${r.reel_permalink?`<a href="${esc(r.reel_permalink)}" target="_blank">open ↗</a>`:(r.last_error?`<span style="color:var(--mute)">${esc(r.last_error.slice(0,60))}</span>`:"")}</td></tr>`;}).join("");
+  return `<h2>Scheduled Reels</h2><div class="card"><table>${rows}</table>
+    <p style="color:var(--mute);margin-top:10px;font-size:12px">One Reel a day at 13:00 IST (window 12:55–17:30), posted by the <i>Scheduled Reels</i> workflow while posting is ON.</p></div>`;
+}
+
 function viewSchedule(){
   const today = new Date(); today.setUTCHours(0,0,0,0);
   const nr = nextRun(), cells = []; const byDay = {}; for(const p of S.posted||[]) byDay[p.posted_at.slice(0,10)] = p;
@@ -306,6 +316,7 @@ function viewSchedule(){
     <dt>Weekly insights</dt><dd>Mondays 06:00 UTC</dd><dt>Token check</dt><dd>Wednesdays 05:00 UTC</dd></div>
     <p style="color:var(--mute);margin-top:12px;font-size:12px">GitHub starts scheduled runs late, so the workflow tries several times each evening and posts once per India day. Change times in <code>.github/workflows/*.yml</code>, formats in <code>src/pipeline/config.py</code>.</p></div>
     <div class="card"><h2 style="margin-top:0">Weekly rhythm</h2><table>${wk}</table></div></div>
+    ${reelQueue()}
     <h2>Calendar (last 6 days → next 14)</h2><div class="sched">${cells.join("")}</div>
     <p style="margin-top:14px"><a class="btn" href="https://github.com/${REPO}/actions/workflows/post.yml" target="_blank">Run a post now ↗</a></p>`;
 }

@@ -4,3 +4,12 @@ __pycache__/
 output/
 assets/*.png
 .venv/
+
+# Reels: scratch builds and renders (the finished, re-encoded files live in reels/final and are pushed to the reels-media branch)
+reels/build/
+reels/out/
+reels/final/
+reels/assets-src/bgm.wav
+
+# Other people's prompts/code kept for local reference only, never published
+reels/references/

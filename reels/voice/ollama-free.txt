@@ -1,0 +1,1 @@
+Run AI on your laptop. For free. It's called Ollama, and it's open source. Install it, pick a model, and start chatting. After the first download, it works offline. Your prompts stay on your computer. Big models need lots of memory, so start small. Save this. It's free, so try it this weekend.

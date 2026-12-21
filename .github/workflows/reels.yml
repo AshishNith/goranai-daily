@@ -1,0 +1,65 @@
+name: Scheduled Reels
+
+on:
+  schedule:
+    # Several firings because GitHub cron starts late or skips; src/reels_queue.py lets one through per day:
+    # inside 12:55-17:30 IST, once a day, only when a queued Reel is due. (The carousel posts at 18:25 IST or later.)
+    - cron: "30 7 * * *"        # 13:00 IST
+    - cron: "30 8 * * *"
+    - cron: "30 9 * * *"
+    - cron: "30 10 * * *"
+    - cron: "30 11 * * *"       # 17:00 IST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: reel-post
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      go: ${{ steps.gate.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: gate
+        run: python3 src/reels_queue.py gate
+
+  reel:
+    needs: gate
+    if: needs.gate.outputs.go == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      POSTING_ENABLED: ${{ vars.POSTING_ENABLED }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Post the due Reel
+        run: python src/reels_queue.py publish
+
+      - name: Save state
+        if: always()
+        run: |
+          git config user.name "goranai-daily-bot"; git config user.email "bot@users.noreply.github.com"
+          git add state/
+          git diff --cached --quiet || (git commit -q -m "reel: $(date -u +%F)" && git pull -q --rebase && git push -q)
+
+      - name: Open an issue if the run failed
+        if: failure()
+        run: |
+          gh label create automation --color BFD4F2 --description "Opened by the daily bot" 2>/dev/null || true
+          gh issue create --label automation --title "Scheduled Reel failed ($(date -u +%F))" \
+            --body "A scheduled Reel did not post. Run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"

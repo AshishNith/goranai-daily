@@ -1,0 +1,404 @@
+[
+ {
+  "slug": "ask-first",
+  "title": "Ask me first",
+  "caption": "Don't send that prompt yet.\n\nAdd this one line first:\n\"Before you answer, ask me 3 questions.\"\n\nThe AI stops guessing and asks what you actually need. Save this and try it on your next prompt.\n\nFollow @goranai.daily for one useful AI thing a day.\n\n#chatgpt #aitips #promptengineering #claude",
+  "beats": [
+   {
+    "say": "Don't send that prompt yet.",
+    "card": {
+     "type": "hook",
+     "lines": [
+      "DON'T SEND",
+      "THAT PROMPT",
+      "YET"
+     ],
+     "hl": "YET"
+    }
+   },
+   {
+    "say": "Add one line first.",
+    "card": {
+     "type": "text",
+     "lines": [
+      "ADD ONE",
+      "LINE FIRST"
+     ],
+     "hl": "ONE"
+    }
+   },
+   {
+    "say": "Before you answer, ask me three questions.",
+    "card": {
+     "type": "prompt",
+     "text": "Before you answer, ask me 3 questions."
+    }
+   },
+   {
+    "say": "Now the AI stops guessing, and asks what you actually need.",
+    "card": {
+     "type": "text",
+     "lines": [
+      "IT STOPS",
+      "GUESSING"
+     ],
+     "hl": "GUESSING"
+    }
+   },
+   {
+    "say": "Your goal. Your audience. Your limits.",
+    "card": {
+     "type": "list",
+     "items": [
+      "Your GOAL",
+      "Your AUDIENCE",
+      "Your LIMITS"
+     ]
+    }
+   },
+   {
+    "say": "Answer them, and the result fits you, not everybody.",
+    "card": {
+     "type": "text",
+     "lines": [
+      "FITS YOU,",
+      "NOT EVERYBODY"
+     ],
+     "hl": "YOU,"
+    }
+   },
+   {
+    "say": "Save this, and try it on your next prompt.",
+    "card": {
+     "type": "cta",
+     "lines": [
+      "SAVE THIS",
+      "FOR YOUR NEXT PROMPT"
+     ],
+     "hl": "SAVE"
+    }
+   }
+  ]
+ },
+ {
+  "slug": "ollama-free",
+  "title": "AI on your laptop",
+  "caption": "You can run AI on your own laptop, for free.\n\nIt's called Ollama. Open source (MIT license), 190K+ stars on GitHub. Install it, pick a model, chat. After the first download it works offline, and your prompts stay on your computer.\n\nBigger models need more memory, so start small.\n\nSave this for the weekend. Follow @goranai.daily.\n\n#ollama #localai #opensource #aitools",
+  "beats": [
+   {
+    "say": "Run AI on your laptop. For free.",
+    "card": {
+     "type": "hook",
+     "lines": [
+      "AI ON YOUR",
+      "LAPTOP.",
+      "FREE."
+     ],
+     "hl": "FREE."
+    }
+   },
+   {
+    "say": "It's called Ollama, and it's open source.",
+    "card": {
+     "type": "stat",
+     "big": "190K+",
+     "small": "GitHub stars",
+     "tag": "OLLAMA"
+    }
+   },
+   {
+    "say": "Install it, pick a model, and start chatting.",
+    "card": {
+     "type": "list",
+     "items": [
+      "1  INSTALL",
+      "2  PICK A MODEL",
+      "3  CHAT"
+     ]
+    }
+   },
+   {
+    "say": "After the first download, it works offline.",
+    "card": {
+     "type": "text",
+     "lines": [
+      "WORKS",
+      "OFFLINE"
+     ],
+     "hl": "OFFLINE"
+    }
+   },
+   {
+    "say": "Your prompts stay on your computer.",
+    "card": {
+     "type": "text",
+     "lines": [
+      "YOUR PROMPTS",
+      "STAY YOURS"
+     ],
+     "hl": "YOURS"
+    }
+   },
+   {
+    "say": "Big models need lots of memory, so start small.",
+    "card": {
+     "type": "text",
+     "lines": [
+      "START",
+      "SMALL"
+     ],
+     "hl": "SMALL"
+    }
+   },
+   {
+    "say": "Save this. It's free, so try it this weekend.",
+    "card": {
+     "type": "cta",
+     "lines": [
+      "SAVE THIS",
+      "IT'S FREE"
+     ],
+     "hl": "FREE"
+    }
+   }
+  ]
+ },
+ {
+  "slug": "catch-ai-lies",
+  "title": "Catch AI lies",
+  "caption": "AI will lie to you with total confidence.\n\nHere's how to catch it:\n1) Ask: \"What in your answer could be wrong?\"\n2) Ask for sources you can open.\n3) Open them. If the page doesn't say it, don't trust it.\n\nConfident doesn't mean correct. Save this.\n\nFollow @goranai.daily.\n\n#aitips #chatgpt #factcheck #claude",
+  "beats": [
+   {
+    "say": "AI lies. With total confidence.",
+    "card": {
+     "type": "hook",
+     "lines": [
+      "AI LIES",
+      "WITH TOTAL",
+      "CONFIDENCE"
+     ],
+     "hl": "LIES"
+    }
+   },
+   {
+    "say": "So here's how to catch it.",
+    "card": {
+     "type": "text",
+     "lines": [
+      "HOW TO",
+      "CATCH IT"
+     ],
+     "hl": "CATCH"
+    }
+   },
+   {
+    "say": "Ask: what in your answer could be wrong?",
+    "card": {
+     "type": "prompt",
+     "text": "What in your answer could be wrong?"
+    }
+   },
+   {
+    "say": "Then ask for sources you can open.",
+    "card": {
+     "type": "prompt",
+     "text": "Give me sources I can open."
+    }
+   },
+   {
+    "say": "Open them yourself, every time.",
+    "card": {
+     "type": "text",
+     "lines": [
+      "OPEN THEM",
+      "YOURSELF"
+     ],
+     "hl": "YOURSELF"
+    }
+   },
+   {
+    "say": "If the page doesn't say it, don't trust it.",
+    "card": {
+     "type": "text",
+     "lines": [
+      "NOT ON THE PAGE?",
+      "DON'T TRUST IT"
+     ],
+     "hl": "DON'T"
+    }
+   },
+   {
+    "say": "Confident doesn't mean correct. Save this.",
+    "card": {
+     "type": "cta",
+     "lines": [
+      "CONFIDENT",
+      "DOESN'T MEAN",
+      "CORRECT"
+     ],
+     "hl": "CORRECT"
+    }
+   }
+  ]
+ },
+ {
+  "slug": "quiz-me",
+  "title": "Let AI quiz you",
+  "caption": "Stop reading. Let AI quiz you instead.\n\nPrompt: \"Explain this like I'm twelve. Then quiz me, one question at a time, and tell me when I'm wrong.\"\n\nWrong answers are where you learn. Try it on a new skill, a new job, or an exam. Save this for your next study session.\n\nFollow @goranai.daily.\n\n#studytips #aitips #chatgpt #learning",
+  "beats": [
+   {
+    "say": "Stop reading. Let AI quiz you.",
+    "card": {
+     "type": "hook",
+     "lines": [
+      "STOP",
+      "READING."
+     ],
+     "hl": "STOP"
+    }
+   },
+   {
+    "say": "Reading feels like learning, but being quizzed makes it stick.",
+    "card": {
+     "type": "text",
+     "lines": [
+      "QUIZZES",
+      "MAKE IT STICK"
+     ],
+     "hl": "STICK"
+    }
+   },
+   {
+    "say": "Explain this like I'm twelve. Then quiz me, one question at a time.",
+    "card": {
+     "type": "prompt",
+     "text": "Explain this like I'm 12. Then quiz me, one question at a time."
+    }
+   },
+   {
+    "say": "It checks each answer, and tells you when you're wrong.",
+    "card": {
+     "type": "text",
+     "lines": [
+      "IT TELLS YOU",
+      "WHEN YOU'RE WRONG"
+     ],
+     "hl": "WRONG"
+    }
+   },
+   {
+    "say": "Wrong answers are the point. That's where you learn.",
+    "card": {
+     "type": "text",
+     "lines": [
+      "WRONG IS",
+      "THE POINT"
+     ],
+     "hl": "POINT"
+    }
+   },
+   {
+    "say": "Try it on anything. A new skill. A new job. An exam.",
+    "card": {
+     "type": "list",
+     "items": [
+      "A NEW SKILL",
+      "A NEW JOB",
+      "AN EXAM"
+     ]
+    }
+   },
+   {
+    "say": "Save this, then go quiz yourself.",
+    "card": {
+     "type": "cta",
+     "lines": [
+      "SAVE THIS",
+      "THEN QUIZ YOURSELF"
+     ],
+     "hl": "QUIZ"
+    }
+   }
+  ]
+ },
+ {
+  "slug": "job-gaps",
+  "title": "Job application gaps",
+  "caption": "Do this before you send your next job application.\n\nPaste the job post and your resume into your AI, then ask: \"What does this job want that my resume doesn't show?\"\n\nFix the gaps, but only with things that are true. And remove your phone number and address first.\n\nSave this. Follow @goranai.daily.\n\n#jobsearch #resume #aitips #chatgpt",
+  "beats": [
+   {
+    "say": "Do this before you apply.",
+    "card": {
+     "type": "hook",
+     "lines": [
+      "BEFORE YOU",
+      "APPLY, DO",
+      "THIS"
+     ],
+     "hl": "THIS"
+    }
+   },
+   {
+    "say": "Paste the job post into your AI.",
+    "card": {
+     "type": "list",
+     "items": [
+      "1  THE JOB POST",
+      "2  YOUR RESUME"
+     ]
+    }
+   },
+   {
+    "say": "Then paste your resume, and ask what the job wants that your resume doesn't show.",
+    "card": {
+     "type": "prompt",
+     "text": "What does this job want that my resume doesn't show?"
+    }
+   },
+   {
+    "say": "Now you can see the gaps.",
+    "card": {
+     "type": "text",
+     "lines": [
+      "SEE THE",
+      "GAPS"
+     ],
+     "hl": "GAPS"
+    }
+   },
+   {
+    "say": "Fix them, but only with things that are true.",
+    "card": {
+     "type": "text",
+     "lines": [
+      "ONLY",
+      "TRUE THINGS"
+     ],
+     "hl": "TRUE"
+    }
+   },
+   {
+    "say": "And remove your phone number and address first.",
+    "card": {
+     "type": "text",
+     "lines": [
+      "REMOVE PRIVATE",
+      "INFO FIRST"
+     ],
+     "hl": "PRIVATE"
+    }
+   },
+   {
+    "say": "Save this for your next application.",
+    "card": {
+     "type": "cta",
+     "lines": [
+      "SAVE THIS",
+      "FOR YOUR NEXT APPLICATION"
+     ],
+     "hl": "SAVE"
+    }
+   }
+  ]
+ }
+]

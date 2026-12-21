@@ -8,7 +8,7 @@ from datetime import datetime, timedelta, timezone
 
 from . import config
 
-EMPTY = {"posted": [], "seen": {}, "pending": None, "failures": 0, "runs": [], "followers": [], "meta": {}}
+EMPTY = {"posted": [], "seen": {}, "pending": None, "failures": 0, "runs": [], "followers": [], "meta": {}, "reel_queue": []}
 
 
 def now() -> datetime:
