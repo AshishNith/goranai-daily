@@ -25,7 +25,12 @@
       "preview": "docs/previews/2026-12-06-ai-tools-that-run-in-browser-via-webgpu-.jpg",
       "media_id": "18361457650222360",
       "permalink": "https://www.instagram.com/p/DgnbpYqjdnl/",
-      "posted_at": "2026-12-06T17:51:25.596985+00:00"
+      "posted_at": "2026-12-06T17:51:25.596985+00:00",
+      "metrics": {
+        "likes": 0,
+        "comments": 0,
+        "fetched_at": "2026-12-21T15:14:42.991175+00:00"
+      }
     },
     {
       "dir": "2026-12-18-claude-s-new-quick-write-feature-lets-yo",
@@ -53,7 +58,12 @@
       "slides": 8,
       "media_id": "18113138081263092",
       "permalink": "https://www.instagram.com/p/DhEroqMDqIa/",
-      "posted_at": "2026-12-18T02:29:08.912420+00:00"
+      "posted_at": "2026-12-18T02:29:08.912420+00:00",
+      "metrics": {
+        "likes": 0,
+        "comments": 0,
+        "fetched_at": "2026-12-21T15:14:44.030066+00:00"
+      }
     },
     {
       "dir": "2026-12-19-browser-use-browser-use",
@@ -81,7 +91,12 @@
       "slides": 8,
       "media_id": "18127528613286353",
       "permalink": "https://www.instagram.com/p/DhI2_v_jrDB/",
-      "posted_at": "2026-12-19T17:25:26.419439+00:00"
+      "posted_at": "2026-12-19T17:25:26.419439+00:00",
+      "metrics": {
+        "likes": 0,
+        "comments": 0,
+        "fetched_at": "2026-12-21T15:14:46.344945+00:00"
+      }
     },
     {
       "dir": "2026-12-20-openai-adds-live-video-chat-to-chatgpt",
@@ -109,7 +124,12 @@
       "slides": 8,
       "media_id": "17973497619207123",
       "permalink": "https://www.instagram.com/p/DhLc7B2j2Gh/",
-      "posted_at": "2026-12-20T17:35:16.645602+00:00"
+      "posted_at": "2026-12-20T17:35:16.645602+00:00",
+      "metrics": {
+        "likes": 0,
+        "comments": 0,
+        "fetched_at": "2026-12-21T15:14:47.392282+00:00"
+      }
     }
   ],
   "seen": {
@@ -817,6 +837,12 @@
       "status": "ok",
       "posts_updated": 0,
       "at": "2026-12-21T14:16:25.382281+00:00"
+    },
+    {
+      "type": "insights",
+      "status": "ok",
+      "posts_updated": 4,
+      "at": "2026-12-21T15:14:47.392356+00:00"
     }
   ],
   "followers": [
@@ -917,6 +943,7 @@
       "dedupe_days": 60
     },
     "handle": "@goranai.daily",
-    "updated_at": "2026-12-21T14:16:25.382309+00:00"
+    "updated_at": "2026-12-21T15:14:47.392382+00:00",
+    "insights_error": "Instagram API error 10/None (HTTP 400): (#10) Application does not have permission for this action"
   }
 }
