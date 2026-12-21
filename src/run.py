@@ -21,7 +21,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from pipeline import build, config, insights, prompt_topics, publish, rank, sources, state as st, validate, writer  # noqa: E402
+from pipeline import build, config, insights, narrate, prompt_topics, publish, rank, sources, state as st, validate, writer  # noqa: E402
 from pipeline.models import DraftPost, Item  # noqa: E402
 
 FALLBACK = {"news": ["tool", "repo"], "tool": ["news", "repo"], "repo": ["news", "tool"]}
@@ -191,13 +191,16 @@ def _generate(args, s: dict, rec: dict) -> int:
         rec.update(status="rejected", reason="failed quality gates")
         return 1
 
+    has_reel = build.build_reel(post, out_dir)
+    print(f"Reel: {'built' if has_reel else 'not built'}")
+    narrate.write_script(post, out_dir)
     build.save_post_json(post, out_dir)
     thumb, preview = build.save_web_assets(out_dir, out_dir.name)
     s["pending"] = {"dir": out_dir.name, "status": "generated", "format": fmt, "design": design, "title": item.title,
                     "url": item.url, "source_name": item.source, "hook": validate.plain(post["slides"][0]["title"]),
                     "hook_style": post["hook_style"], "hook_score": post["hook_score"], "caption": post["caption"],
                     "slide_titles": [validate.plain(x.get("title", "")) for x in post["slides"]],
-                    "thumb": thumb, "preview": preview, "slides": len(post["slides"]), "created_at": st.now().isoformat()}
+                    "thumb": thumb, "preview": preview, "slides": len(post["slides"]), "reel": has_reel, "created_at": st.now().isoformat()}
     st.mark_seen(s, item.id, *([rank._canon(item.url)] if item.url else []))
     s["failures"] = 0
     rec.update(status="generated", hook=s["pending"]["hook"], dir=out_dir.name)
@@ -238,10 +241,21 @@ def publish_cmd(args) -> int:
         publish.publish_carousel(ig_user, token, urls, caption, p)
     finally:
         st.save(s)               # keep container ids so a rerun resumes instead of double-posting
-    s["posted"].append({**{k: v for k, v in p.items() if k not in ("status", "carousel_id", "created_at")},
-                        "posted_at": st.now().isoformat()})
+    reel_info: dict = {}
+    if p.get("reel"):
+        try:
+            reel_url, cover_url = f"{base}/reel.mp4", f"{base}/reel_cover.jpg"
+            publish.wait_for_urls([reel_url], video=True)
+            reel_info = publish.publish_reel(ig_user, token, reel_url, caption, cover_url)
+            print(f"Reel published: {reel_info.get('reel_permalink') or reel_info.get('reel_id')}")
+        except Exception as e:  # noqa: BLE001  the carousel is already live; record why the Reel is not
+            reel_info = {"reel_error": str(e)[:300]}
+            print(f"WARNING: Reel not published: {e}")
+    s["posted"].append({**{k: v for k, v in p.items() if k not in ("status", "carousel_id", "created_at", "reel")},
+                        **reel_info, "posted_at": st.now().isoformat()})
     s["pending"] = None
-    st.log_run(s, {"type": "publish", "status": "published", "hook": p["hook"], "permalink": p.get("permalink", "")})
+    st.log_run(s, {"type": "publish", "status": "published", "hook": p["hook"], "permalink": p.get("permalink", ""),
+                   **({"reel": reel_info.get("reel_permalink") or reel_info.get("reel_error", "")} if p.get("reel") else {})})
     st.update_meta(s)
     st.save(s)
     print(f"Published: {p.get('permalink') or p['media_id']}")

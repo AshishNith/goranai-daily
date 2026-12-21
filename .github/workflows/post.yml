@@ -90,6 +90,7 @@ jobs:
           name: post-preview
           path: |
             output/posts/*/preview.jpg
+            output/posts/*/reel.mp4
             output/posts/*/caption.txt
           if-no-files-found: ignore
           retention-days: 14
@@ -109,6 +110,7 @@ jobs:
           fi
           mkdir -p "/tmp/media/posts/$DIR"
           cp output/posts/$DIR/slide_*.jpg "/tmp/media/posts/$DIR/"
+          cp output/posts/$DIR/reel.mp4 output/posts/$DIR/reel_cover.jpg "/tmp/media/posts/$DIR/" 2>/dev/null || echo "No Reel for this post."
           # keep only the 14 newest posts so the branch stays small
           (cd /tmp/media/posts && ls -1 | sort | head -n -14 | xargs -r rm -rf)
           cd /tmp/media

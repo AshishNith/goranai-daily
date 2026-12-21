@@ -41,12 +41,12 @@ def _call(method: str, path: str, token: str, retries: int = 3, **params) -> dic
     raise RuntimeError("unreachable")
 
 
-def wait_for_urls(urls: list[str], timeout: int = 180) -> None:
+def wait_for_urls(urls: list[str], timeout: int = 180, video: bool = False) -> None:
     """raw.githubusercontent.com can lag a few seconds behind a push; Instagram fetches the URL itself."""
     deadline = time.time() + timeout
     pending = list(urls)
     while pending and time.time() < deadline:
-        pending = [u for u in pending if not _is_image(u)]
+        pending = [u for u in pending if not (_is_video(u) if video else _is_image(u))]
         if pending:
             time.sleep(5)
     if pending:
@@ -58,6 +58,14 @@ def _is_image(url: str) -> bool:
         r = requests.head(url, timeout=15, allow_redirects=True)
         return r.status_code == 200 and r.headers.get("content-type", "").startswith("image/")
     except requests.RequestException:
+        return False
+
+
+def _is_video(url: str) -> bool:
+    try:
+        r = requests.head(url, timeout=15, allow_redirects=True)
+        return r.status_code == 200 and int(r.headers.get("content-length", "0") or 0) > 10_000
+    except (requests.RequestException, ValueError):
         return False
 
 
@@ -103,6 +111,21 @@ def publish_carousel(ig_user: str, token: str, image_urls: list[str], caption: s
     except Exception:  # noqa: BLE001
         pending["permalink"] = ""
     return pending
+
+
+def publish_reel(ig_user: str, token: str, video_url: str, caption: str, cover_url: str = "") -> dict:
+    """Publish a Reel (also shown in the feed). Returns {"reel_id", "reel_permalink"}."""
+    params = {"media_type": "REELS", "video_url": video_url, "caption": caption, "share_to_feed": "true"}
+    if cover_url:
+        params["cover_url"] = cover_url
+    container = _call("POST", f"{ig_user}/media", token, **params)["id"]
+    _wait_ready(container, token, timeout=420)
+    media = _call("POST", f"{ig_user}/media_publish", token, retries=0, creation_id=container)["id"]
+    try:
+        link = _call("GET", media, token, fields="permalink").get("permalink", "")
+    except Exception:  # noqa: BLE001
+        link = ""
+    return {"reel_id": media, "reel_permalink": link}
 
 
 def media_insights(media_id: str, token: str) -> dict:

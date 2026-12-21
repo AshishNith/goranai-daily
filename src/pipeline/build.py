@@ -33,6 +33,16 @@ def build(post: dict, design: str, out_dir: Path) -> list[int]:
     return [i for i, f in enumerate(flags, 1) if f]
 
 
+def build_reel(post: dict, out_dir: Path) -> bool:
+    """Best effort: a missing Reel must never stop the carousel."""
+    try:
+        from . import reel
+        return reel.build_reel(post, out_dir) is not None
+    except Exception as e:  # noqa: BLE001
+        print(f"  reel failed: {e}")
+        return False
+
+
 def make_preview(out_dir: Path, total: int, w: int = 360, h: int = 450) -> None:
     cols = 4
     rows = (total + cols - 1) // cols

@@ -384,7 +384,7 @@ function openPost(dir){
     ${prev ? `<img class="prev" src="${esc(prev)}" alt="all 8 slides" onerror="this.remove()">` : ""}
     <div class="grid kpis" style="grid-template-columns:repeat(6,1fr)">${[["Reach",m.reach],["Saves",m.saved],["Shares",m.shares],["Likes",m.likes],["Comments",m.comments],["Views",m.views]].map(([l,v])=>`<div class="card kpi"><div class="l">${l}</div><div class="v" style="font-size:22px">${num(v)}</div></div>`).join("")}</div>
     <div class="kv" style="margin-top:14px"><dt>Save+share rate</dt><dd>${pct(rate(p),2)}</dd><dt>Source</dt><dd>${p.url?`<a href="${esc(p.url)}" target="_blank">${esc(p.title||p.url)}</a> · ${esc(p.source_name||"")}`:esc(p.title||"")}</dd>
-    <dt>Instagram</dt><dd>${p.permalink?`<a href="${esc(p.permalink)}" target="_blank">${esc(p.permalink)}</a>`:"–"}</dd><dt>Metrics fetched</dt><dd>${m.fetched_at?when(m.fetched_at):"not yet (about a day after posting)"}</dd></div>
+    <dt>Instagram</dt><dd>${p.permalink?`<a href="${esc(p.permalink)}" target="_blank">${esc(p.permalink)}</a>`:"–"}</dd>${p.reel_permalink?`<dt>Reel</dt><dd><a href="${esc(p.reel_permalink)}" target="_blank">${esc(p.reel_permalink)}</a></dd>`:p.reel_error?`<dt>Reel</dt><dd>not published: ${esc(p.reel_error)}</dd>`:""}<dt>Metrics fetched</dt><dd>${m.fetched_at?when(m.fetched_at):"not yet (about a day after posting)"}</dd></div>
     ${p.slide_titles?`<h2>Slides</h2><ol style="padding-left:20px;color:var(--mute)">${p.slide_titles.map(t=>`<li>${esc(t)}</li>`).join("")}</ol>`:""}
     <h2>Caption <button class="btn" id="copy" style="margin-left:8px">Copy</button></h2><pre class="cap" id="capt">${esc(p.caption||"(not stored for older posts)")}</pre>`;
   $("#modal").classList.add("on");

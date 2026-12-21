@@ -190,8 +190,10 @@ def fake_call(method, path, token, retries=3, **params):
         return {"id": f"child{sum(1 for c in calls if c[1].endswith('/media') and c[2].get('is_carousel_item'))}"}
     if path.endswith("/media") and params.get("media_type") == "CAROUSEL":
         return {"id": "carousel1"}
+    if path.endswith("/media") and params.get("media_type") == "REELS":
+        return {"id": "reel1"}
     if path.endswith("/media_publish"):
-        return {"id": "media1"}
+        return {"id": "media-reel1" if params["creation_id"] == "reel1" else "media1"}
     if params.get("fields") == "status_code,status":
         return {"status_code": "FINISHED"}
     if params.get("fields") == "permalink":
@@ -200,6 +202,48 @@ def fake_call(method, path, token, retries=3, **params):
 
 
 publish._call = fake_call
+# ---- reels
+from pipeline import reel as _reel  # noqa: E402
+_r = publish.publish_reel("123", "tok", "https://x/reel.mp4", "cap", "https://x/cover.jpg")
+_reel_call = [c for c in calls if c[2].get("media_type") == "REELS"][0][2]
+ok("reel container requests REELS + share_to_feed", _reel_call["share_to_feed"] == "true" and _reel_call["video_url"].endswith("reel.mp4"))
+ok("reel published with permalink", _r == {"reel_id": "media-reel1", "reel_permalink": "https://instagram.com/p/abc"}, str(_r))
+_slides = [{"kind": "hook", "title": "x " * 5}] + [{"kind": "text", "title": "T", "text": "word " * n} for n in (4, 20, 60)] + [{"kind": "cta", "title": "c", "text": "go"}]
+_d = _reel.durations(_slides)
+ok("reel timing: hook, cta fixed; reading time bounded", _d[0] == _reel.HOOK_SECONDS and _d[-1] == _reel.CTA_SECONDS
+   and all(_reel.MIN_SECONDS <= x <= _reel.MAX_SECONDS for x in _d[1:-1]) and _d[1] < _d[2] <= _d[3], str(_d))
+if _reel.ffmpeg_path():
+    import tempfile, subprocess  # noqa: E401
+    from PIL import Image as _Im
+    with tempfile.TemporaryDirectory() as _t:
+        _td = Path(_t)
+        for _i in range(1, 4):
+            _Im.new("RGB", (1080, 1350), (30 * _i, 80, 120)).save(_td / f"slide_{_i:02d}.png")
+        _mp4 = _reel.build_reel({"slides": [{"kind": "hook", "title": "a"}, {"kind": "text", "title": "b", "text": "c d e"},
+                                            {"kind": "cta", "title": "c", "text": "go"}]}, _td)
+        _info = subprocess.run([_reel.ffmpeg_path(), "-hide_banner", "-i", str(_mp4)], capture_output=True, text=True).stderr
+        ok("reel mp4 is 1080x1920 H.264 with an audio track", "1080x1920" in _info and "h264" in _info and "Audio" in _info)
+        ok("reel cover written", (_td / "reel_cover.jpg").exists() and not list(_td.glob("reel_frame_*")))
+else:
+    print("SKIP reel render (no ffmpeg)")
+from pipeline import narrate as _nar  # noqa: E402
+_post = {"slides": [{"kind": "hook", "title": "1 command. **Any** laptop."},
+                    {"kind": "facts", "title": "Check the facts", "items": [["189K+ stars", "Shown on the repo page"], ["MIT license", "Read it in the repo"]]},
+                    {"kind": "proscons", "title": "Worth it?", "good_h": "GOOD FOR", "good": "Private chats", "bad_h": "KEEP IN MIND", "bad": "Needs RAM"},
+                    {"kind": "code", "title": "Run it", "code": ["ollama run llama3"]}]}
+_sc = _nar.scripts(_post)
+ok("narration: markup stripped, hook read as written", _sc[0] == "1 command. Any laptop.", _sc[0])
+ok("narration: facts skip the source notes", _sc[1] == "Check the facts. 189K+ stars. MIT license.", _sc[1])
+ok("narration: pros/cons read in plain words", _sc[2] == "Worth it? Good for: Private chats. Keep in mind: Needs RAM.", _sc[2])
+ok("narration: code lines are never read aloud", "ollama" not in _sc[3], _sc[3])
+import tempfile as _tf  # noqa: E402
+with _tf.TemporaryDirectory() as _t:
+    _td = Path(_t)
+    ok("no voice files means silent slide", _nar.find_audio(_td, 1) is None)
+    (_td / "voice").mkdir()
+    (_td / "voice" / "slide_01.wav").write_bytes(b"x" * 5000)
+    ok("voice file is found by slide number", _nar.find_audio(_td, 1) is not None and _nar.find_audio(_td, 2) is None)
+    ok("voice_script.txt lists every slide", _nar.write_script(_post, _td).read_text(encoding="utf-8").count("[0") == 4)
 pending: dict = {}
 urls = [f"https://raw.githubusercontent.com/o/r/media/posts/p/slide_{i:02d}.jpg" for i in range(1, 9)]
 publish.publish_carousel("123", "tok", urls, "caption", pending)
