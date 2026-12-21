@@ -224,6 +224,7 @@ function alerts(){
   if(GH.issues.length) out.push(`<div class="banner bad"><b>${GH.issues.length} open alert${GH.issues.length>1?"s":""}:</b> ${GH.issues.map(i=>`<a href="${esc(i.url)}" target="_blank">${esc(i.title)}</a>`).join(" · ")}</div>`);
   if(GH.error) out.push(`<div class="banner warn">${esc(GH.error)}. Workflow status is hidden; the rest of the page still works.</div>`);
   if(!DEMO && m.updated_at && Date.now()-new Date(m.updated_at) > 3*864e5) out.push(`<div class="banner warn"><b>Data looks stale</b>: last update ${ago(m.updated_at)}. Check the <a href="https://github.com/${REPO}/actions" target="_blank">Actions tab</a>.</div>`);
+  if(!DEMO && m.insights_error) out.push(`<div class="banner warn"><b>Reach, saves and shares are not available.</b> Instagram refused the insights request (${esc(m.insights_error)}). The access token needs the <code>instagram_manage_insights</code> permission. Likes and comments below are real; reach shows "–" until that is fixed.</div>`);
   if((S.failures||0)>=2) out.push(`<div class="banner bad"><b>${S.failures} failed runs in a row.</b> See the Agents tab for rejection reasons.</div>`);
   return out.join("");
 }

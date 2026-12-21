@@ -255,7 +255,10 @@ def insights_cmd(args) -> int:
     account = None
     if token and ig_user:
         account = publish.account_info(ig_user, token)
+        s.get("meta", {}).pop("insights_error", None)
         print(f"Updated metrics for {insights.refresh_metrics(s, token)} posts")
+        if s.get("meta", {}).get("insights_error"):
+            print(f"WARNING: reach/saves/shares unavailable: {s['meta']['insights_error']}")
     if account:
         st.snapshot_followers(s, account)
     st.log_run(s, {"type": "insights", "status": "ok", "posts_updated": len([p for p in s["posted"] if p.get("metrics")])})

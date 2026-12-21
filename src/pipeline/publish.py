@@ -106,13 +106,23 @@ def publish_carousel(ig_user: str, token: str, image_urls: list[str], caption: s
 
 
 def media_insights(media_id: str, token: str) -> dict:
+    """Reach, saves, shares... need the instagram_manage_insights permission. likes/comments are always readable.
+    If insights are refused, the reason is returned under "_error" instead of being swallowed."""
     out: dict = {}
-    for metric in ("reach", "saved", "shares", "likes", "comments", "views"):
+    errors: list[str] = []
+    for metric in ("reach", "saved", "shares", "views"):
         try:
             r = _call("GET", f"{media_id}/insights", token, retries=1, metric=metric)
             out[metric] = (r.get("data") or [{}])[0].get("values", [{}])[0].get("value", 0)
-        except IGError:
-            continue
+        except IGError as e:
+            errors.append(str(e))
+    try:
+        r = _call("GET", media_id, token, retries=1, fields="like_count,comments_count")
+        out["likes"], out["comments"] = r.get("like_count", 0), r.get("comments_count", 0)
+    except IGError as e:
+        errors.append(str(e))
+    if errors and "reach" not in out:
+        out["_error"] = errors[0]
     return out
 
 

@@ -16,6 +16,9 @@ def refresh_metrics(s: dict, token: str) -> int:
         if posted < cutoff or st.now() - posted < timedelta(hours=20):
             continue
         m = publish.media_insights(p["media_id"], token)
+        err = m.pop("_error", None)
+        if err:
+            s.setdefault("meta", {})["insights_error"] = err
         if m:
             p["metrics"] = {**m, "fetched_at": st.now().isoformat()}
             n += 1
