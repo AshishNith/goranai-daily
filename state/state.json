@@ -952,7 +952,7 @@
       "title": "Ask me first",
       "caption": "Don't send that prompt yet.\n\nAdd this one line first:\n\"Before you answer, ask me 3 questions.\"\n\nThe AI stops guessing and asks what you actually need. Save this and try it on your next prompt.\n\nFollow @goranai.daily for one useful AI thing a day.\n\n#chatgpt #aitips #promptengineering #claude",
       "scheduled_at": "2026-12-22T09:00:00+05:30",
-      "status": "scheduled",
+      "status": "missed",
       "attempts": 0
     },
     {
@@ -960,8 +960,11 @@
       "title": "AI on your laptop",
       "caption": "You can run AI on your own laptop, for free.\n\nIt's called Ollama. Open source (MIT license), 190K+ stars on GitHub. Install it, pick a model, chat. After the first download it works offline, and your prompts stay on your computer.\n\nBigger models need more memory, so start small.\n\nSave this for the weekend. Follow @goranai.daily.\n\n#ollama #localai #opensource #aitools",
       "scheduled_at": "2026-12-22T20:00:00+05:30",
-      "status": "scheduled",
-      "attempts": 0
+      "status": "posted",
+      "attempts": 1,
+      "reel_id": "18108488486379115",
+      "reel_permalink": "https://www.instagram.com/reel/DhQRcDgTg5K/",
+      "posted_at": "2026-12-22T14:30:50.970822+00:00"
     },
     {
       "slug": "catch-ai-lies",
