@@ -5,7 +5,7 @@ Instagram's API cannot schedule a Reel, so we do it ourselves: each queue item h
 
     python src/reels_queue.py gate      # writes go=true|false to $GITHUB_OUTPUT (stdlib only, starts in seconds)
     python src/reels_queue.py publish   # posts the due Reel (dry run unless POSTING_ENABLED=true)
-    python src/reels_queue.py check     # asks Instagram to accept the next Reel (video, cover, AI label) but does NOT post it
+    python src/reels_queue.py check     # asks Instagram to accept every waiting Reel (video, cover, AI label) but does NOT post any
     python src/reels_queue.py status    # prints the queue
 
 Rules (decide() below):
@@ -134,21 +134,31 @@ def publish_cmd() -> int:
 
 
 def check_cmd() -> int:
-    """Everything except the last step: Instagram fetches and accepts the next Reel, nothing appears on the page."""
+    """Everything except the last step: Instagram fetches and accepts each waiting Reel, nothing appears on the page."""
     sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from concurrent.futures import ThreadPoolExecutor  # noqa: PLC0415
+
     from pipeline import config, publish  # noqa: PLC0415
 
-    item = next((q for q in _load().get("reel_queue", []) if q.get("status") == "scheduled"), None)
-    if item is None:
-        print("no Reels scheduled")
-        return 0
-    base = f"https://raw.githubusercontent.com/{config.env('GITHUB_REPOSITORY')}/{MEDIA_BRANCH}/{item['slug']}"
-    publish.wait_for_urls([f"{base}.mp4"], video=True)
-    publish.wait_for_urls([f"{base}.jpg"])
-    publish.create_reel(config.env("IG_USER_ID"), config.env("IG_ACCESS_TOKEN"), f"{base}.mp4", item["caption"],
-                        f"{base}.jpg", ai_label=item.get("ai_label", True))
-    print(f"CHECK OK: Instagram accepted '{item['slug']}' (AI label: {item.get('ai_label', True)}). Nothing was posted.")
-    return 0
+    def one(q: dict) -> bool:
+        base = f"https://raw.githubusercontent.com/{config.env('GITHUB_REPOSITORY')}/{MEDIA_BRANCH}/{q['slug']}"
+        label = q.get("ai_label", True)
+        try:
+            publish.wait_for_urls([f"{base}.mp4"], video=True)
+            publish.wait_for_urls([f"{base}.jpg"])
+            publish.create_reel(config.env("IG_USER_ID"), config.env("IG_ACCESS_TOKEN"), f"{base}.mp4", q["caption"],
+                                f"{base}.jpg", ai_label=label)
+        except Exception as e:  # noqa: BLE001
+            print(f"CHECK FAILED: {q['slug']}: {str(e)[:300]}")
+            return False
+        print(f"CHECK OK: Instagram accepted '{q['slug']}' (AI label: {label})")
+        return True
+
+    todo = [q for q in _load().get("reel_queue", []) if q.get("status") == "scheduled"]
+    with ThreadPoolExecutor(3) as pool:
+        good = sum(pool.map(one, todo))
+    print(f"{good} of {len(todo)} waiting Reels accepted. Nothing was posted.")
+    return 0 if good == len(todo) else 1
 
 
 def status_cmd() -> int:

@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "check = test the next Reel without posting it; post = post the next Reel now"
+        description: "check = test every waiting Reel without posting; post = post the next Reel now"
         type: choice
         options: [check, post]
         default: check
