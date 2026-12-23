@@ -1,16 +1,18 @@
 """Scheduled Reels: a small queue in state.json (key "reel_queue") plus the daily gate and publisher.
 
 Instagram's API cannot schedule a Reel, so we do it ourselves: each queue item has a `scheduled_at` time and the
-"Scheduled Reels" workflow (several cron firings a day, like the daily post) publishes the next due one.
+"Scheduled Reels" workflow (fires twice an hour, all day) publishes the next due one.
 
     python src/reels_queue.py gate      # writes go=true|false to $GITHUB_OUTPUT (stdlib only, starts in seconds)
     python src/reels_queue.py publish   # posts the due Reel (dry run unless POSTING_ENABLED=true)
+    python src/reels_queue.py check     # asks Instagram to accept the next Reel (video, cover, AI label) but does NOT post it
     python src/reels_queue.py status    # prints the queue
 
 Rules (decide() below):
   - an item is due once its scheduled_at (IST) has passed; items go in order
-  - up to MAX_LATE_H hours late is still posted (GitHub cron runs late); later than that it is marked "missed"
-    and skipped, and never posted at night (after 23:30 IST)
+  - GitHub cron starts 5 to 8 hours late, so a late Reel is not dropped: it goes out at the next daytime run and
+    the ones behind it follow MIN_GAP_H apart. Only after MAX_LATE_H hours is it marked "missed" and skipped
+  - never posted at night (between 23:30 and 08:30 IST)
   - at least MIN_GAP_H hours after the previous Reel, so a late run can't bunch two together
   - three failed attempts on an item -> it is marked failed and skipped (the workflow opens an issue)
 The Reel videos live on the orphan branch `reels-media` (<slug>.mp4 + <slug>.jpg) so Instagram can fetch them.
@@ -25,7 +27,8 @@ from pathlib import Path
 
 IST = timezone(timedelta(hours=5, minutes=30))
 NIGHT = time(23, 30)
-MAX_LATE_H = 5
+MORNING = time(8, 30)
+MAX_LATE_H = 48
 MIN_GAP_H = 6
 MAX_ATTEMPTS = 3
 MEDIA_BRANCH = "reels-media"
@@ -59,8 +62,8 @@ def decide(state: dict, now: datetime) -> tuple[dict | None, str]:
         if t - due > timedelta(hours=MAX_LATE_H):
             q["status"] = "missed"
             continue
-        if t.time() > NIGHT:
-            return None, f"too late ({t:%H:%M} IST), not posting a Reel at night"
+        if t.time() > NIGHT or t.time() < MORNING:
+            return None, f"night ({t:%H:%M} IST), '{q['slug']}' waits for the morning"
         if last and t - last < timedelta(hours=MIN_GAP_H):
             return None, f"last Reel was posted {last:%H:%M} IST, waiting for the {MIN_GAP_H} h gap"
         return q, f"'{q['slug']}' is due"
@@ -114,7 +117,8 @@ def publish_cmd() -> int:
     _save(s)                                   # count the attempt even if the run dies half way
     try:
         publish.wait_for_urls([f"{base}.mp4"], video=True)
-        info = publish.publish_reel(ig_user, token, f"{base}.mp4", item["caption"], f"{base}.jpg")
+        info = publish.publish_reel(ig_user, token, f"{base}.mp4", item["caption"], f"{base}.jpg",
+                                    ai_label=item.get("ai_label", True))
     except Exception as e:  # noqa: BLE001
         item["last_error"] = str(e)[:300]
         if item["attempts"] >= MAX_ATTEMPTS:
@@ -129,6 +133,24 @@ def publish_cmd() -> int:
     return 0
 
 
+def check_cmd() -> int:
+    """Everything except the last step: Instagram fetches and accepts the next Reel, nothing appears on the page."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from pipeline import config, publish  # noqa: PLC0415
+
+    item = next((q for q in _load().get("reel_queue", []) if q.get("status") == "scheduled"), None)
+    if item is None:
+        print("no Reels scheduled")
+        return 0
+    base = f"https://raw.githubusercontent.com/{config.env('GITHUB_REPOSITORY')}/{MEDIA_BRANCH}/{item['slug']}"
+    publish.wait_for_urls([f"{base}.mp4"], video=True)
+    publish.wait_for_urls([f"{base}.jpg"])
+    publish.create_reel(config.env("IG_USER_ID"), config.env("IG_ACCESS_TOKEN"), f"{base}.mp4", item["caption"],
+                        f"{base}.jpg", ai_label=item.get("ai_label", True))
+    print(f"CHECK OK: Instagram accepted '{item['slug']}' (AI label: {item.get('ai_label', True)}). Nothing was posted.")
+    return 0
+
+
 def status_cmd() -> int:
     for q in _load().get("reel_queue", []):
         print(f"{q.get('scheduled_at', '?')[:16]}  {q.get('status', '?'):9} {q.get('slug')}  attempts={q.get('attempts', 0)}")
@@ -137,4 +159,4 @@ def status_cmd() -> int:
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "status"
-    raise SystemExit({"gate": gate_cmd, "publish": publish_cmd, "status": status_cmd}[cmd]())
+    raise SystemExit({"gate": gate_cmd, "publish": publish_cmd, "check": check_cmd, "status": status_cmd}[cmd]())

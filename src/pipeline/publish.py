@@ -113,13 +113,22 @@ def publish_carousel(ig_user: str, token: str, image_urls: list[str], caption: s
     return pending
 
 
-def publish_reel(ig_user: str, token: str, video_url: str, caption: str, cover_url: str = "") -> dict:
-    """Publish a Reel (also shown in the feed). Returns {"reel_id", "reel_permalink"}."""
+def create_reel(ig_user: str, token: str, video_url: str, caption: str, cover_url: str = "", ai_label: bool = False) -> str:
+    """Upload a Reel to Instagram and wait until it is ready to publish. Nothing is visible yet. Returns the container id.
+    ai_label adds Instagram's "AI info" label (self-disclosure, e.g. for an AI voice)."""
     params = {"media_type": "REELS", "video_url": video_url, "caption": caption, "share_to_feed": "true"}
     if cover_url:
         params["cover_url"] = cover_url
+    if ai_label:
+        params["is_ai_generated"] = "true"
     container = _call("POST", f"{ig_user}/media", token, **params)["id"]
     _wait_ready(container, token, timeout=420)
+    return container
+
+
+def publish_reel(ig_user: str, token: str, video_url: str, caption: str, cover_url: str = "", ai_label: bool = False) -> dict:
+    """Publish a Reel (also shown in the feed). Returns {"reel_id", "reel_permalink"}."""
+    container = create_reel(ig_user, token, video_url, caption, cover_url, ai_label)
     media = _call("POST", f"{ig_user}/media_publish", token, retries=0, creation_id=container)["id"]
     try:
         link = _call("GET", media, token, fields="permalink").get("permalink", "")
