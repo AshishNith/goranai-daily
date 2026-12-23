@@ -83,7 +83,7 @@ sources._get = _real_get
 
 # ---- gate: one post per India day, inside the window
 import gate  # noqa: E402
-from datetime import datetime, timezone  # noqa: E402
+from datetime import datetime, timedelta, timezone  # noqa: E402
 def _utc(h, m=0, day=15): return datetime(2026, 12, day, h, m, tzinfo=timezone.utc)
 def _g(state, now, live=True, manual=False): return gate.decide(state, now, live, manual)[0]
 _empty = {"posted": [], "runs": [], "pending": None}
@@ -105,6 +105,14 @@ _dry = {"posted": [], "pending": None, "runs": [{"type": "generate", "status": "
 ok("gate: dry run done once a day", not _g(_dry, _utc(15, 0), live=False))
 _stuck = {"posted": [], "pending": {"status": "generated"}, "runs": [{"type": "generate", "status": "generated", "at": _utc(13, 5).isoformat()}]}
 ok("gate: live retry of an unpublished post", _g(_stuck, _utc(15, 0), live=True))
+_lates = [datetime(2026, 12, 14, 0, 5, tzinfo=timezone.utc) + timedelta(minutes=30 * i) for i in range(7 * 48)]    # a late run every half hour
+_wk, _days = {"posted": [], "runs": [], "pending": None}, []
+for _t in _lates:
+    if _g(_wk, _t):
+        _wk["posted"].append({"posted_at": (_t + timedelta(minutes=8)).isoformat()})
+        _days.append((_t + timedelta(hours=5, minutes=30)).strftime("%d %H:%M"))
+ok("gate: a run every half hour gives exactly one post a day, early in the window",
+   len(_days) == 7 and len({d[:2] for d in _days}) == 7 and all("18:25" <= d[3:] <= "19:00" for d in _days), str(_days))
 ok("gate: skipped topic not retried", not _g({"posted": [], "pending": None, "runs": [{"type": "generate", "status": "skipped", "at": _utc(13, 5).isoformat()}]}, _utc(15, 0)))
 
 ok("good draft passes", validate.check(GOOD, "repo", ITEM) == [], str(validate.check(GOOD, "repo", ITEM)))

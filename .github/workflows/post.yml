@@ -2,15 +2,10 @@ name: Daily post
 
 on:
   schedule:
-    # GitHub starts cron runs late (sometimes hours) and may skip some, so it fires several times and
-    # src/gate.py lets exactly one through: after 18:25 IST, before 23:30 IST, once per India day.
-    - cron: "58 12 * * *"       # 18:28 IST  (first chance)
-    - cron: "28 13 * * *"
-    - cron: "58 13 * * *"
-    - cron: "28 14 * * *"
-    - cron: "28 15 * * *"
-    - cron: "28 16 * * *"
-    - cron: "28 17 * * *"       # 23:00 IST  (last chance)
+    # GitHub starts cron runs 5 to 8 hours late, so aiming at the evening does not work. Firing all day long gives a
+    # steady stream of (late) runs, and src/gate.py lets exactly one through: after 18:25 IST, before 23:30 IST,
+    # once per India day. A run with nothing to do takes about 10 seconds.
+    - cron: "22,52 * * * *"
   workflow_dispatch:
     inputs:
       format:
@@ -19,6 +14,10 @@ on:
         default: ""
       force:
         description: "Replace a pending post"
+        type: boolean
+        default: false
+      check:
+        description: "Test run: renders a sample post; nothing is posted or saved"
         type: boolean
         default: false
 
@@ -38,14 +37,17 @@ jobs:
       go: ${{ steps.gate.outputs.go }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main              # the newest state, not the commit from when this (late) run was queued
       - id: gate
         run: python3 src/gate.py
         env:
+          GATE_CHECK: ${{ inputs.check }}
           POSTING_ENABLED: ${{ vars.POSTING_ENABLED }}
 
   post:
     needs: gate
-    if: needs.gate.outputs.go == 'true'
+    if: needs.gate.outputs.go == 'true' || inputs.check
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
@@ -56,8 +58,11 @@ jobs:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       POSTING_ENABLED: ${{ vars.POSTING_ENABLED }}
       DEFAULT_DESIGN: ${{ vars.DEFAULT_DESIGN }}
+      DAILY_REEL: ${{ vars.DAILY_REEL }}      # "true" also posts a silent slideshow Reel of the carousel (off)
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - uses: actions/setup-python@v5
         with:
@@ -81,7 +86,7 @@ jobs:
         run: python tests/test_pipeline.py
 
       - name: Write and render today's post
-        run: python src/run.py generate ${{ inputs.format && format('--format {0}', inputs.format) || '' }} ${{ inputs.force && '--force' || '' }}
+        run: python src/run.py generate ${{ inputs.format && format('--format {0}', inputs.format) || '' }} ${{ inputs.force && '--force' || '' }} ${{ inputs.check && '--offline tests/fixture_tips.json' || '' }}
 
       - name: Upload preview (so you can look at what was made)
         if: always()
@@ -96,6 +101,7 @@ jobs:
           retention-days: 14
 
       - name: Publish images to the media branch
+        if: ${{ !inputs.check }}
         run: |
           [ -f state/state.json ] || { echo "No state yet."; exit 0; }
           DIR=$(python -c "import json;p=json.load(open('state/state.json'))['pending'];print(p['dir'] if p and p['status']=='generated' else '')")
@@ -119,19 +125,27 @@ jobs:
           git push -q -f origin fresh:media
 
       - name: Post to Instagram
+        if: ${{ !inputs.check }}
         run: python src/run.py publish
 
       - name: Save state
-        if: always()
+        if: ${{ always() && !inputs.check }}
         run: |
           git config user.name "goranai-daily-bot"; git config user.email "bot@users.noreply.github.com"
           git add state/
           git add docs/thumbs docs/previews 2>/dev/null || true
-          git diff --cached --quiet || (git commit -q -m "state: $(date -u +%F)" && git pull -q --rebase && git push -q)
+          git diff --cached --quiet && exit 0
+          git commit -q -m "state: $(date -u +%F)"
+          # try again if the push fails: a lost state would let the next run post a second time today
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && exit 0; git rebase --abort 2>/dev/null || true; sleep 5; done
+          exit 1
 
       - name: Open an issue if the run failed
-        if: failure()
+        if: ${{ failure() && !inputs.check }}
         run: |
           gh label create automation --color BFD4F2 --description "Opened by the daily bot" 2>/dev/null || true
-          gh issue create --label automation --title "Daily post failed ($(date -u +%F))" \
+          TITLE="Daily post failed ($(date -u +%F))"
+          # runs come every half hour, so one issue per day is enough
+          gh issue list --label automation --json title -q '.[].title' | grep -qxF "$TITLE" && exit 0
+          gh issue create --label automation --title "$TITLE" \
             --body "The daily post workflow failed. Nothing broken was posted. Run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"

@@ -9,6 +9,10 @@ permissions:
   contents: write
   issues: write
 
+concurrency:
+  group: daily-post            # this also writes state.json, so never at the same time as a post
+  cancel-in-progress: false
+
 jobs:
   insights:
     runs-on: ubuntu-latest
@@ -19,6 +23,8 @@ jobs:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main              # runs start hours late; use the newest state
       - uses: actions/setup-python@v5
         with: { python-version: "3.12", cache: pip }
       - run: pip install -r requirements.txt

@@ -191,7 +191,8 @@ def _generate(args, s: dict, rec: dict) -> int:
         rec.update(status="rejected", reason="failed quality gates")
         return 1
 
-    has_reel = build.build_reel(post, out_dir)
+    # The slideshow Reel is off unless DAILY_REEL=true: real Reels come from reels/ and the "Scheduled Reels" workflow.
+    has_reel = config.env("DAILY_REEL").lower() == "true" and build.build_reel(post, out_dir)
     print(f"Reel: {'built' if has_reel else 'not built'}")
     narrate.write_script(post, out_dir)
     build.save_post_json(post, out_dir)

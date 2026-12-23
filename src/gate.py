@@ -1,7 +1,7 @@
 """Decide whether this scheduled run should post today. Standard library only, so it starts in seconds.
 
-GitHub's cron can start a run hours late and sometimes skips one. So the workflow fires several times a day and
-this gate lets exactly one of them through:
+GitHub's cron starts a run 5 to 8 hours late and sometimes skips one. So the workflow fires twice an hour, all day,
+and this gate lets exactly one of them through:
 
   - not before 18:25 IST (the posting time), and not after 23:30 IST (never post at night for "today")
   - "today" is the India date, so the weekday format (news / repo / tool / tips) matches what the audience sees
@@ -9,7 +9,8 @@ this gate lets exactly one of them through:
   - three failed attempts today -> stop, the bot has already opened an issue
   - a half-finished live post (made, but not yet published) -> go, so it is retried
 
-Manual runs (workflow_dispatch) skip the gate and always go.
+Manual runs (workflow_dispatch) skip the gate and always go. A manual test run (GATE_CHECK=true) shows what the gate
+would decide for a scheduled run.
 
 Usage: python src/gate.py   (reads state/state.json; writes go=true|false to $GITHUB_OUTPUT)
 """
@@ -66,7 +67,7 @@ def decide(state: dict, now: datetime, live: bool, manual: bool = False) -> tupl
 def main() -> int:
     path = Path(__file__).resolve().parent.parent / "state" / "state.json"
     state = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
-    manual = os.environ.get("GITHUB_EVENT_NAME", "") == "workflow_dispatch"
+    manual = os.environ.get("GITHUB_EVENT_NAME", "") == "workflow_dispatch" and os.environ.get("GATE_CHECK") != "true"
     live = os.environ.get("POSTING_ENABLED", "").strip().lower() == "true"
     go, why = decide(state, datetime.now(timezone.utc), live, manual)
     print(f"gate: {'GO' if go else 'STOP'} - {why}")
