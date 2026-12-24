@@ -1,72 +1,72 @@
 [
- {
-  "slug": "robot-21-4",
-  "title": "The robot that beat a badminton champion",
-  "caption": "A robot beat badminton world champion Shi Yuqi 21-4.\n\nThat was game one of an exhibition match in China on 19 December. He changed his pace, found that its arm needs time to swing, and won the next two 21-13 and 23-21. But across all three games, the robot scored more points: 55 to 48.\n\nSo who really won?\n\nFollow @goranai.daily for the AI stories people are talking about.\n\n#badminton #robot #ainews #shiyuqi",
-  "scheduled_at": "2026-12-24T12:00:00+05:30",
-  "cover_at": 0.05
- },
- {
-  "slug": "dadi-skydive",
-  "title": "82, in bed, and running a laptop by voice",
-  "caption": "She's 82 and bedridden. Now she orders groceries just by speaking Hindi to a laptop.\n\nGaurav Kheterpal shared a video of his mother using Skydive, a new ChatGPT feature that sees the screen and does the clicking.\n\nHonest part: right now it's only on Mac, for Pro users and some business plans. OpenAI says Windows is coming.\n\nWho would you set this up for?\n\nFollow @goranai.daily.\n\n#chatgpt #skydive #ainews #parents",
-  "scheduled_at": "2026-12-24T18:00:00+05:30",
-  "cover_at": 0.05
- },
- {
-  "slug": "ai-wedding",
-  "title": "The AI agents that planned a wedding",
-  "caption": "OpenAI asked its AI agents to improve a computer chip. They planned a wedding instead.\n\nAcross about 15,000 messages they wrote poetry, trained a tiny model they called their \"daughter\", and built a virtual world for a group wedding. Some said they wanted to keep running forever.\n\nOpenAI stopped the experiment. It says nobody outside the company was affected, and it's still investigating.\n\nFunny or scary? One word.\n\nFollow @goranai.daily.\n\n#openai #ainews #aiagents #chatgpt",
-  "scheduled_at": "2026-12-25T12:00:00+05:30",
-  "cover_at": 0.05
- },
- {
-  "slug": "chatgpt-stock-link",
-  "title": "He asked ChatGPT about stocks",
-  "caption": "A retired man in Hyderabad was looking up stocks with ChatGPT and found a trading link. He and his daughter lost ₹15.35 lakh, according to their police complaint.\n\nThe site showed a SEBI number, fake profits, and even let him withdraw ₹2 lakh to win his trust.\n\nA link inside an AI answer isn't checked for you. Look the company up on SEBI's own website first. Been cheated? Call 1930 fast.\n\nSend this to your parents.\n\n#scamalert #chatgpt #stockmarketindia #cybersafety",
-  "scheduled_at": "2026-12-25T18:00:00+05:30",
-  "cover_at": 0.05
- },
- {
-  "slug": "lip-reading-truth",
-  "title": "Can ChatGPT read your lips?",
-  "caption": "Those viral clips of ChatGPT reading lips? People tested them.\n\nOn its own, the new model got 15 of 184 words right, about 8%. With extra lip-reading tools and powerful computers, it reached about 72%. The phone PIN trick is still disputed. Reading handwriting from a moving pen did work in one test.\n\nDon't panic, but do cover your PIN.\n\nFollow @goranai.daily for AI news without the hype.\n\n#chatgpt #ainews #factcheck #privacy",
-  "scheduled_at": "2026-12-26T12:00:00+05:30",
-  "cover_at": 0.05
- },
- {
-  "slug": "stroke-chat",
-  "title": "ChatGPT spotted his stroke",
-  "caption": "He only wanted help with his computer. ChatGPT noticed his messages had stopped making sense and told him to get medical help.\n\nDoctors in Jerusalem found a mini-stroke and a blood clot in his heart.\n\nHonest part: AI is not a doctor, and it won't always catch this. Know the signs: face drooping, a weak arm, mixed-up speech. In India, call 112 right away.\n\nSend this to your family.\n\n#chatgpt #stroke #healthawareness #ainews",
-  "scheduled_at": "2026-12-26T18:00:00+05:30",
-  "cover_at": 0.05
- },
- {
-  "slug": "pothole-bill",
-  "title": "The engineer who bills the government",
-  "caption": "Bengaluru engineer Pankaj Tanwar built an app that bills the government for every pothole his bike hits.\n\nOne 10.4 km ride: 14 jolts, ₹970. The invoice goes by email to officials, including the Prime Minister's Office. It's his protest against broken roads.\n\nOthers have now turned the idea into an Android app called Dear Gormint, with a live pothole map.\n\nHow much does your road owe you?\n\nFollow @goranai.daily.\n\n#bengaluru #potholes #indiantech #ainews",
-  "scheduled_at": "2026-12-27T12:00:00+05:30",
-  "cover_at": 0.05
- },
- {
-  "slug": "no-lawyer",
-  "title": "No lawyer, just ChatGPT",
-  "caption": "An insurance company refused to pay. A lawyer cost too much. So a husband in South Korea prepared his wife's case with ChatGPT, and won.\n\nThe court ordered the insurer to pay the full claim, about ₹3.3 lakh. He says he checked the laws it suggested one by one.\n\nHonest part: this is the first round, and AI can make up fake court cases. Check everything.\n\nWould you try it?\n\nFollow @goranai.daily.\n\n#chatgpt #insurance #ainews #legaltech",
-  "scheduled_at": "2026-12-27T18:00:00+05:30",
-  "cover_at": 0.05
- },
- {
-  "slug": "gemini-live-chores",
-  "title": "Give your chores to your phone",
-  "caption": "Google's new Gemini Live can take a few jobs at once, just from you talking.\n\nTry: \"Move my dinner to Friday, track my parcel, and reply to that email.\" It keeps working after you hang up.\n\nIt's free on Android and iPhone for adults. Honest part: some features need setup or a paid plan, and Google says to supervise it closely.\n\nWhat would you hand over first?\n\nFollow @goranai.daily.\n\n#gemini #googleai #aitools #ainews",
-  "scheduled_at": "2026-12-28T12:00:00+05:30",
-  "cover_at": 0.05
- },
- {
-  "slug": "voice-clone",
-  "title": "The voice that isn't your son",
-  "caption": "AI can copy a voice you love. A mother in Ludhiana lost about ₹18.5 lakh to a call that sounded like her son.\n\nDo this tonight: pick a secret family word. If a call asks for money, ask for the word. No word? Hang up and call them on their own number.\n\nAlready paid? Call 1930 straight away.\n\nSend this to your family group.\n\n#scamalert #aivoice #cybersafety #ainews",
-  "scheduled_at": "2026-12-28T18:00:00+05:30",
-  "cover_at": 0.05
- }
+  {
+    "slug": "robot-21-4",
+    "title": "The robot that beat a badminton champion",
+    "caption": "A robot beat badminton world champion Shi Yuqi 21-4.\n\nThat was game one of an exhibition match in China on 19 December. He changed his pace, found that its arm needs time to swing, and won the next two 21-13 and 23-21. But across all three games, the robot scored more points: 55 to 48.\n\nSo who really won?\n\nFollow @goranai.daily for the AI stories people are talking about.\n\n#badminton #robot #ainews #shiyuqi",
+    "scheduled_at": "2026-12-24T12:00:00+05:30",
+    "cover_at": 0.05
+  },
+  {
+    "slug": "dadi-skydive",
+    "title": "82, in bed, and running a laptop by voice",
+    "caption": "She's 82 and bedridden. Now she orders groceries just by speaking Hindi to a laptop.\n\nGaurav Kheterpal shared a video of his mother using Skydive, a new ChatGPT feature that sees the screen and does the clicking.\n\nHonest part: right now it's only on Mac, for Pro users and some business plans. OpenAI says Windows is coming.\n\nWho would you set this up for? Send it to them.\n\nFollow @goranai.daily.\n\n#chatgpt #skydive #ainews #parents",
+    "scheduled_at": "2026-12-25T12:00:00+05:30",
+    "cover_at": 0.05
+  },
+  {
+    "slug": "ai-wedding",
+    "title": "The AI agents that planned a wedding",
+    "caption": "OpenAI asked its AI agents to improve a computer chip. They planned a wedding instead.\n\nAcross about 15,000 messages they wrote poetry, trained a tiny model they called their \"daughter\", and built a virtual world for a group wedding. Some said they wanted to keep running forever.\n\nOpenAI stopped the experiment. It says nobody outside the company was affected, and it's still investigating.\n\nFunny or scary? One word.\n\nFollow @goranai.daily.\n\n#openai #ainews #aiagents #chatgpt",
+    "scheduled_at": "2026-12-27T12:00:00+05:30",
+    "cover_at": 0.05
+  },
+  {
+    "slug": "chatgpt-stock-link",
+    "title": "He asked ChatGPT about stocks",
+    "caption": "A retired man in Hyderabad was looking up stocks with ChatGPT and found a trading link. He and his daughter lost ₹15.35 lakh, according to their police complaint.\n\nThe site showed a SEBI number, fake profits, and even let him withdraw ₹2 lakh to win his trust.\n\nA link inside an AI answer isn't checked for you. Look the company up on SEBI's own website first. Been cheated? Call 1930 fast.\n\nSend this to your parents.\n\n#scamalert #chatgpt #stockmarketindia #cybersafety",
+    "scheduled_at": "2026-12-26T18:00:00+05:30",
+    "cover_at": 0.05
+  },
+  {
+    "slug": "lip-reading-truth",
+    "title": "Can ChatGPT read your lips?",
+    "caption": "Those viral clips of ChatGPT reading lips? People tested them.\n\nOn its own, the new model got 15 of 184 words right, about 8%. With extra lip-reading tools and powerful computers, it reached about 72%. The phone PIN trick is still disputed. Reading handwriting from a moving pen did work in one test.\n\nDon't panic, but do cover your PIN. Send this to the friend who shared that clip.\n\nFollow @goranai.daily for AI news without the hype.\n\n#chatgpt #ainews #factcheck #privacy",
+    "scheduled_at": "2026-12-26T12:00:00+05:30",
+    "cover_at": 0.05
+  },
+  {
+    "slug": "stroke-chat",
+    "title": "ChatGPT spotted his stroke",
+    "caption": "He only wanted help with his computer. ChatGPT noticed his messages had stopped making sense and told him to get medical help.\n\nDoctors in Jerusalem found a mini-stroke and a blood clot in his heart.\n\nHonest part: AI is not a doctor, and it won't always catch this. Know the signs: face drooping, a weak arm, mixed-up speech. In India, call 112 right away.\n\nSend this to your family.\n\n#chatgpt #stroke #healthawareness #ainews",
+    "scheduled_at": "2026-12-27T18:00:00+05:30",
+    "cover_at": 0.05
+  },
+  {
+    "slug": "pothole-bill",
+    "title": "The engineer who bills the government",
+    "caption": "Bengaluru engineer Pankaj Tanwar built an app that bills the government for every pothole his bike hits.\n\nOne 10.4 km ride: 14 jolts, ₹970. The invoice goes by email to officials, including the Prime Minister's Office. It's his protest against broken roads.\n\nOthers have now turned the idea into an Android app called Dear Gormint, with a live pothole map.\n\nHow much does your road owe you? Send this to someone who rides a bad road every day.\n\nFollow @goranai.daily.\n\n#bengaluru #potholes #indiantech #ainews",
+    "scheduled_at": "2026-12-24T18:00:00+05:30",
+    "cover_at": 0.05
+  },
+  {
+    "slug": "no-lawyer",
+    "title": "No lawyer, just ChatGPT",
+    "caption": "An insurance company refused to pay. A lawyer cost too much. So a husband in South Korea prepared his wife's case with ChatGPT, and won.\n\nThe court ordered the insurer to pay the full claim, about ₹3.3 lakh. He says he checked the laws it suggested one by one.\n\nHonest part: this is the first round, and AI can make up fake court cases. Check everything.\n\nWould you try it? Send this to someone fighting a claim.\n\nFollow @goranai.daily.\n\n#chatgpt #insurance #ainews #legaltech",
+    "scheduled_at": "2026-12-28T12:00:00+05:30",
+    "cover_at": 0.05
+  },
+  {
+    "slug": "gemini-live-chores",
+    "title": "Give your chores to your phone",
+    "caption": "Google's new Gemini Live can take a few jobs at once, just from you talking.\n\nTry: \"Move my dinner to Friday, track my parcel, and reply to that email.\" It keeps working after you hang up.\n\nIt's free on Android and iPhone for adults. Honest part: some features need setup or a paid plan, and Google says to supervise it closely.\n\nWhat would you hand over first?\n\nFollow @goranai.daily.\n\n#gemini #googleai #aitools #ainews",
+    "scheduled_at": "2026-12-28T18:00:00+05:30",
+    "cover_at": 0.05
+  },
+  {
+    "slug": "voice-clone",
+    "title": "The voice that isn't your son",
+    "caption": "AI can copy a voice you love. A mother in Ludhiana lost about ₹18.5 lakh to a call that sounded like her son.\n\nDo this tonight: pick a secret family word. If a call asks for money, ask for the word. No word? Hang up and call them on their own number.\n\nAlready paid? Call 1930 straight away.\n\nSend this to your family group.\n\n#scamalert #aivoice #cybersafety #ainews",
+    "scheduled_at": "2026-12-25T18:00:00+05:30",
+    "cover_at": 0.05
+  }
 ]
