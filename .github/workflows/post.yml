@@ -2,9 +2,9 @@ name: Daily post
 
 on:
   schedule:
-    # GitHub starts cron runs 5 to 8 hours late, so aiming at the evening does not work. Firing all day long gives a
-    # steady stream of (late) runs, and src/gate.py lets exactly one through: after 18:25 IST, before 23:30 IST,
-    # once per India day. A run with nothing to do takes about 10 seconds.
+    # Carousels: Monday, Thursday, Sunday at 20:30 IST. GitHub starts cron runs hours late, so this fires all day, and
+    # src/gate.py lets one run through per post day: a run that comes early waits for 20:30, one that comes later goes
+    # at once (until 23:30 IST). The evening Reel also starts a run (reels.yml). Others end after about 10 seconds.
     - cron: "22,52 * * * *"
   workflow_dispatch:
     inputs:
@@ -16,6 +16,10 @@ on:
         description: "Replace a pending post"
         type: boolean
         default: false
+      scheduled:
+        description: "Behave like a scheduled run: wait for 20:30 IST, post only if due"
+        type: boolean
+        default: false
       check:
         description: "Test run: renders a sample post; nothing is posted or saved"
         type: boolean
@@ -24,15 +28,12 @@ on:
 permissions:
   contents: write
   issues: write
-
-concurrency:
-  group: daily-post
-  cancel-in-progress: false
+  actions: read                  # see if another run is already waiting
 
 jobs:
   gate:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 350         # it may wait for the posting time (MAX_WAIT_MIN in src/gate.py)
     outputs:
       go: ${{ steps.gate.outputs.go }}
     steps:
@@ -40,14 +41,22 @@ jobs:
         with:
           ref: main              # the newest state, not the commit from when this (late) run was queued
       - id: gate
-        run: python3 src/gate.py
+        run: |
+          OTHER_WAITING=$(gh run list --workflow post.yml --status in_progress --json databaseId --jq "[.[] | select(.databaseId < $GITHUB_RUN_ID)] | length" || echo 0)
+          export OTHER_WAITING
+          python3 src/gate.py
         env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GATE_CHECK: ${{ inputs.check }}
+          GATE_SCHEDULED: ${{ inputs.scheduled }}
           POSTING_ENABLED: ${{ vars.POSTING_ENABLED }}
 
   post:
     needs: gate
     if: needs.gate.outputs.go == 'true' || inputs.check
+    concurrency:
+      group: daily-post          # same group as the Reels, so the two never write state.json at once
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
@@ -58,6 +67,7 @@ jobs:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       POSTING_ENABLED: ${{ vars.POSTING_ENABLED }}
       DEFAULT_DESIGN: ${{ vars.DEFAULT_DESIGN }}
+      ONE_A_DAY: ${{ github.event_name == 'schedule' || inputs.scheduled }}   # look at the newest state again before writing
       DAILY_REEL: ${{ vars.DAILY_REEL }}      # "true" also posts a silent slideshow Reel of the carousel (off)
     steps:
       - uses: actions/checkout@v4

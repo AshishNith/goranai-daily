@@ -82,39 +82,61 @@ sources._get = _fake(__import__("datetime").datetime.now(__import__("datetime").
 ok("brand new repo is distrusted", "younger" in sources.repo_distrust(_repo))
 sources._get = _real_get
 
-# ---- gate: one post per India day, inside the window
+# ---- gate: one post per post day (Mon, Thu, Sun), inside the window
 import gate  # noqa: E402
 from datetime import datetime, timedelta, timezone  # noqa: E402
-def _utc(h, m=0, day=15): return datetime(2026, 12, day, h, m, tzinfo=timezone.utc)
+def _utc(h, m=0, day=17): return datetime(2026, 12, day, h, m, tzinfo=timezone.utc)      # the 17th is a Thursday, the 20th a Sunday
 def _g(state, now, live=True, manual=False): return gate.decide(state, now, live, manual)[0]
 _empty = {"posted": [], "runs": [], "pending": None}
-ok("gate: too early", not _g(_empty, _utc(12, 40)))
-ok("gate: opens at 18:30 IST", _g(_empty, _utc(13, 0)))
+ok("gate: same days as the format schedule", gate.POST_DAYS == set(config.SCHEDULE))
+ok("gate: too early", not _g(_empty, _utc(14, 40)))
+ok("gate: opens at 20:30 IST", _g(_empty, _utc(15, 0)))
 ok("gate: late delay still posts", _g(_empty, _utc(17, 50)))
 ok("gate: closed after 23:30 IST", not _g(_empty, _utc(18, 10)))
-ok("gate: manual always goes", _g({"posted": [], "runs": []}, _utc(3, 0), manual=True))
-_done = {"posted": [{"posted_at": _utc(13, 5).isoformat()}], "runs": [], "pending": None}
-ok("gate: already posted today", not _g(_done, _utc(14, 30)))
-ok("gate: next India day is fresh", _g(_done, _utc(13, 0, day=16)))
-_midnight = {"posted": [{"posted_at": _utc(18, 40, day=15).isoformat()}], "runs": [], "pending": None}   # 00:10 IST on the 16th
-ok("gate: India date, not UTC date", not _g(_midnight, _utc(13, 0, day=16)) and _g(_midnight, _utc(13, 0, day=17)))
-_fails = {"posted": [], "pending": None, "runs": [{"type": "generate", "status": "rejected", "at": _utc(13, 5).isoformat()}] * 3}
-ok("gate: stops after 3 failures", not _g(_fails, _utc(15, 0)))
-_two = {"posted": [], "pending": None, "runs": [{"type": "generate", "status": "error", "at": _utc(13, 5).isoformat()}] * 2}
-ok("gate: retries after 2 failures", _g(_two, _utc(15, 0)))
-_dry = {"posted": [], "pending": None, "runs": [{"type": "generate", "status": "generated", "at": _utc(13, 5).isoformat()}]}
-ok("gate: dry run done once a day", not _g(_dry, _utc(15, 0), live=False))
-_stuck = {"posted": [], "pending": {"status": "generated"}, "runs": [{"type": "generate", "status": "generated", "at": _utc(13, 5).isoformat()}]}
-ok("gate: live retry of an unpublished post", _g(_stuck, _utc(15, 0), live=True))
+ok("gate: no carousel on other days", [d for d in range(14, 21) if _g(_empty, _utc(16, 0, day=d))] == [14, 17, 20])
+ok("gate: manual always goes", _g(_empty, _utc(3, 0, day=15), manual=True))
+_done = {"posted": [{"posted_at": _utc(15, 5).isoformat()}], "runs": [], "pending": None}
+ok("gate: already posted today", not _g(_done, _utc(16, 30)))
+ok("gate: next post day is fresh", _g(_done, _utc(15, 0, day=20)))
+_midnight = {"posted": [{"posted_at": _utc(18, 40, day=16).isoformat()}], "runs": [], "pending": None}   # 00:10 IST on the 17th
+ok("gate: India date, not UTC date", not _g(_midnight, _utc(15, 0)) and _g(_midnight, _utc(15, 0, day=20)))
+_fails = {"posted": [], "pending": None, "runs": [{"type": "generate", "status": "rejected", "at": _utc(15, 5).isoformat()}] * 3}
+ok("gate: stops after 3 failures", not _g(_fails, _utc(16, 0)))
+_two = {"posted": [], "pending": None, "runs": [{"type": "generate", "status": "error", "at": _utc(15, 5).isoformat()}] * 2}
+ok("gate: retries after 2 failures", _g(_two, _utc(16, 0)))
+_dry = {"posted": [], "pending": None, "runs": [{"type": "generate", "status": "generated", "at": _utc(15, 5).isoformat()}]}
+ok("gate: dry run done once a day", not _g(_dry, _utc(16, 0), live=False))
+_stuck = {"posted": [], "pending": {"status": "generated"}, "runs": [{"type": "generate", "status": "generated", "at": _utc(15, 5).isoformat()}]}
+ok("gate: live retry of an unpublished post", _g(_stuck, _utc(16, 0), live=True))
 _lates = [datetime(2026, 12, 14, 0, 5, tzinfo=timezone.utc) + timedelta(minutes=30 * i) for i in range(7 * 48)]    # a late run every half hour
 _wk, _days = {"posted": [], "runs": [], "pending": None}, []
 for _t in _lates:
     if _g(_wk, _t):
         _wk["posted"].append({"posted_at": (_t + timedelta(minutes=8)).isoformat()})
         _days.append((_t + timedelta(hours=5, minutes=30)).strftime("%d %H:%M"))
-ok("gate: a run every half hour gives exactly one post a day, early in the window",
-   len(_days) == 7 and len({d[:2] for d in _days}) == 7 and all("18:25" <= d[3:] <= "19:00" for d in _days), str(_days))
-ok("gate: skipped topic not retried", not _g({"posted": [], "pending": None, "runs": [{"type": "generate", "status": "skipped", "at": _utc(13, 5).isoformat()}]}, _utc(15, 0)))
+ok("gate: a run every half hour gives one post per post day, early in the window",
+   [d[:2] for d in _days] == ["14", "17", "20"] and all("20:30" <= d[3:] <= "21:05" for d in _days), str(_days))
+ok("gate: skipped topic not retried", not _g({"posted": [], "pending": None, "runs": [{"type": "generate", "status": "skipped", "at": _utc(15, 5).isoformat()}]}, _utc(16, 0)))
+ok("gate: a run at 16:30 IST waits 4 h", gate.wait_s(_empty, _utc(11, 0), True) == 4 * 3600)
+ok("gate: after the noon Reel it is too early to wait", gate.wait_s(_empty, _utc(6, 35), True) == 0)
+ok("gate: no waiting on other days, once posted, or in the window",
+   gate.wait_s(_empty, _utc(11, 0, day=18), True) == gate.wait_s(_done, _utc(14, 0), True) == gate.wait_s(_empty, _utc(15, 30), True) == 0)
+
+# ---- insights cover the Reels too, best share rate first
+from pipeline import insights as _ins, state as _st  # noqa: E402
+_real_mi, _asked = publish.media_insights, []
+publish.media_insights = lambda mid, tok, metrics=(): (_asked.append((mid, metrics)), {"views": 100, "reach": 80, "shares": 5 if mid == "2" else 1, "ig_reels_avg_watch_time": 9500})[1]
+_ago = lambda h: (_st.now() - timedelta(hours=h)).isoformat()  # noqa: E731
+_s = {"posted": [], "reel_queue": [{"slug": "one", "title": "One", "status": "posted", "reel_id": "1", "posted_at": _ago(30)},
+                                   {"slug": "two", "title": "Two", "status": "posted", "reel_id": "2", "posted_at": _ago(6)},
+                                   {"slug": "new", "title": "New", "status": "posted", "reel_id": "3", "posted_at": _ago(1)},
+                                   {"slug": "next", "title": "Next", "status": "scheduled"}]}
+ok("insights: Reels are measured 3 h after posting", _ins.refresh_metrics(_s, "tok") == 2 and [a[0] for a in _asked] == ["1", "2"])
+ok("insights: Reel metrics include watch time", "ig_reels_avg_watch_time" in _asked[0][1])
+_rows = _ins.reel_rows(_s)
+ok("insights: best share rate first", len(_rows) == 3 and "| Two |" in _rows[0] and "9.5 s" in _rows[0] and "5.0%" in _rows[0], str(_rows))
+ok("insights: report renders", "## Reels (best first)" in _ins.report(_s))
+publish.media_insights = _real_mi
 
 ok("good draft passes", validate.check(GOOD, "repo", ITEM) == [], str(validate.check(GOOD, "repo", ITEM)))
 bad = validate.check(mutated(lambda d: d["slides"][2].update(text="Stars jumped 450000% overnight. This is a game-changer!")), "repo", ITEM)

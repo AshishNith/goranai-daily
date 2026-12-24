@@ -1,8 +1,8 @@
-name: Weekly insights
+name: Daily insights
 
 on:
   schedule:
-    - cron: "0 6 * * 1"          # Mondays 06:00 UTC
+    - cron: "11 3 * * *"         # every day; GitHub starts it a few hours late
   workflow_dispatch:
 
 permissions:
@@ -39,5 +39,5 @@ jobs:
         if: failure()
         run: |
           gh label create automation --color BFD4F2 2>/dev/null || true
-          gh issue create --label automation --title "Weekly insights failed ($(date -u +%F))" \
+          gh issue create --label automation --title "Insights failed ($(date -u +%F))" \
             --body "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"

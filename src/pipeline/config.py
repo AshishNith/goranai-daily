@@ -24,7 +24,8 @@ WRITER_EFFORT = os.environ.get("WRITER_EFFORT", "medium")
 IST = timezone(timedelta(hours=5, minutes=30))
 
 # --- what to post, by weekday (Mon=0, India time). One carousel a day. ---
-SCHEDULE = {0: "news", 1: "repo", 2: "tool", 3: "prompt_tips", 4: "news", 5: "repo", 6: "tool"}
+# Carousels go out on these India weekdays only (0 = Monday); Reels carry the reach. Keep in step with POST_DAYS in src/gate.py.
+SCHEDULE = {0: "news", 3: "prompt_tips", 6: "tool"}
 FORMAT_LABEL = {"repo": "REPO OF THE DAY", "tool": "TOOL OF THE DAY", "news": "AI NEWS", "prompt_tips": "PROMPT TIPS"}
 FORMAT_ACCENT = {"repo": "#22d3ee", "tool": "#a78bfa", "news": "#fbbf24", "prompt_tips": "#a3e635"}
 FORMAT_BG = {"repo": "slate", "tool": "terracotta", "news": "slate", "prompt_tips": "olive"}

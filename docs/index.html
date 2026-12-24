@@ -314,7 +314,7 @@ function viewSchedule(){
     <dt>Next run</dt><dd>${nr.toLocaleString()} (in ${countdown(nr)})</dd><dt>Next format</dt><dd>${fmtTag(fmtForDate(nr))}</dd>
     <dt>Posting</dt><dd>${meta().posting_enabled ? stat("ok","ON") : stat("warn","OFF · dry runs")}</dd>
     <dt>Weekly insights</dt><dd>Mondays 06:00 UTC</dd><dt>Token check</dt><dd>Wednesdays 05:00 UTC</dd></div>
-    <p style="color:var(--mute);margin-top:12px;font-size:12px">GitHub starts scheduled runs hours late, so the workflow tries twice an hour all day and posts once per India day, between 18:25 and 23:30 IST. Change times in <code>.github/workflows/*.yml</code>, formats in <code>src/pipeline/config.py</code>.</p></div>
+    <p style="color:var(--mute);margin-top:12px;font-size:12px">GitHub starts scheduled runs hours late, so the workflow tries twice an hour all day and posts one carousel on Monday, Thursday and Sunday, from 20:30 IST (23:30 at the latest). Change times in <code>.github/workflows/*.yml</code>, formats in <code>src/pipeline/config.py</code>.</p></div>
     <div class="card"><h2 style="margin-top:0">Weekly rhythm</h2><table>${wk}</table></div></div>
     ${reelQueue()}
     <h2>Calendar (last 6 days → next 14)</h2><div class="sched">${cells.join("")}</div>

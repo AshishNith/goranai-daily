@@ -21,6 +21,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import gate  # noqa: E402
 from pipeline import build, config, insights, narrate, prompt_topics, publish, rank, sources, state as st, validate, writer  # noqa: E402
 from pipeline.models import DraftPost, Item  # noqa: E402
 
@@ -102,6 +103,12 @@ def generate(args) -> int:
 
 
 def _generate(args, s: dict, rec: dict) -> int:
+    if config.env("ONE_A_DAY").lower() == "true":         # scheduled runs: another run may have posted while this one waited
+        go, why = gate.decide(s, st.now(), config.env("POSTING_ENABLED").lower() == "true")
+        if not go:
+            print(f"Nothing to do: {why}.")
+            rec["status"] = "kept_pending"
+            return 0
     if s["pending"] and not args.force:
         # Only a real, recent, unfinished publish is retried. A dry-run preview is replaced by today's post.
         age_h = (st.now() - datetime.fromisoformat(s["pending"]["created_at"])).total_seconds() / 3600
@@ -112,7 +119,7 @@ def _generate(args, s: dict, rec: dict) -> int:
             return 0
         print(f"Dropping pending post {s['pending']['dir']} ({age_h:.0f}h old).")
         s["pending"] = None
-    fmt = args.format or config.SCHEDULE[st.now().astimezone(config.IST).weekday()]
+    fmt = args.format or config.SCHEDULE.get(st.now().astimezone(config.IST).weekday(), "news")
     rec["format_requested"] = fmt
     client = None if args.offline else writer.make_client()
 

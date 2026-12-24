@@ -22,13 +22,42 @@ def refresh_metrics(s: dict, token: str) -> int:
         if m:
             p["metrics"] = {**m, "fetched_at": st.now().isoformat()}
             n += 1
+    for q in s.get("reel_queue", []):          # the hand-made Reels
+        if q.get("status") != "posted" or not q.get("reel_id"):
+            continue
+        posted = datetime.fromisoformat(q["posted_at"])
+        if posted < cutoff or st.now() - posted < timedelta(hours=3):
+            continue
+        m = publish.media_insights(q["reel_id"], token, publish.REEL_METRICS)
+        err = m.pop("_error", None)
+        if err:
+            s.setdefault("meta", {})["insights_error"] = err
+        if m:
+            q["metrics"] = {**m, "fetched_at": st.now().isoformat()}
+            n += 1
     return n
+
+
+def reel_rows(s: dict) -> list[str]:
+    """Reels, best first: by shares per view (what carries a Reel to people who do not follow), then views, then likes."""
+    done = [q for q in s.get("reel_queue", []) if q.get("status") == "posted"]
+    m = lambda q: q.get("metrics") or {}  # noqa: E731
+    rate = lambda q: m(q).get("shares", 0) / m(q)["views"] if m(q).get("views") else 0.0  # noqa: E731
+    rows = []
+    for q in sorted(done, key=lambda q: (rate(q), m(q).get("views", 0), m(q).get("likes", 0)), reverse=True):
+        d, watch = m(q), m(q).get("ig_reels_avg_watch_time")
+        rows.append(f"| {q['posted_at'][:10]} | {q.get('title', q['slug']).replace('|', '/')[:50]} | {d.get('views', '-')} | {d.get('reach', '-')} | "
+                    f"{f'{watch / 1000:.1f} s' if watch else '-'} | {d.get('shares', '-')} | {f'{rate(q) * 100:.1f}%' if d.get('views') else '-'} | "
+                    f"{d.get('saved', '-')} | {d.get('likes', '-')} | {d.get('comments', '-')} |")
+    return rows
 
 
 def report(s: dict, account: dict | None = None) -> str:
     lines = ["# GoRan AI Daily: insights", "", f"_Updated {st.now():%Y-%m-%d %H:%M} UTC_", ""]
     if account:
         lines += [f"Followers: **{account.get('followers_count', '?')}** · Posts: **{account.get('media_count', '?')}**", ""]
+    lines += ["## Reels (best first)", "", "| Date | Reel | Views | Reach | Avg watch | Shares | Shares/view | Saves | Likes | Comments |",
+              "|---|---|---|---|---|---|---|---|---|---|", *reel_rows(s), ""]
     lines += ["## Design leaderboard (save+share rate = (saves+shares)/reach)", "",
               "| Design | Posts | Measured | Save+share rate |", "|---|---|---|---|"]
     stats = st.design_stats(s)

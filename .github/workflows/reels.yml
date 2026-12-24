@@ -96,6 +96,10 @@ jobs:
         if: steps.post.outputs.posted == 'true'
         run: gh workflow run reels.yml -f mode=wait
 
+      - name: Start the run that waits for tonight's carousel     # it stops at once after the noon Reel and on days without one
+        if: steps.post.outputs.posted == 'true'
+        run: gh workflow run post.yml -f scheduled=true
+
       - name: Open an issue if the run failed
         if: failure()
         run: |

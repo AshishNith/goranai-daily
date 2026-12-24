@@ -137,12 +137,15 @@ def publish_reel(ig_user: str, token: str, video_url: str, caption: str, cover_u
     return {"reel_id": media, "reel_permalink": link}
 
 
-def media_insights(media_id: str, token: str) -> dict:
+REEL_METRICS = ("reach", "views", "saved", "shares", "ig_reels_avg_watch_time")      # watch time is in milliseconds
+
+
+def media_insights(media_id: str, token: str, metrics: tuple[str, ...] = ("reach", "saved", "shares", "views")) -> dict:
     """Reach, saves, shares... need the instagram_manage_insights permission. likes/comments are always readable.
     If insights are refused, the reason is returned under "_error" instead of being swallowed."""
     out: dict = {}
     errors: list[str] = []
-    for metric in ("reach", "saved", "shares", "views"):
+    for metric in metrics:
         try:
             r = _call("GET", f"{media_id}/insights", token, retries=1, metric=metric)
             out[metric] = (r.get("data") or [{}])[0].get("values", [{}])[0].get("value", 0)
