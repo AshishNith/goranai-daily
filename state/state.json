@@ -130,6 +130,34 @@
         "comments": 0,
         "fetched_at": "2026-12-24T10:42:21.718979+00:00"
       }
+    },
+    {
+      "dir": "2026-12-24-summarizing-a-long-document",
+      "format": "prompt_tips",
+      "design": "D_photo",
+      "title": "summarizing a long document",
+      "url": "",
+      "source_name": "GoRan AI Daily",
+      "hook": "5 prompt tricks for better document summaries",
+      "hook_style": "specific",
+      "hook_score": 5,
+      "caption": "Give the AI your role, a format, a goal, and a check\n\nSave this post so you have the 5 tricks next time you face a long document.\n\n#AIPrompts #ChatAI #ProductivityTips #Summarize #AIForBeginners",
+      "slide_titles": [
+        "5 prompt tricks for better document summaries",
+        "Why AI summaries feel generic",
+        "Say who you are",
+        "Set the shape of the answer",
+        "Ask for what to do next",
+        "Check the summary",
+        "Weak prompt vs strong prompt",
+        "Give the AI your role, a format, a goal, and a check"
+      ],
+      "thumb": "docs/thumbs/2026-12-24-summarizing-a-long-document.jpg",
+      "preview": "docs/previews/2026-12-24-summarizing-a-long-document.jpg",
+      "slides": 8,
+      "media_id": "17958238746299951",
+      "permalink": "https://www.instagram.com/p/DhVekleHt9H/",
+      "posted_at": "2026-12-24T15:02:02.685112+00:00"
     }
   ],
   "seen": {
@@ -162,7 +190,8 @@
     "44f0426e6105": "2026-12-19T17:24:15.638461+00:00",
     "github.com/browser-use/browser-use": "2026-12-19T17:24:15.638464+00:00",
     "d714817ae2f9": "2026-12-20T17:34:09.349341+00:00",
-    "techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt": "2026-12-20T17:34:09.349344+00:00"
+    "techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt": "2026-12-20T17:34:09.349344+00:00",
+    "theme:summarizing a long document": "2026-12-24T15:01:08.518883+00:00"
   },
   "pending": null,
   "failures": 0,
@@ -849,6 +878,37 @@
       "status": "ok",
       "posts_updated": 4,
       "at": "2026-12-24T10:42:25.092629+00:00"
+    },
+    {
+      "type": "generate",
+      "at": "2026-12-24T15:00:38.378556+00:00",
+      "status": "generated",
+      "attempts": [
+        []
+      ],
+      "tokens": {
+        "input": 269,
+        "output": 1163,
+        "cache_read": 0
+      },
+      "format_requested": "prompt_tips",
+      "format": "prompt_tips",
+      "item": {
+        "title": "summarizing a long document",
+        "source": "GoRan AI Daily",
+        "url": ""
+      },
+      "design": "D_photo",
+      "hook": "5 prompt tricks for better document summaries",
+      "dir": "2026-12-24-summarizing-a-long-document",
+      "cost_usd": 0.0122
+    },
+    {
+      "type": "publish",
+      "status": "published",
+      "hook": "5 prompt tricks for better document summaries",
+      "permalink": "https://www.instagram.com/p/DhVekleHt9H/",
+      "at": "2026-12-24T15:02:02.685120+00:00"
     }
   ],
   "followers": [
@@ -920,7 +980,7 @@
     {
       "date": "2026-12-24",
       "followers": 0,
-      "media": 7
+      "media": 8
     }
   ],
   "meta": {
@@ -935,7 +995,7 @@
       "3": "prompt_tips",
       "6": "tool"
     },
-    "post_time_utc": "13:00",
+    "post_time_utc": "15:00",
     "designs": [
       "D_photo",
       "C_editorial",
@@ -950,7 +1010,7 @@
       "dedupe_days": 60
     },
     "handle": "@goranai.daily",
-    "updated_at": "2026-12-24T10:42:25.092651+00:00",
+    "updated_at": "2026-12-24T15:02:02.685141+00:00",
     "insights_error": "Instagram API error 10/None (HTTP 400): (#10) Application does not have permission for this action"
   },
   "reel_queue": [
