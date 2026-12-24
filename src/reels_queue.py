@@ -4,14 +4,15 @@ Instagram's API cannot schedule a Reel, so we do it ourselves: each queue item h
 "Scheduled Reels" workflow (fires twice an hour, all day) publishes the next due one.
 
     python src/reels_queue.py gate      # writes go=true|false to $GITHUB_OUTPUT (stdlib only); waits if a Reel is due soon
+    python src/reels_queue.py rest      # first half of a long wait (a GitHub job may last only 6 hours), then `gate` takes over
     python src/reels_queue.py publish   # posts the due Reel (dry run unless POSTING_ENABLED=true)
     python src/reels_queue.py check     # asks Instagram to accept every waiting Reel (video, cover, AI label) but does NOT post any
     python src/reels_queue.py status    # prints the queue
 
 Rules (decide() below):
   - an item is due once its scheduled_at (IST) has passed; items go in order
-  - GitHub starts only a few of the cron runs, at odd times. A run that finds the next Reel due within MAX_WAIT_MIN
-    waits for that minute, and after each post the workflow starts a new waiting run, so Reels go out on time
+  - GitHub starts only a few of the cron runs, at odd times. A run that finds the next Reel due within MAX_REST_MIN
+    waits for that minute (in two jobs, `rest` and `gate`), and after each post the workflow starts a new waiting run, so Reels go out on time
   - a late Reel is not dropped: it goes out at the next daytime run and
     the ones behind it follow MIN_GAP_H apart. Only after MAX_LATE_H hours is it marked "missed" and skipped
   - never posted at night (between 23:30 and 08:30 IST)
@@ -32,8 +33,10 @@ IST = timezone(timedelta(hours=5, minutes=30))
 NIGHT = time(23, 30)
 MORNING = time(8, 30)
 MAX_LATE_H = 48
-MIN_GAP_H = 4
+MIN_GAP_H = 2
 MAX_WAIT_MIN = 335                # a GitHub job may last 6 hours; the gate job stops at 350 minutes
+MAX_REST_MIN = 480                # longest wait of one run: `rest` sleeps until GATE_MIN before the Reel, `gate` does the end
+GATE_MIN = 300
 MAX_ATTEMPTS = 3
 MEDIA_BRANCH = "reels-media"
 STATE_PATH = Path(__file__).resolve().parent.parent / "state" / "state.json"
@@ -93,19 +96,34 @@ def _save(s: dict) -> None:
     STATE_PATH.write_text(json.dumps(s, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
+def _wait_s(state: dict, now: datetime) -> float:
+    """Seconds until the next Reel may go out; 0 if one is due now or there is nothing to wait for."""
+    when = ready_at(state)
+    return max(0.0, (when - now).total_seconds()) if when and decide(state, now)[0] is None else 0.0
+
+
+def rest_cmd() -> int:
+    wait = 0.0 if os.environ.get("REEL_MODE") in ("post", "check") else _wait_s(_load(), datetime.now(timezone.utc))
+    if MAX_WAIT_MIN * 60 < wait <= MAX_REST_MIN * 60 and os.environ.get("OTHER_WAITING", "0") in ("", "0"):
+        print(f"next Reel is {wait / 3600:.1f} h away; resting until {GATE_MIN // 60} h before it", flush=True)
+        clock.sleep(wait - GATE_MIN * 60)
+    else:
+        print("no need to rest")
+    return 0
+
+
 def gate_cmd() -> int:
     state, now = _load(), datetime.now(timezone.utc)
     item, why = decide(state, now)
     if os.environ.get("REEL_MODE") in ("post", "check"):       # a manual run does not look at the clock
         go = any(q.get("status") == "scheduled" for q in state.get("reel_queue", []))
     else:
-        when = ready_at(state)
-        wait = (when - now).total_seconds() if item is None and when else 0
+        wait = _wait_s(state, now)
         if 0 < wait <= MAX_WAIT_MIN * 60:
             if os.environ.get("OTHER_WAITING", "0") not in ("", "0"):
                 why += "; an earlier run is already waiting for it"
             else:
-                print(f"{why}; waiting until {when:%H:%M} IST", flush=True)
+                print(f"{why}; waiting until {(now + timedelta(seconds=wait)).astimezone(IST):%H:%M} IST", flush=True)
                 clock.sleep(wait + 2)
                 item, why = decide(state, datetime.now(timezone.utc))
         go = item is not None
@@ -199,4 +217,4 @@ def status_cmd() -> int:
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "status"
-    raise SystemExit({"gate": gate_cmd, "publish": publish_cmd, "check": check_cmd, "status": status_cmd}[cmd]())
+    raise SystemExit({"rest": rest_cmd, "gate": gate_cmd, "publish": publish_cmd, "check": check_cmd, "status": status_cmd}[cmd]())

@@ -4,7 +4,7 @@
     python reels/schedule.py add specs-batch-2.json   # add a batch whose items carry their own scheduled_at (posted ones are never touched)
     python reels/schedule.py move <slug> 2026-12-29T20:00  # give one unposted Reel a new time (IST)
     python reels/schedule.py drop <slug> [slug ...]   # keep these unposted Reels off the page (move brings one back)
-    python reels/schedule.py queue --start 2026-12-22 [--force] # write the queue into state/state.json (14:30 and 20:00 IST, two a day)
+    python reels/schedule.py queue --start 2026-12-22 [--force] # write the queue into state/state.json (12:00 and 18:00 IST, two a day)
     python reels/schedule.py push-media               # force-push reels/final/* to the orphan branch `reels-media`
 
 Nothing here posts anything; posting is done by .github/workflows/reels.yml via src/reels_queue.py.
@@ -50,7 +50,7 @@ def finalize(slugs: list[str]) -> None:
         print(f"{slug}: {src.stat().st_size / 1e6:.1f} MB -> {dst.stat().st_size / 1e6:.1f} MB")
 
 
-SLOTS = [(14, 30), (20, 0)]        # IST: one in the afternoon, one in the evening
+SLOTS = [(12, 0), (18, 0)]         # IST: one at noon, one in the evening
 
 
 def queue(start: str, force: bool = False) -> None:

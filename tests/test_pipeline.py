@@ -298,7 +298,7 @@ ok("reel queue: a late evening Reel waits out the night", it is None and "night"
 it, why = rq.decide(s_, at(23, 8, 45))
 ok("reel queue: ... and goes out in the morning, before the next one", it is not None and it["slug"] == "b", why)
 s_["reel_queue"][1].update(status="posted", posted_at=at(23, 8, 45).isoformat())
-ok("reel queue: ... which then keeps the 4 h gap", rq.decide(s_, at(23, 12, 30))[0] is None and rq.decide(s_, at(23, 12, 50))[0]["slug"] == "c")
+ok("reel queue: ... which then keeps the 2 h gap", rq.decide(s_, at(23, 10, 30))[0] is None and rq.decide(s_, at(23, 10, 50))[0]["slug"] == "c")
 s_ = Q()
 it, why = rq.decide(s_, at(24, 9, 30))
 ok("reel queue: more than 48 h late is marked missed, the next one goes",
@@ -310,8 +310,8 @@ ok("reel queue: evening Reel follows the morning one", it is not None and it["sl
 s_ = Q()
 s_["reel_queue"][0].update(status="posted", posted_at=at(22, 18, 0).isoformat())
 s_["reel_queue"][1]["scheduled_at"] = at(22, 19).isoformat()
-it, why = rq.decide(s_, at(22, 20, 0))
-ok("reel queue: 4 h gap after the previous Reel", it is None and "gap" in why, why)
+it, why = rq.decide(s_, at(22, 19, 30))
+ok("reel queue: 2 h gap after the previous Reel", it is None and "gap" in why, why)
 s_ = Q()
 s_["reel_queue"][0].update(status="posted", posted_at=at(22, 9, 10).isoformat())
 s_["reel_queue"][1]["scheduled_at"] = at(22, 20).isoformat()
@@ -329,14 +329,14 @@ it, why = rq.decide(s_, at(22, 20, 5))
 ok("reel queue: a dropped Reel is never posted", it is not None and it["slug"] == "b", why)
 ok("reel queue: ready at its own time", rq.ready_at(Q()) == at(22, 9))
 s_ = Q()
-s_["reel_queue"][0].update(status="posted", posted_at=at(22, 17).isoformat())
-ok("reel queue: ready only after the gap", rq.ready_at(s_) == at(22, 21))
-s_["reel_queue"][0]["posted_at"] = at(22, 20).isoformat()
+s_["reel_queue"][0].update(status="posted", posted_at=at(22, 18).isoformat())
+ok("reel queue: ready only after the gap", rq.ready_at(s_) == at(22, 20))
+s_["reel_queue"][0]["posted_at"] = at(22, 21, 45).isoformat()
 ok("reel queue: never ready at night", rq.ready_at(s_) is None)
 
 
-def _gate(state, start, mode="wait", other="0"):
-    """Run the gate with a fake clock. Returns (go, seconds waited)."""
+def _gate(state, start, mode="wait", other="0", cmds=("rest_cmd", "gate_cmd")):
+    """Run both waiting jobs with a fake clock. Returns (go, seconds waited)."""
     import contextlib
     import io
 
@@ -358,7 +358,10 @@ def _gate(state, start, mode="wait", other="0"):
     buf = io.StringIO()
     try:
         with contextlib.redirect_stdout(buf):
-            rq.gate_cmd()
+            for c in cmds:
+                before = t_["slept"]
+                getattr(rq, c)()
+                assert t_["slept"] - before < 6 * 3600 - 600, "one GitHub job may not wait this long"
     finally:
         rq.datetime, rq.clock, rq._load = old
         for k, v in env.items():
@@ -368,13 +371,17 @@ def _gate(state, start, mode="wait", other="0"):
 
 go, slept = _gate(Q(), at(22, 5))
 ok("reel gate: waits 4 h for the exact time, then goes", go and slept == 4 * 3600 + 2, (go, slept))
-ok("reel gate: too far away -> stops at once", _gate(Q(), at(22, 3)) == (False, 0))
+ok("reel gate: too far away -> stops at once", _gate(Q(), at(22, 0, 30)) == (False, 0))
 ok("reel gate: only one run waits", _gate(Q(), at(22, 5), other="1") == (False, 0))
 ok("reel gate: ... but a due Reel is posted even if another run is busy", _gate(Q(), at(22, 9, 5), other="1") == (True, 0))
 ok("reel gate: a manual post does not wait", _gate(Q(), at(22, 5), mode="post") == (True, 0))
 s_ = Q()
-s_["reel_queue"][0].update(status="posted", posted_at=at(22, 14, 32).isoformat())
-ok("reel gate: from the 14:30 Reel straight on to the 20:00 one", _gate(s_, at(22, 14, 34))[0])
+s_["reel_queue"][0].update(status="posted", posted_at=at(22, 12, 1).isoformat())
+s_["reel_queue"][1]["scheduled_at"] = at(22, 18).isoformat()
+go, slept = _gate(s_, at(22, 12, 1))
+ok("reel gate: from the 12:00 Reel straight on to the 18:00 one, in two jobs", go and slept == 359 * 60 + 2, (go, slept))
+ok("reel gate: a long wait does not fit in the gate job alone", _gate(s_, at(22, 12, 1), cmds=("gate_cmd",)) == (False, 0))
+ok("reel gate: only one run rests", _gate(s_, at(22, 12, 1), other="1") == (False, 0))
 ok("reel gate: nothing left to post", _gate({"reel_queue": []}, at(22, 9), mode="post") == (False, 0))
 
 print(f"\n{passed} checks passed")

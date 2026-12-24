@@ -2,8 +2,8 @@ name: Scheduled Reels
 
 on:
   schedule:
-    # Two Reels a day: 14:30 and 20:00 IST. GitHub starts only a few of these runs, hours late and at odd times, so
-    # aiming at those two times does not work. Instead a run that finds a Reel due within about 5.5 hours waits for that
+    # Two Reels a day: 12:00 and 18:00 IST. GitHub starts only a few of these runs, hours late and at odd times, so
+    # aiming at those two times does not work. Instead a run that finds a Reel due within 8 hours waits for that
     # minute (one run at a time), and after a post the workflow starts the run that waits for the next one.
     # A run with nothing to do takes about 10 seconds.
     - cron: "7,37 * * * *"
@@ -24,7 +24,22 @@ env:
   REEL_MODE: ${{ inputs.mode || 'wait' }}
 
 jobs:
+  rest:                          # first part of a long wait: one GitHub job may last only 6 hours
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          OTHER_WAITING=$(gh run list --workflow reels.yml --status in_progress --json databaseId --jq "[.[] | select(.databaseId < $GITHUB_RUN_ID)] | length" || echo 0)
+          export OTHER_WAITING
+          python3 src/reels_queue.py rest
+
   gate:
+    needs: rest
     runs-on: ubuntu-latest
     timeout-minutes: 350         # it may wait for the Reel's time (MAX_WAIT_MIN in src/reels_queue.py)
     outputs:
