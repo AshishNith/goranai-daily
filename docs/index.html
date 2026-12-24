@@ -289,11 +289,11 @@ function viewPosts(){
 function reelQueue(){
   const q = S.reel_queue||[];
   if(!q.length) return "";
-  const st = {scheduled:["info","scheduled"],posted:["ok","posted"],failed:["bad","failed"],missed:["warn","missed"]};
+  const st = {scheduled:["info","scheduled"],posted:["ok","posted"],failed:["bad","failed"],missed:["warn","missed"],dropped:["mute","not posting"]};
   const rows = q.map(r=>{ const [c,l]=st[r.status]||["mute",r.status];
     return `<tr><td>${new Date(r.scheduled_at).toLocaleString(undefined,{weekday:"short",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"})}</td><td>${esc(r.title||r.slug)}</td><td>${stat(c,l)}</td><td>${r.reel_permalink?`<a href="${esc(r.reel_permalink)}" target="_blank">open ↗</a>`:(r.last_error?`<span style="color:var(--mute)">${esc(r.last_error.slice(0,60))}</span>`:"")}</td></tr>`;}).join("");
   return `<h2>Scheduled Reels</h2><div class="card"><table>${rows}</table>
-    <p style="color:var(--mute);margin-top:10px;font-size:12px">Two Reels a day, 09:00 and 20:00 IST, posted by the <i>Scheduled Reels</i> workflow while posting is ON (GitHub starts runs hours late, so a Reel can go out later than its time, but never at night).</p></div>`;
+    <p style="color:var(--mute);margin-top:10px;font-size:12px">Two Reels a day, 14:30 and 20:00 IST, posted by the <i>Scheduled Reels</i> workflow while posting is ON (a run waits for the right minute; if GitHub starts none in time, the Reel goes out later, but never at night).</p></div>`;
 }
 
 function viewSchedule(){

@@ -2,26 +2,31 @@ name: Scheduled Reels
 
 on:
   schedule:
-    # Two Reels a day: 09:00 and 20:00 IST. GitHub starts cron runs 5 to 8 hours late, so aiming at those times does
-    # not work. Firing all day long gives a steady stream of (late) runs, and src/reels_queue.py lets one through
-    # only when a Reel is due. A run with nothing to do takes about 10 seconds.
+    # Two Reels a day: 14:30 and 20:00 IST. GitHub starts only a few of these runs, hours late and at odd times, so
+    # aiming at those two times does not work. Instead a run that finds a Reel due within about 5.5 hours waits for that
+    # minute (one run at a time), and after a post the workflow starts the run that waits for the next one.
+    # A run with nothing to do takes about 10 seconds.
     - cron: "7,37 * * * *"
   workflow_dispatch:
     inputs:
       mode:
-        description: "check = test every waiting Reel without posting; post = post the next Reel now"
+        description: "check = test every waiting Reel without posting; post = post the next Reel now; wait = wait for the next Reel's time, like a scheduled run"
         type: choice
-        options: [check, post]
+        options: [check, post, wait]
         default: check
 
 permissions:
   contents: write
   issues: write
+  actions: write                 # start the run that waits for the next Reel
+
+env:
+  REEL_MODE: ${{ inputs.mode || 'wait' }}
 
 jobs:
   gate:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 350         # it may wait for the Reel's time (MAX_WAIT_MIN in src/reels_queue.py)
     outputs:
       go: ${{ steps.gate.outputs.go }}
     steps:
@@ -29,7 +34,12 @@ jobs:
         with:
           ref: main              # the newest state, not the commit from when this (late) run was queued
       - id: gate
-        run: python3 src/reels_queue.py gate
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          OTHER_WAITING=$(gh run list --workflow reels.yml --status in_progress --json databaseId --jq "[.[] | select(.databaseId < $GITHUB_RUN_ID)] | length" || echo 0)
+          export OTHER_WAITING
+          python3 src/reels_queue.py gate
 
   reel:
     needs: gate
@@ -54,6 +64,7 @@ jobs:
           python-version: "3.12"
       - run: pip install requests
       - name: Post the due Reel
+        id: post
         run: python src/reels_queue.py ${{ inputs.mode == 'check' && 'check' || 'publish' }}
 
       - name: Save state
@@ -65,6 +76,10 @@ jobs:
           git commit -q -m "reel: $(date -u +%F)"
           for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && exit 0; sleep 5; done
           exit 1
+
+      - name: Start the run that waits for the next Reel
+        if: steps.post.outputs.posted == 'true'
+        run: gh workflow run reels.yml -f mode=wait
 
       - name: Open an issue if the run failed
         if: failure()

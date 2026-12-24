@@ -3,14 +3,16 @@
 Instagram's API cannot schedule a Reel, so we do it ourselves: each queue item has a `scheduled_at` time and the
 "Scheduled Reels" workflow (fires twice an hour, all day) publishes the next due one.
 
-    python src/reels_queue.py gate      # writes go=true|false to $GITHUB_OUTPUT (stdlib only, starts in seconds)
+    python src/reels_queue.py gate      # writes go=true|false to $GITHUB_OUTPUT (stdlib only); waits if a Reel is due soon
     python src/reels_queue.py publish   # posts the due Reel (dry run unless POSTING_ENABLED=true)
     python src/reels_queue.py check     # asks Instagram to accept every waiting Reel (video, cover, AI label) but does NOT post any
     python src/reels_queue.py status    # prints the queue
 
 Rules (decide() below):
   - an item is due once its scheduled_at (IST) has passed; items go in order
-  - GitHub cron starts 5 to 8 hours late, so a late Reel is not dropped: it goes out at the next daytime run and
+  - GitHub starts only a few of the cron runs, at odd times. A run that finds the next Reel due within MAX_WAIT_MIN
+    waits for that minute, and after each post the workflow starts a new waiting run, so Reels go out on time
+  - a late Reel is not dropped: it goes out at the next daytime run and
     the ones behind it follow MIN_GAP_H apart. Only after MAX_LATE_H hours is it marked "missed" and skipped
   - never posted at night (between 23:30 and 08:30 IST)
   - at least MIN_GAP_H hours after the previous Reel, so a late run can't bunch two together
@@ -22,6 +24,7 @@ from __future__ import annotations
 import json
 import os
 import sys
+import time as clock
 from datetime import datetime, time, timedelta, timezone
 from pathlib import Path
 
@@ -29,7 +32,8 @@ IST = timezone(timedelta(hours=5, minutes=30))
 NIGHT = time(23, 30)
 MORNING = time(8, 30)
 MAX_LATE_H = 48
-MIN_GAP_H = 6
+MIN_GAP_H = 4
+MAX_WAIT_MIN = 335                # a GitHub job may last 6 hours; the gate job stops at 350 minutes
 MAX_ATTEMPTS = 3
 MEDIA_BRANCH = "reels-media"
 STATE_PATH = Path(__file__).resolve().parent.parent / "state" / "state.json"
@@ -70,6 +74,17 @@ def decide(state: dict, now: datetime) -> tuple[dict | None, str]:
     return None, "no Reels scheduled"
 
 
+def ready_at(state: dict) -> datetime | None:
+    """When the next waiting Reel may go out: its time, or MIN_GAP_H after the last one. None if there is none, or at night."""
+    queue = state.get("reel_queue") or []
+    due = next((_ist(q.get("scheduled_at", "")) for q in queue if q.get("status") == "scheduled"), None)
+    if due is None:
+        return None
+    gaps = [d + timedelta(hours=MIN_GAP_H) for q in queue if q.get("status") == "posted" and (d := _ist(q.get("posted_at", "")))]
+    when = max([due, *gaps])
+    return when if MORNING <= when.time() <= NIGHT else None
+
+
 def _load() -> dict:
     return json.loads(STATE_PATH.read_text(encoding="utf-8")) if STATE_PATH.exists() else {}
 
@@ -79,9 +94,21 @@ def _save(s: dict) -> None:
 
 
 def gate_cmd() -> int:
-    manual = os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
-    item, why = decide(_load(), datetime.now(timezone.utc))
-    go = item is not None or (manual and any(q.get("status") == "scheduled" for q in _load().get("reel_queue", [])))
+    state, now = _load(), datetime.now(timezone.utc)
+    item, why = decide(state, now)
+    if os.environ.get("REEL_MODE") in ("post", "check"):       # a manual run does not look at the clock
+        go = any(q.get("status") == "scheduled" for q in state.get("reel_queue", []))
+    else:
+        when = ready_at(state)
+        wait = (when - now).total_seconds() if item is None and when else 0
+        if 0 < wait <= MAX_WAIT_MIN * 60:
+            if os.environ.get("OTHER_WAITING", "0") not in ("", "0"):
+                why += "; an earlier run is already waiting for it"
+            else:
+                print(f"{why}; waiting until {when:%H:%M} IST", flush=True)
+                clock.sleep(wait + 2)
+                item, why = decide(state, datetime.now(timezone.utc))
+        go = item is not None
     print(f"go={str(go).lower()}  ({why})")
     out = os.environ.get("GITHUB_OUTPUT")
     if out:
@@ -97,7 +124,7 @@ def publish_cmd() -> int:
     s = _load()
     now = datetime.now(timezone.utc)
     item, why = decide(s, now)
-    if item is None and os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":
+    if item is None and os.environ.get("REEL_MODE") == "post":
         item = next((q for q in s.get("reel_queue", []) if q.get("status") == "scheduled"), None)
         why = "manual run: posting the next scheduled Reel"
     print(why)
@@ -130,6 +157,9 @@ def publish_cmd() -> int:
     item.pop("last_error", None)
     _save(s)
     print(f"Reel published: {info.get('reel_permalink') or info.get('reel_id')}")
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+            f.write("posted=true\n")
     return 0
 
 

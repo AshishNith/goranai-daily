@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import copy
 import json
+import os
 import sys
 import tempfile
 from pathlib import Path
@@ -297,7 +298,7 @@ ok("reel queue: a late evening Reel waits out the night", it is None and "night"
 it, why = rq.decide(s_, at(23, 8, 45))
 ok("reel queue: ... and goes out in the morning, before the next one", it is not None and it["slug"] == "b", why)
 s_["reel_queue"][1].update(status="posted", posted_at=at(23, 8, 45).isoformat())
-ok("reel queue: ... which then keeps the 6 h gap", rq.decide(s_, at(23, 14, 30))[0] is None and rq.decide(s_, at(23, 14, 50))[0]["slug"] == "c")
+ok("reel queue: ... which then keeps the 4 h gap", rq.decide(s_, at(23, 12, 30))[0] is None and rq.decide(s_, at(23, 12, 50))[0]["slug"] == "c")
 s_ = Q()
 it, why = rq.decide(s_, at(24, 9, 30))
 ok("reel queue: more than 48 h late is marked missed, the next one goes",
@@ -310,7 +311,7 @@ s_ = Q()
 s_["reel_queue"][0].update(status="posted", posted_at=at(22, 18, 0).isoformat())
 s_["reel_queue"][1]["scheduled_at"] = at(22, 19).isoformat()
 it, why = rq.decide(s_, at(22, 20, 0))
-ok("reel queue: 6 h gap after the previous Reel", it is None and "gap" in why, why)
+ok("reel queue: 4 h gap after the previous Reel", it is None and "gap" in why, why)
 s_ = Q()
 s_["reel_queue"][0].update(status="posted", posted_at=at(22, 9, 10).isoformat())
 s_["reel_queue"][1]["scheduled_at"] = at(22, 20).isoformat()
@@ -322,5 +323,58 @@ it, why = rq.decide(s_, at(22, 10))
 ok("reel queue: failed item is skipped, not retried forever", s_["reel_queue"][0]["status"] == "failed" and it is None, why)
 ok("reel queue: UTC time is converted (03:40 UTC = 09:10 IST)", rq.decide(Q(), datetime(2026, 12, 22, 3, 40, tzinfo=timezone.utc))[0] is not None)
 ok("reel queue: empty queue", rq.decide({}, at(22, 14))[0] is None)
+s_ = Q()
+s_["reel_queue"][0]["status"] = "dropped"
+it, why = rq.decide(s_, at(22, 20, 5))
+ok("reel queue: a dropped Reel is never posted", it is not None and it["slug"] == "b", why)
+ok("reel queue: ready at its own time", rq.ready_at(Q()) == at(22, 9))
+s_ = Q()
+s_["reel_queue"][0].update(status="posted", posted_at=at(22, 17).isoformat())
+ok("reel queue: ready only after the gap", rq.ready_at(s_) == at(22, 21))
+s_["reel_queue"][0]["posted_at"] = at(22, 20).isoformat()
+ok("reel queue: never ready at night", rq.ready_at(s_) is None)
+
+
+def _gate(state, start, mode="wait", other="0"):
+    """Run the gate with a fake clock. Returns (go, seconds waited)."""
+    import contextlib
+    import io
+
+    t_ = {"now": start, "slept": 0}
+
+    class FakeDT(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return t_["now"].astimezone(tz)
+
+    def sleep(sec):
+        t_["slept"] += sec
+        t_["now"] += timedelta(seconds=sec)
+
+    old, env = (rq.datetime, rq.clock, rq._load), {k: os.environ.get(k) for k in ("REEL_MODE", "OTHER_WAITING", "GITHUB_OUTPUT")}
+    rq.datetime, rq.clock, rq._load = FakeDT, type("C", (), {"sleep": staticmethod(sleep)}), lambda: state
+    os.environ.update(REEL_MODE=mode, OTHER_WAITING=other)
+    os.environ.pop("GITHUB_OUTPUT", None)
+    buf = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(buf):
+            rq.gate_cmd()
+    finally:
+        rq.datetime, rq.clock, rq._load = old
+        for k, v in env.items():
+            os.environ.pop(k, None) if v is None else os.environ.__setitem__(k, v)
+    return "go=true" in buf.getvalue(), t_["slept"]
+
+
+go, slept = _gate(Q(), at(22, 5))
+ok("reel gate: waits 4 h for the exact time, then goes", go and slept == 4 * 3600 + 2, (go, slept))
+ok("reel gate: too far away -> stops at once", _gate(Q(), at(22, 3)) == (False, 0))
+ok("reel gate: only one run waits", _gate(Q(), at(22, 5), other="1") == (False, 0))
+ok("reel gate: ... but a due Reel is posted even if another run is busy", _gate(Q(), at(22, 9, 5), other="1") == (True, 0))
+ok("reel gate: a manual post does not wait", _gate(Q(), at(22, 5), mode="post") == (True, 0))
+s_ = Q()
+s_["reel_queue"][0].update(status="posted", posted_at=at(22, 14, 32).isoformat())
+ok("reel gate: from the 14:30 Reel straight on to the 20:00 one", _gate(s_, at(22, 14, 34))[0])
+ok("reel gate: nothing left to post", _gate({"reel_queue": []}, at(22, 9), mode="post") == (False, 0))
 
 print(f"\n{passed} checks passed")

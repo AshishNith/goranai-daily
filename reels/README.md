@@ -22,8 +22,11 @@ python reels/schedule.py push-media
 Later batches: put slug, title, caption and `scheduled_at` in `specs-batch-N.json`, the videos in `out/`, then
 `schedule.py finalize <slugs>`, `schedule.py add specs-batch-N.json`, `schedule.py push-media`.
 
-Posting: `.github/workflows/reels.yml` runs `src/reels_queue.py` twice an hour, all day (GitHub starts runs 5 to 8
-hours late, so aiming at one time does not work). A Reel goes out once it is due, 08:30-23:30 IST, at least 6 h after
-the previous one, with Instagram's "AI info" label, and only while `POSTING_ENABLED=true`. A manual run with mode
-`check` makes Instagram accept every waiting Reel without posting any; mode `post` posts it at once. The queue lives in `state/state.json` under `reel_queue`; videos are on the orphan
+Posting: two Reels a day, 14:30 and 20:00 IST. `.github/workflows/reels.yml` runs `src/reels_queue.py`; GitHub starts
+only a few of its timed runs, at odd times, so a run that finds the next Reel due within about 5.5 hours waits for that
+minute, and after each post the workflow starts the run that waits for the next one. A Reel goes out once it is due,
+08:30-23:30 IST, at least 4 h after the previous one, with Instagram's "AI info" label, and only while
+`POSTING_ENABLED=true`. `schedule.py drop <slug>` keeps a Reel off the page. A manual run with mode
+`check` makes Instagram accept every waiting Reel without posting any; mode `post` posts the next one at once; mode
+`wait` waits for its time. The queue lives in `state/state.json` under `reel_queue`; videos are on the orphan
 branch `reels-media`. The dashboard's Schedule tab lists the queue.

@@ -3,7 +3,8 @@
     python reels/schedule.py finalize [slug ...]      # re-encode reels/out/*.mp4 -> reels/final/ (smaller, Instagram-friendly)
     python reels/schedule.py add specs-batch-2.json   # add a batch whose items carry their own scheduled_at (posted ones are never touched)
     python reels/schedule.py move <slug> 2026-12-29T20:00  # give one unposted Reel a new time (IST)
-    python reels/schedule.py queue --start 2026-12-22 [--force] # write the queue into state/state.json (09:00 and 20:00 IST, two a day)
+    python reels/schedule.py drop <slug> [slug ...]   # keep these unposted Reels off the page (move brings one back)
+    python reels/schedule.py queue --start 2026-12-22 [--force] # write the queue into state/state.json (14:30 and 20:00 IST, two a day)
     python reels/schedule.py push-media               # force-push reels/final/* to the orphan branch `reels-media`
 
 Nothing here posts anything; posting is done by .github/workflows/reels.yml via src/reels_queue.py.
@@ -49,7 +50,7 @@ def finalize(slugs: list[str]) -> None:
         print(f"{slug}: {src.stat().st_size / 1e6:.1f} MB -> {dst.stat().st_size / 1e6:.1f} MB")
 
 
-SLOTS = [(9, 0), (20, 0)]          # IST: one in the morning, one in the evening
+SLOTS = [(14, 30), (20, 0)]        # IST: one in the afternoon, one in the evening
 
 
 def queue(start: str, force: bool = False) -> None:
@@ -57,8 +58,8 @@ def queue(start: str, force: bool = False) -> None:
     s = json.loads(STATE.read_text(encoding="utf-8"))
     q = s.setdefault("reel_queue", [])
     specs = {x["slug"]: x for x in SPECS}
-    keep = [x for x in q if x["status"] == "posted"]
-    todo = [x for x in q if x["status"] != "posted" and x["slug"] in ORDER]
+    keep = [x for x in q if x["status"] in ("posted", "dropped")]
+    todo = [x for x in q if x["status"] not in ("posted", "dropped") and x["slug"] in ORDER]
     have = {x["slug"] for x in q}
     if not force:
         keep, todo = q, []
@@ -105,6 +106,16 @@ def move(slug: str, when: str) -> None:
     _save_sorted(s)
 
 
+def drop(slugs: list[str]) -> None:
+    s = json.loads(STATE.read_text(encoding="utf-8"))
+    items = {x["slug"]: x for x in s["reel_queue"]}
+    for slug in slugs:
+        if items[slug]["status"] == "posted":
+            raise SystemExit(f"{slug} is already posted")
+        items[slug]["status"] = "dropped"
+    _save_sorted(s)
+
+
 def push_media() -> None:
     remote = subprocess.run(["git", "remote", "get-url", "origin"], capture_output=True, text=True, check=True, cwd=ROOT).stdout.strip()
     with tempfile.TemporaryDirectory() as d:
@@ -130,6 +141,8 @@ if __name__ == "__main__":
         add(sys.argv[2])
     elif cmd == "move":
         move(sys.argv[2], sys.argv[3])
+    elif cmd == "drop":
+        drop(sys.argv[2:])
     elif cmd == "queue":
         queue(sys.argv[sys.argv.index("--start") + 1] if "--start" in sys.argv else "2026-12-22", "--force" in sys.argv)
     elif cmd == "push-media":
