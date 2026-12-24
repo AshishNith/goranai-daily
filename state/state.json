@@ -29,7 +29,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2026-12-21T15:14:42.991175+00:00"
+        "fetched_at": "2026-12-24T10:42:17.148127+00:00"
       }
     },
     {
@@ -62,7 +62,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2026-12-21T15:14:44.030066+00:00"
+        "fetched_at": "2026-12-24T10:42:19.055843+00:00"
       }
     },
     {
@@ -95,7 +95,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2026-12-21T15:14:46.344945+00:00"
+        "fetched_at": "2026-12-24T10:42:20.412358+00:00"
       }
     },
     {
@@ -126,9 +126,9 @@
       "permalink": "https://www.instagram.com/p/DhLc7B2j2Gh/",
       "posted_at": "2026-12-20T17:35:16.645602+00:00",
       "metrics": {
-        "likes": 0,
+        "likes": 1,
         "comments": 0,
-        "fetched_at": "2026-12-21T15:14:47.392282+00:00"
+        "fetched_at": "2026-12-24T10:42:21.718979+00:00"
       }
     }
   ],
@@ -843,6 +843,12 @@
       "status": "ok",
       "posts_updated": 4,
       "at": "2026-12-21T15:14:47.392356+00:00"
+    },
+    {
+      "type": "insights",
+      "status": "ok",
+      "posts_updated": 4,
+      "at": "2026-12-24T10:42:25.092629+00:00"
     }
   ],
   "followers": [
@@ -910,6 +916,11 @@
       "date": "2026-12-21",
       "followers": 0,
       "media": 4
+    },
+    {
+      "date": "2026-12-24",
+      "followers": 0,
+      "media": 7
     }
   ],
   "meta": {
@@ -921,11 +932,7 @@
     },
     "schedule": {
       "0": "news",
-      "1": "repo",
-      "2": "tool",
       "3": "prompt_tips",
-      "4": "news",
-      "5": "repo",
       "6": "tool"
     },
     "post_time_utc": "13:00",
@@ -943,7 +950,7 @@
       "dedupe_days": 60
     },
     "handle": "@goranai.daily",
-    "updated_at": "2026-12-21T15:14:47.392382+00:00",
+    "updated_at": "2026-12-24T10:42:25.092651+00:00",
     "insights_error": "Instagram API error 10/None (HTTP 400): (#10) Application does not have permission for this action"
   },
   "reel_queue": [
@@ -964,7 +971,12 @@
       "attempts": 1,
       "reel_id": "18108488486379115",
       "reel_permalink": "https://www.instagram.com/reel/DhQRcDgTg5K/",
-      "posted_at": "2026-12-22T14:30:50.970822+00:00"
+      "posted_at": "2026-12-22T14:30:50.970822+00:00",
+      "metrics": {
+        "likes": 1,
+        "comments": 0,
+        "fetched_at": "2026-12-24T10:42:23.429349+00:00"
+      }
     },
     {
       "slug": "job-gaps",
@@ -975,7 +987,12 @@
       "attempts": 1,
       "reel_id": "18114925583282902",
       "reel_permalink": "https://www.instagram.com/reel/DhUlb1tsoyI/",
-      "posted_at": "2026-12-24T06:41:58.785422+00:00"
+      "posted_at": "2026-12-24T06:41:58.785422+00:00",
+      "metrics": {
+        "likes": 0,
+        "comments": 0,
+        "fetched_at": "2026-12-24T10:42:25.092558+00:00"
+      }
     },
     {
       "slug": "robot-21-4",

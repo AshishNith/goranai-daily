@@ -1,8 +1,16 @@
 # GoRan AI Daily: insights
 
-_Updated 2026-12-21 15:14 UTC_
+_Updated 2026-12-24 10:42 UTC_
 
-Followers: **0** · Posts: **4**
+Followers: **0** · Posts: **7**
+
+## Reels (best first)
+
+| Date | Reel | Views | Reach | Avg watch | Shares | Shares/view | Saves | Likes | Comments |
+|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-22 | AI on your laptop | - | - | - | - | - | - | 1 | 0 |
+| 2026-12-24 | Job application gaps | - | - | - | - | - | - | 0 | 0 |
+| 2026-12-24 | The robot that beat a badminton champion | - | - | - | - | - | - | - | - |
 
 ## Design leaderboard (save+share rate = (saves+shares)/reach)
 
@@ -27,7 +35,7 @@ Followers: **0** · Posts: **4**
 
 | Date | Format | Design | Hook | Reach | Saves | Shares | Likes |
 |---|---|---|---|---|---|---|---|
-| 2026-12-20 | tool | A_neon | 15 new voices join ChatGPT voice mode | - | - | - | 0 |
+| 2026-12-20 | tool | A_neon | 15 new voices join ChatGPT voice mode | - | - | - | 1 |
 | 2026-12-19 | repo | B_neutral | 123,905 stars for an AI that browses the web | - | - | - | 0 |
 | 2026-12-18 | news | C_editorial | Claude now understands 60 languages when you dicta | - | - | - | 0 |
 | 2026-12-06 | tool | D_photo | 50 free AI tools. Nothing gets uploaded. | - | - | - | 0 |
