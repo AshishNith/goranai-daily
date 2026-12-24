@@ -81,7 +81,7 @@ def update_meta(s: dict) -> None:
     if "POSTING_ENABLED" in os.environ:
         m["posting_enabled"] = os.environ["POSTING_ENABLED"].strip().lower() == "true"
     m.update(models={"ranker": config.MODEL_RANKER, "writer": config.MODEL_WRITER, "effort": config.WRITER_EFFORT},
-             schedule={str(k): v for k, v in config.SCHEDULE.items()}, post_time_utc="13:00",
+             schedule={str(k): v for k, v in config.SCHEDULE.items()}, post_time_utc="15:00",
              designs=config.DESIGNS, default_design=config.DEFAULT_DESIGN or None,
              limits={"max_grade": config.MAX_GRADE, "max_sentence_words": config.MAX_SENTENCE_WORDS,
                      "max_hashtags": config.MAX_HASHTAGS, "dedupe_days": config.DEDUPE_DAYS},

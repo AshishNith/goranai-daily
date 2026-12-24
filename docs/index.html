@@ -180,7 +180,7 @@ async function load(){
 function followersNow(){ const f=S.followers||[]; return f.length ? f[f.length-1] : null; }
 function followersDelta(days=30){ const f=S.followers||[]; if(f.length<2) return null; const last=f[f.length-1];
   const cut = new Date(Date.now()-days*864e5).toISOString().slice(0,10); const base = f.find(r=>r.date>=cut) || f[0]; return last.followers - base.followers; }
-function nextRun(){ const [h,m] = (meta().post_time_utc||"13:00").split(":").map(Number); const d=new Date(); d.setUTCHours(h,m,0,0); if(d<=new Date()) d.setUTCDate(d.getUTCDate()+1); return d; }
+function nextRun(){ const [h,m] = (meta().post_time_utc||"13:00").split(":").map(Number); const d=new Date(); d.setUTCHours(h,m,0,0); if(d<=new Date()) d.setUTCDate(d.getUTCDate()+1); for(let i=0;i<7 && meta().schedule && !fmtForDate(d);i++) d.setUTCDate(d.getUTCDate()+1); return d; }
 function fmtForDate(d){ const wd=(d.getUTCDay()+6)%7; return (meta().schedule||{})[wd]; }
 function countdown(d){ const m=Math.max(0,Math.round((d-new Date())/6e4)); return m>=60 ? `${Math.floor(m/60)} h ${m%60} min` : `${m} min`; }
 function lastRun(type){ return (S.runs||[]).filter(r=>r.type===type).slice(-1)[0]; }
@@ -309,7 +309,7 @@ function viewSchedule(){
     cells.push(`<div class="day ${isToday?"today":""} ${past?"past":""}"><div class="dn">${DAYS[(d.getUTCDay()+6)%7].toUpperCase()}</div><div class="dd">${d.toLocaleDateString(undefined,{month:"short",day:"numeric",timeZone:"UTC"})}</div>
       <div class="fm" style="color:${FMT_COLOR[fm]}">${esc(FMT_LABEL[fm]||fm||"–")}</div>${sub}</div>`);
   }
-  const wk = DAYS.map((n,i)=>`<tr><td>${n}</td><td>${fmtTag(meta().schedule?.[i])}</td></tr>`).join("");
+  const wk = DAYS.map((n,i)=>`<tr><td>${n}</td><td>${fmtTag(meta().schedule?.[i]||"no carousel")}</td></tr>`).join("");
   return `${alerts()}<div class="grid two"><div class="card"><div class="kv"><dt>Daily run</dt><dd>${meta().post_time_utc||"13:00"} UTC = ${nr.toLocaleTimeString(undefined,{hour:"2-digit",minute:"2-digit"})} your time</dd>
     <dt>Next run</dt><dd>${nr.toLocaleString()} (in ${countdown(nr)})</dd><dt>Next format</dt><dd>${fmtTag(fmtForDate(nr))}</dd>
     <dt>Posting</dt><dd>${meta().posting_enabled ? stat("ok","ON") : stat("warn","OFF · dry runs")}</dd>
@@ -338,7 +338,7 @@ function viewInsights(){
     <div class="card"><h2 style="margin-top:0">Format</h2>${leaderboard(f)}</div><div class="card"><h2 style="margin-top:0">Hook style</h2>${leaderboard(h,"var(--accent)")}</div></div>
     ${best ? `<h2>Best post so far</h2><div class="grid posts" style="grid-template-columns:260px 1fr"><div>${postCard(best)}</div><div class="card"><div class="kv"><dt>Hook</dt><dd>${esc(best.hook)}</dd><dt>Design</dt><dd>${esc(DESIGN_NAME[best.design]||best.design)}</dd><dt>Hook style</dt><dd>${esc(best.hook_style)}</dd><dt>Save+share rate</dt><dd>${pct(rate(best),2)}</dd></div></div></div>` : ""}
     <h2>All posts</h2><div class="card"><table><tr><th>Date</th><th>Hook</th><th>Format</th><th>Design</th><th class="num">Reach</th><th class="num">Saves</th><th class="num">Shares</th><th class="num">Likes</th><th class="num">Comments</th><th class="num">Rate</th></tr>
-    ${posted().map(p=>{const m=p.metrics||{};return `<tr class="open" data-dir="${esc(p.dir)}" style="cursor:pointer"><td>${dayOnly(p.posted_at)}</td><td>${esc(p.hook)}</td><td>${fmtTag(p.format)}</td><td>${esc(p.design)}</td><td class="num">${num(m.reach)}</td><td class="num">${num(m.saved)}</td><td class="num">${num(m.shares)}</td><td class="num">${num(m.likes)}</td><td class="num">${num(m.comments)}</td><td class="num">${pct(rate(p),2)}</td></tr>`}).join("") || `<tr><td colspan="10" style="color:var(--mute)">No posts yet. Metrics appear about a day after posting and refresh every Monday.</td></tr>`}</table></div>`;
+    ${posted().map(p=>{const m=p.metrics||{};return `<tr class="open" data-dir="${esc(p.dir)}" style="cursor:pointer"><td>${dayOnly(p.posted_at)}</td><td>${esc(p.hook)}</td><td>${fmtTag(p.format)}</td><td>${esc(p.design)}</td><td class="num">${num(m.reach)}</td><td class="num">${num(m.saved)}</td><td class="num">${num(m.shares)}</td><td class="num">${num(m.likes)}</td><td class="num">${num(m.comments)}</td><td class="num">${pct(rate(p),2)}</td></tr>`}).join("") || `<tr><td colspan="10" style="color:var(--mute)">No posts yet. Metrics appear about a day after posting and refresh every day.</td></tr>`}</table></div>`;
 }
 
 function stage(n, title, desc, status, extra){
