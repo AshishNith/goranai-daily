@@ -29,7 +29,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2026-12-24T10:42:17.148127+00:00"
+        "fetched_at": "2026-12-25T10:20:08.360553+00:00"
       }
     },
     {
@@ -62,7 +62,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2026-12-24T10:42:19.055843+00:00"
+        "fetched_at": "2026-12-25T10:20:09.933989+00:00"
       }
     },
     {
@@ -95,7 +95,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2026-12-24T10:42:20.412358+00:00"
+        "fetched_at": "2026-12-25T10:20:11.477915+00:00"
       }
     },
     {
@@ -128,7 +128,7 @@
       "metrics": {
         "likes": 1,
         "comments": 0,
-        "fetched_at": "2026-12-24T10:42:21.718979+00:00"
+        "fetched_at": "2026-12-25T10:20:13.015472+00:00"
       }
     },
     {
@@ -909,6 +909,12 @@
       "hook": "5 prompt tricks for better document summaries",
       "permalink": "https://www.instagram.com/p/DhVekleHt9H/",
       "at": "2026-12-24T15:02:02.685120+00:00"
+    },
+    {
+      "type": "insights",
+      "status": "ok",
+      "posts_updated": 4,
+      "at": "2026-12-25T10:20:22.602542+00:00"
     }
   ],
   "followers": [
@@ -981,6 +987,11 @@
       "date": "2026-12-24",
       "followers": 0,
       "media": 8
+    },
+    {
+      "date": "2026-12-25",
+      "followers": 0,
+      "media": 10
     }
   ],
   "meta": {
@@ -1010,7 +1021,7 @@
       "dedupe_days": 60
     },
     "handle": "@goranai.daily",
-    "updated_at": "2026-12-24T15:02:02.685141+00:00",
+    "updated_at": "2026-12-25T10:20:22.602568+00:00",
     "insights_error": "Instagram API error 10/None (HTTP 400): (#10) Application does not have permission for this action"
   },
   "reel_queue": [
@@ -1035,7 +1046,7 @@
       "metrics": {
         "likes": 1,
         "comments": 0,
-        "fetched_at": "2026-12-24T10:42:23.429349+00:00"
+        "fetched_at": "2026-12-25T10:20:15.013466+00:00"
       }
     },
     {
@@ -1051,7 +1062,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2026-12-24T10:42:25.092558+00:00"
+        "fetched_at": "2026-12-25T10:20:16.882938+00:00"
       }
     },
     {
@@ -1064,7 +1075,12 @@
       "attempts": 1,
       "reel_id": "18125628140105366",
       "reel_permalink": "https://www.instagram.com/reel/DhU773DBMn0/",
-      "posted_at": "2026-12-24T09:59:08.666946+00:00"
+      "posted_at": "2026-12-24T09:59:08.666946+00:00",
+      "metrics": {
+        "likes": 3,
+        "comments": 0,
+        "fetched_at": "2026-12-25T10:20:18.791428+00:00"
+      }
     },
     {
       "slug": "pothole-bill",
@@ -1076,7 +1092,12 @@
       "attempts": 1,
       "reel_id": "18153245689700198",
       "reel_permalink": "https://www.instagram.com/reel/DhVNOtFIUQI/",
-      "posted_at": "2026-12-24T12:30:14.438777+00:00"
+      "posted_at": "2026-12-24T12:30:14.438777+00:00",
+      "metrics": {
+        "likes": 0,
+        "comments": 0,
+        "fetched_at": "2026-12-25T10:20:20.707041+00:00"
+      }
     },
     {
       "slug": "dadi-skydive",
@@ -1088,7 +1109,12 @@
       "attempts": 1,
       "reel_id": "18119406749601651",
       "reel_permalink": "https://www.instagram.com/reel/DhXI0siv_ko/",
-      "posted_at": "2026-12-25T06:30:15.947499+00:00"
+      "posted_at": "2026-12-25T06:30:15.947499+00:00",
+      "metrics": {
+        "likes": 1,
+        "comments": 0,
+        "fetched_at": "2026-12-25T10:20:22.602472+00:00"
+      }
     },
     {
       "slug": "voice-clone",

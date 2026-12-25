@@ -1,22 +1,24 @@
 # GoRan AI Daily: insights
 
-_Updated 2026-12-24 10:42 UTC_
+_Updated 2026-12-25 10:20 UTC_
 
-Followers: **0** · Posts: **7**
+Followers: **0** · Posts: **10**
 
 ## Reels (best first)
 
 | Date | Reel | Views | Reach | Avg watch | Shares | Shares/view | Saves | Likes | Comments |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-24 | The robot that beat a badminton champion | - | - | - | - | - | - | 3 | 0 |
 | 2026-12-22 | AI on your laptop | - | - | - | - | - | - | 1 | 0 |
+| 2026-12-25 | 82, in bed, and running a laptop by voice | - | - | - | - | - | - | 1 | 0 |
 | 2026-12-24 | Job application gaps | - | - | - | - | - | - | 0 | 0 |
-| 2026-12-24 | The robot that beat a badminton champion | - | - | - | - | - | - | - | - |
+| 2026-12-24 | The engineer who bills the government | - | - | - | - | - | - | 0 | 0 |
 
 ## Design leaderboard (save+share rate = (saves+shares)/reach)
 
 | Design | Posts | Measured | Save+share rate |
 |---|---|---|---|
-| D_photo | 1 | 0 | 0.00% |
+| D_photo | 2 | 0 | 0.00% |
 | C_editorial | 1 | 0 | 0.00% |
 | B_neutral | 1 | 0 | 0.00% |
 | A_neon | 1 | 0 | 0.00% |
@@ -35,6 +37,7 @@ Followers: **0** · Posts: **7**
 
 | Date | Format | Design | Hook | Reach | Saves | Shares | Likes |
 |---|---|---|---|---|---|---|---|
+| 2026-12-24 | prompt_tips | D_photo | 5 prompt tricks for better document summaries | - | - | - | - |
 | 2026-12-20 | tool | A_neon | 15 new voices join ChatGPT voice mode | - | - | - | 1 |
 | 2026-12-19 | repo | B_neutral | 123,905 stars for an AI that browses the web | - | - | - | 0 |
 | 2026-12-18 | news | C_editorial | Claude now understands 60 languages when you dicta | - | - | - | 0 |
