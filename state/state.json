@@ -1142,10 +1142,28 @@
       "attempts": 0
     },
     {
+      "slug": "fog-vision",
+      "title": "A free website that sharpens a foggy road",
+      "caption": "Fog on the road this winter? Developer Narendra Sisodiya built Fog Vision, a free website that sharpens your phone camera's view of a foggy road, live. Nothing to install, and he says the video never leaves your phone.\n\nHonest part: it isn't AI and it can't see through fog. It only sharpens what the camera already sees. His own paper says it hasn't been tested on fog video yet.\n\nSo it's for the passenger, never the driver. It doesn't replace fog lights, low speed or a safe distance. Crashes in fog killed 15,115 people in India in 2024.\n\nSend this to someone who drives in winter.\n\nFollow @goranai.daily.\n\n#fog #roadsafety #indiantech #winterdriving",
+      "scheduled_at": "2026-12-28T18:00:00+05:30",
+      "ai_label": true,
+      "status": "scheduled",
+      "attempts": 0
+    },
+    {
+      "slug": "grocery-list",
+      "title": "Mummy's handwritten list fills the cart",
+      "caption": "Take a photo of a handwritten grocery list, and Google Search can now build the cart for you.\n\nIn AI Mode, type @, pick Zepto, Swiggy Instamart or bigbasket, and add the photo. You get live prices in rupees, and you can say what to add or remove.\n\nHonest part: it started rolling out in India on 22 December, in English, so you may not see it yet. You have to link your account, and you pay in the shop's own app, not to Google. Check the cart before you pay.\n\nSend this to whoever does the shopping at home.\n\nFollow @goranai.daily.\n\n#googlesearch #aimode #zepto #ainews",
+      "scheduled_at": "2026-12-29T12:00:00+05:30",
+      "ai_label": true,
+      "status": "scheduled",
+      "attempts": 0
+    },
+    {
       "slug": "gemini-live-chores",
       "title": "Give your chores to your phone",
       "caption": "Google's new Gemini Live can take a few jobs at once, just from you talking.\n\nTry: \"Move my dinner to Friday, track my parcel, and reply to that email.\" It keeps working after you hang up.\n\nIt's free on Android and iPhone for adults. Honest part: some features need setup or a paid plan, and Google says to supervise it closely.\n\nWhat would you hand over first?\n\nFollow @goranai.daily.\n\n#gemini #googleai #aitools #ainews",
-      "scheduled_at": "2026-12-28T18:00:00+05:30",
+      "scheduled_at": "2026-12-29T18:00:00+05:30",
       "ai_label": true,
       "status": "scheduled",
       "attempts": 0
