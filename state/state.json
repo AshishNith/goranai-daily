@@ -29,7 +29,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2026-12-25T10:20:08.360553+00:00"
+        "fetched_at": "2026-12-26T09:47:05.735348+00:00"
       }
     },
     {
@@ -62,7 +62,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2026-12-25T10:20:09.933989+00:00"
+        "fetched_at": "2026-12-26T09:47:06.813607+00:00"
       }
     },
     {
@@ -95,7 +95,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2026-12-25T10:20:11.477915+00:00"
+        "fetched_at": "2026-12-26T09:47:08.362606+00:00"
       }
     },
     {
@@ -128,7 +128,7 @@
       "metrics": {
         "likes": 1,
         "comments": 0,
-        "fetched_at": "2026-12-25T10:20:13.015472+00:00"
+        "fetched_at": "2026-12-26T09:47:10.522929+00:00"
       }
     },
     {
@@ -157,7 +157,12 @@
       "slides": 8,
       "media_id": "17958238746299951",
       "permalink": "https://www.instagram.com/p/DhVekleHt9H/",
-      "posted_at": "2026-12-24T15:02:02.685112+00:00"
+      "posted_at": "2026-12-24T15:02:02.685112+00:00",
+      "metrics": {
+        "likes": 0,
+        "comments": 0,
+        "fetched_at": "2026-12-26T09:47:11.555551+00:00"
+      }
     }
   ],
   "seen": {
@@ -915,6 +920,12 @@
       "status": "ok",
       "posts_updated": 4,
       "at": "2026-12-25T10:20:22.602542+00:00"
+    },
+    {
+      "type": "insights",
+      "status": "ok",
+      "posts_updated": 5,
+      "at": "2026-12-26T09:47:20.381499+00:00"
     }
   ],
   "followers": [
@@ -992,6 +1003,11 @@
       "date": "2026-12-25",
       "followers": 0,
       "media": 10
+    },
+    {
+      "date": "2026-12-26",
+      "followers": 0,
+      "media": 12
     }
   ],
   "meta": {
@@ -1021,7 +1037,7 @@
       "dedupe_days": 60
     },
     "handle": "@goranai.daily",
-    "updated_at": "2026-12-25T10:20:22.602568+00:00",
+    "updated_at": "2026-12-26T09:47:20.381520+00:00",
     "insights_error": "Instagram API error 10/None (HTTP 400): (#10) Application does not have permission for this action"
   },
   "reel_queue": [
@@ -1046,7 +1062,7 @@
       "metrics": {
         "likes": 1,
         "comments": 0,
-        "fetched_at": "2026-12-25T10:20:15.013466+00:00"
+        "fetched_at": "2026-12-26T09:47:12.646832+00:00"
       }
     },
     {
@@ -1062,7 +1078,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2026-12-25T10:20:16.882938+00:00"
+        "fetched_at": "2026-12-26T09:47:13.827297+00:00"
       }
     },
     {
@@ -1079,7 +1095,7 @@
       "metrics": {
         "likes": 3,
         "comments": 0,
-        "fetched_at": "2026-12-25T10:20:18.791428+00:00"
+        "fetched_at": "2026-12-26T09:47:16.104861+00:00"
       }
     },
     {
@@ -1096,7 +1112,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2026-12-25T10:20:20.707041+00:00"
+        "fetched_at": "2026-12-26T09:47:17.171829+00:00"
       }
     },
     {
@@ -1113,7 +1129,7 @@
       "metrics": {
         "likes": 1,
         "comments": 0,
-        "fetched_at": "2026-12-25T10:20:22.602472+00:00"
+        "fetched_at": "2026-12-26T09:47:18.250647+00:00"
       }
     },
     {
@@ -1126,7 +1142,12 @@
       "attempts": 1,
       "reel_id": "18085539017731447",
       "reel_permalink": "https://www.instagram.com/reel/DhXyEOlAsai/",
-      "posted_at": "2026-12-25T12:30:13.126102+00:00"
+      "posted_at": "2026-12-25T12:30:13.126102+00:00",
+      "metrics": {
+        "likes": 0,
+        "comments": 0,
+        "fetched_at": "2026-12-26T09:47:19.355062+00:00"
+      }
     },
     {
       "slug": "lip-reading-truth",
@@ -1138,7 +1159,12 @@
       "attempts": 1,
       "reel_id": "17924997978467153",
       "reel_permalink": "https://www.instagram.com/reel/DhZtnZSJ69p/",
-      "posted_at": "2026-12-26T06:30:13.956840+00:00"
+      "posted_at": "2026-12-26T06:30:13.956840+00:00",
+      "metrics": {
+        "likes": 0,
+        "comments": 0,
+        "fetched_at": "2026-12-26T09:47:20.381440+00:00"
+      }
     },
     {
       "slug": "chatgpt-stock-link",

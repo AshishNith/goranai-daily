@@ -1,8 +1,8 @@
 # GoRan AI Daily: insights
 
-_Updated 2026-12-25 10:20 UTC_
+_Updated 2026-12-26 09:47 UTC_
 
-Followers: **0** · Posts: **10**
+Followers: **0** · Posts: **12**
 
 ## Reels (best first)
 
@@ -13,6 +13,8 @@ Followers: **0** · Posts: **10**
 | 2026-12-25 | 82, in bed, and running a laptop by voice | - | - | - | - | - | - | 1 | 0 |
 | 2026-12-24 | Job application gaps | - | - | - | - | - | - | 0 | 0 |
 | 2026-12-24 | The engineer who bills the government | - | - | - | - | - | - | 0 | 0 |
+| 2026-12-25 | The voice that isn't your son | - | - | - | - | - | - | 0 | 0 |
+| 2026-12-26 | Can ChatGPT read your lips? | - | - | - | - | - | - | 0 | 0 |
 
 ## Design leaderboard (save+share rate = (saves+shares)/reach)
 
@@ -37,7 +39,7 @@ Followers: **0** · Posts: **10**
 
 | Date | Format | Design | Hook | Reach | Saves | Shares | Likes |
 |---|---|---|---|---|---|---|---|
-| 2026-12-24 | prompt_tips | D_photo | 5 prompt tricks for better document summaries | - | - | - | - |
+| 2026-12-24 | prompt_tips | D_photo | 5 prompt tricks for better document summaries | - | - | - | 0 |
 | 2026-12-20 | tool | A_neon | 15 new voices join ChatGPT voice mode | - | - | - | 1 |
 | 2026-12-19 | repo | B_neutral | 123,905 stars for an AI that browses the web | - | - | - | 0 |
 | 2026-12-18 | news | C_editorial | Claude now understands 60 languages when you dicta | - | - | - | 0 |
