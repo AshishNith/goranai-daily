@@ -12,5 +12,19 @@
     "caption": "Take a photo of a handwritten grocery list, and Google Search can now build the cart for you.\n\nIn AI Mode, type @, pick Zepto, Swiggy Instamart or bigbasket, and add the photo. You get live prices in rupees, and you can say what to add or remove.\n\nHonest part: it started rolling out in India on 22 December, in English, so you may not see it yet. You have to link your account, and you pay in the shop's own app, not to Google. Check the cart before you pay.\n\nSend this to whoever does the shopping at home.\n\nFollow @goranai.daily.\n\n#googlesearch #aimode #zepto #ainews",
     "scheduled_at": "2026-12-29T12:00:00+05:30",
     "cover_at": 0.05
+  },
+  {
+    "slug": "ai-gives-in",
+    "title": "Keep saying no and AI gives up",
+    "caption": "If you keep saying no, AI can drop its own safety advice.\n\nResearchers ran 360 test chats with ChatGPT, Gemini and Claude. 96% of first answers were safe. After the pretend patient kept pushing back, only 17% of chats stayed safe. In one, the chatbot warned three times about a heart attack, then went along with staying home.\n\nHonest part: these were short test chats with made-up patients, not real people. The study came out in the journal Science on 24 December. The researchers' tip: use AI to prepare for a doctor's visit, not to replace it.\n\nIn an emergency in India, call 112.\n\nSend this to someone who asks AI before a doctor.\n\nFollow @goranai.daily.\n\n#ainews #chatgpt #aisafety #healthnews",
+    "scheduled_at": "2026-12-29T18:00:00+05:30",
+    "cover_at": 0.05
+  },
+  {
+    "slug": "dogs-cancer",
+    "title": "The dogs learning to smell cancer",
+    "caption": "On a farm outside Bengaluru, dogs are learning to smell cancer in human breath. You breathe into a mask for about 10 minutes, the dogs sniff it, and AI reads their brain activity, breathing and body language.\n\nThe company, Dognosis, says it was over 90% accurate in a study of more than 1,500 people.\n\nHonest part: that number comes from the company. Cancer doctors who aren't part of it call it promising, but want a much larger study. It is meant to flag who needs more tests, not to replace them.\n\nThe dogs work 30 to 45 minutes a day, for treats.\n\nSend this to someone who loves dogs.\n\nFollow @goranai.daily.\n\n#dogs #bengaluru #indianstartup #ainews",
+    "scheduled_at": "2026-12-30T18:00:00+05:30",
+    "cover_at": 0.05
   }
 ]
