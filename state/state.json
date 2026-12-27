@@ -163,6 +163,33 @@
         "comments": 0,
         "fetched_at": "2026-12-27T10:07:41.530556+00:00"
       }
+    },
+    {
+      "dir": "2026-12-27-rabbit-r1-gets-a-rebirth-with-os3-softwa",
+      "format": "tool",
+      "design": "C_editorial",
+      "title": "Rabbit R1 gets a ‘rebirth’ with OS3 software overhaul",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update",
+      "source_name": "The Verge",
+      "hook": "Your R1 gadget now lasts 30 to 40 hours on standby",
+      "hook_style": "specific",
+      "hook_score": 4,
+      "caption": "The R1 is now a voice remote for AI helpers on your computers\n\nSave this post if you want to check back on how the OS3 rebirth turns out.\n\nSource: theverge.com/ai-artificial-intelligence/106…\n\n#AI #RabbitR1 #AIGadgets #TechNews #AIAgents",
+      "slide_titles": [
+        "Your R1 gadget now lasts 30 to 40 hours on standby",
+        "The R1 let people down",
+        "OS3 is a new brain for the R1",
+        "Helpers that use your own files",
+        "How it works, as described",
+        "Three things the article states",
+        "Know the limits first",
+        "The R1 is now a voice remote for AI helpers on your computers"
+      ],
+      "thumb": "docs/thumbs/2026-12-27-rabbit-r1-gets-a-rebirth-with-os3-softwa.jpg",
+      "preview": "docs/previews/2026-12-27-rabbit-r1-gets-a-rebirth-with-os3-softwa.jpg",
+      "slides": 8,
+      "permalink": "https://www.instagram.com/p/DhdNDx3lpCi/",
+      "posted_at": "2026-12-27T15:02:54+00:00"
     }
   ],
   "seen": {
@@ -204,35 +231,7 @@
     "dd87d41dc2fa": "2026-12-27T15:01:45.569937+00:00",
     "theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update": "2026-12-27T15:01:45.569941+00:00"
   },
-  "pending": {
-    "dir": "2026-12-27-rabbit-r1-gets-a-rebirth-with-os3-softwa",
-    "status": "generated",
-    "format": "tool",
-    "design": "C_editorial",
-    "title": "Rabbit R1 gets a ‘rebirth’ with OS3 software overhaul",
-    "url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update",
-    "source_name": "The Verge",
-    "hook": "Your R1 gadget now lasts 30 to 40 hours on standby",
-    "hook_style": "specific",
-    "hook_score": 4,
-    "caption": "The R1 is now a voice remote for AI helpers on your computers\n\nSave this post if you want to check back on how the OS3 rebirth turns out.\n\nSource: theverge.com/ai-artificial-intelligence/106…\n\n#AI #RabbitR1 #AIGadgets #TechNews #AIAgents",
-    "slide_titles": [
-      "Your R1 gadget now lasts 30 to 40 hours on standby",
-      "The R1 let people down",
-      "OS3 is a new brain for the R1",
-      "Helpers that use your own files",
-      "How it works, as described",
-      "Three things the article states",
-      "Know the limits first",
-      "The R1 is now a voice remote for AI helpers on your computers"
-    ],
-    "thumb": "docs/thumbs/2026-12-27-rabbit-r1-gets-a-rebirth-with-os3-softwa.jpg",
-    "preview": "docs/previews/2026-12-27-rabbit-r1-gets-a-rebirth-with-os3-softwa.jpg",
-    "slides": 8,
-    "reel": false,
-    "created_at": "2026-12-27T15:01:45.569913+00:00",
-    "carousel_id": "18034825139734372"
-  },
+  "pending": null,
   "failures": 0,
   "runs": [
     {
@@ -1004,6 +1003,14 @@
       "hook": "Your R1 gadget now lasts 30 to 40 hours on standby",
       "dir": "2026-12-27-rabbit-r1-gets-a-rebirth-with-os3-softwa",
       "cost_usd": 0.0148
+    },
+    {
+      "type": "publish",
+      "status": "published",
+      "hook": "Your R1 gadget now lasts 30 to 40 hours on standby",
+      "permalink": "https://www.instagram.com/p/DhdNDx3lpCi/",
+      "at": "2026-12-27T15:02:54+00:00",
+      "note": "recorded by hand: Instagram published it but answered with a rate-limit error"
     }
   ],
   "followers": [
