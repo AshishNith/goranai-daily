@@ -56,3 +56,14 @@ for metric in ("reach", "views", "profile_views", "accounts_engaged", "follower_
 
 print("\n== content publishing limit")
 print("  ", call(f"{ig}/content_publishing_limit", fields="quota_usage,config"))
+
+print("\n== permissions on the token")
+r = call("me/permissions")
+print("  ", r.get("_error") or ", ".join(sorted(p["permission"] for p in r.get("data", []) if p.get("status") == "granted")))
+
+print("\n== trending audio this account may add to a Reel")
+r = call("ig_audio", audio_type="music", user_id=ig)
+if "_error" in r:
+    print("  ERROR", r["_error"][:300])
+for a in r.get("audio", [])[:40]:
+    print(f"  {a.get('audio_id')} {round((a.get('duration_in_ms') or 0) / 1000)}s {a.get('title')} | {a.get('display_artist')}")
