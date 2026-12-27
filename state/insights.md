@@ -1,8 +1,8 @@
 # GoRan AI Daily: insights
 
-_Updated 2026-12-26 09:47 UTC_
+_Updated 2026-12-27 10:07 UTC_
 
-Followers: **0** · Posts: **12**
+Followers: **0** · Posts: **14**
 
 ## Reels (best first)
 
@@ -15,6 +15,8 @@ Followers: **0** · Posts: **12**
 | 2026-12-24 | The engineer who bills the government | - | - | - | - | - | - | 0 | 0 |
 | 2026-12-25 | The voice that isn't your son | - | - | - | - | - | - | 0 | 0 |
 | 2026-12-26 | Can ChatGPT read your lips? | - | - | - | - | - | - | 0 | 0 |
+| 2026-12-26 | He asked ChatGPT about stocks | - | - | - | - | - | - | 0 | 0 |
+| 2026-12-27 | The AI agents that planned a wedding | - | - | - | - | - | - | 0 | 0 |
 
 ## Design leaderboard (save+share rate = (saves+shares)/reach)
 

@@ -29,7 +29,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2026-12-26T09:47:05.735348+00:00"
+        "fetched_at": "2026-12-27T10:07:36.578126+00:00"
       }
     },
     {
@@ -62,7 +62,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2026-12-26T09:47:06.813607+00:00"
+        "fetched_at": "2026-12-27T10:07:37.927070+00:00"
       }
     },
     {
@@ -95,7 +95,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2026-12-26T09:47:08.362606+00:00"
+        "fetched_at": "2026-12-27T10:07:39.141291+00:00"
       }
     },
     {
@@ -128,7 +128,7 @@
       "metrics": {
         "likes": 1,
         "comments": 0,
-        "fetched_at": "2026-12-26T09:47:10.522929+00:00"
+        "fetched_at": "2026-12-27T10:07:40.330536+00:00"
       }
     },
     {
@@ -161,7 +161,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2026-12-26T09:47:11.555551+00:00"
+        "fetched_at": "2026-12-27T10:07:41.530556+00:00"
       }
     }
   ],
@@ -926,6 +926,12 @@
       "status": "ok",
       "posts_updated": 5,
       "at": "2026-12-26T09:47:20.381499+00:00"
+    },
+    {
+      "type": "insights",
+      "status": "ok",
+      "posts_updated": 5,
+      "at": "2026-12-27T10:07:57.122763+00:00"
     }
   ],
   "followers": [
@@ -1008,6 +1014,11 @@
       "date": "2026-12-26",
       "followers": 0,
       "media": 12
+    },
+    {
+      "date": "2026-12-27",
+      "followers": 0,
+      "media": 14
     }
   ],
   "meta": {
@@ -1037,7 +1048,7 @@
       "dedupe_days": 60
     },
     "handle": "@goranai.daily",
-    "updated_at": "2026-12-26T09:47:20.381520+00:00",
+    "updated_at": "2026-12-27T10:07:57.122783+00:00",
     "insights_error": "Instagram API error 10/None (HTTP 400): (#10) Application does not have permission for this action"
   },
   "reel_queue": [
@@ -1062,7 +1073,7 @@
       "metrics": {
         "likes": 1,
         "comments": 0,
-        "fetched_at": "2026-12-26T09:47:12.646832+00:00"
+        "fetched_at": "2026-12-27T10:07:43.098085+00:00"
       }
     },
     {
@@ -1078,7 +1089,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2026-12-26T09:47:13.827297+00:00"
+        "fetched_at": "2026-12-27T10:07:45.753450+00:00"
       }
     },
     {
@@ -1095,7 +1106,7 @@
       "metrics": {
         "likes": 3,
         "comments": 0,
-        "fetched_at": "2026-12-26T09:47:16.104861+00:00"
+        "fetched_at": "2026-12-27T10:07:47.128895+00:00"
       }
     },
     {
@@ -1112,7 +1123,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2026-12-26T09:47:17.171829+00:00"
+        "fetched_at": "2026-12-27T10:07:49.489498+00:00"
       }
     },
     {
@@ -1129,7 +1140,7 @@
       "metrics": {
         "likes": 1,
         "comments": 0,
-        "fetched_at": "2026-12-26T09:47:18.250647+00:00"
+        "fetched_at": "2026-12-27T10:07:50.935209+00:00"
       }
     },
     {
@@ -1146,7 +1157,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2026-12-26T09:47:19.355062+00:00"
+        "fetched_at": "2026-12-27T10:07:52.428482+00:00"
       }
     },
     {
@@ -1163,7 +1174,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2026-12-26T09:47:20.381440+00:00"
+        "fetched_at": "2026-12-27T10:07:54.230592+00:00"
       }
     },
     {
@@ -1176,7 +1187,12 @@
       "attempts": 1,
       "reel_id": "18423542686082796",
       "reel_permalink": "https://www.instagram.com/reel/DhaW03DT6Oy/",
-      "posted_at": "2026-12-26T12:30:15.701254+00:00"
+      "posted_at": "2026-12-26T12:30:15.701254+00:00",
+      "metrics": {
+        "likes": 0,
+        "comments": 0,
+        "fetched_at": "2026-12-27T10:07:55.767654+00:00"
+      }
     },
     {
       "slug": "ai-wedding",
@@ -1188,7 +1204,12 @@
       "attempts": 1,
       "reel_id": "18134710615969782",
       "reel_permalink": "https://www.instagram.com/reel/DhcSaUNgMSj/",
-      "posted_at": "2026-12-27T06:30:13.642795+00:00"
+      "posted_at": "2026-12-27T06:30:13.642795+00:00",
+      "metrics": {
+        "likes": 0,
+        "comments": 0,
+        "fetched_at": "2026-12-27T10:07:57.122704+00:00"
+      }
     },
     {
       "slug": "stroke-chat",
