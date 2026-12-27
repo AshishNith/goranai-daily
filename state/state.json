@@ -1249,9 +1249,9 @@
       "attempts": 0
     },
     {
-      "slug": "gemini-live-chores",
-      "title": "Give your chores to your phone",
-      "caption": "Google's new Gemini Live can take a few jobs at once, just from you talking.\n\nTry: \"Move my dinner to Friday, track my parcel, and reply to that email.\" It keeps working after you hang up.\n\nIt's free on Android and iPhone for adults. Honest part: some features need setup or a paid plan, and Google says to supervise it closely.\n\nWhat would you hand over first?\n\nFollow @goranai.daily.\n\n#gemini #googleai #aitools #ainews",
+      "slug": "train-map",
+      "title": "Which train just went past?",
+      "caption": "A train goes past. Which one was it? This free map of India's trains can guess.\n\nSarthak Aggarwal saw a train go by, and his train apps wanted its name or number first. So he built TrainRadar in about a day. He says AI wrote nearly all the code. It launched on 17 December with 12,411 train services, and he counted over 8.5 lakh visits by 21 December.\n\nHonest part: it is not live GPS. It estimates from timetables and running reports, so a train can be kilometres away from its dot. Before you travel, check NTES, the official railway enquiry.\n\nFind it: trainradar.co.in\n\nSend this to someone who loves trains.\n\nFollow @goranai.daily.\n\n#indianrailways #trains #indiantech #ainews",
       "scheduled_at": "2026-12-30T12:00:00+05:30",
       "ai_label": true,
       "status": "scheduled",
@@ -1262,6 +1262,24 @@
       "title": "The dogs learning to smell cancer",
       "caption": "On a farm outside Bengaluru, dogs are learning to smell cancer in human breath. You breathe into a mask for about 10 minutes, the dogs sniff it, and AI reads their brain activity, breathing and body language.\n\nThe company, Dognosis, says it was over 90% accurate in a study of more than 1,500 people.\n\nHonest part: that number comes from the company. Cancer doctors who aren't part of it call it promising, but want a much larger study. It is meant to flag who needs more tests, not to replace them.\n\nThe dogs work 30 to 45 minutes a day, for treats.\n\nSend this to someone who loves dogs.\n\nFollow @goranai.daily.\n\n#dogs #bengaluru #indianstartup #ainews",
       "scheduled_at": "2026-12-30T18:00:00+05:30",
+      "ai_label": true,
+      "status": "scheduled",
+      "attempts": 0
+    },
+    {
+      "slug": "gemini-live-chores",
+      "title": "Give your chores to your phone",
+      "caption": "Google's new Gemini Live can take a few jobs at once, just from you talking.\n\nTry: \"Move my dinner to Friday, track my parcel, and reply to that email.\" It keeps working after you hang up.\n\nIt's free on Android and iPhone for adults. Honest part: some features need setup or a paid plan, and Google says to supervise it closely.\n\nWhat would you hand over first?\n\nFollow @goranai.daily.\n\n#gemini #googleai #aitools #ainews",
+      "scheduled_at": "2026-12-31T12:00:00+05:30",
+      "ai_label": true,
+      "status": "scheduled",
+      "attempts": 0
+    },
+    {
+      "slug": "pause-word",
+      "title": "Pause this and the word disappears",
+      "caption": "Pause this video and the word disappears. Play it, and you can read it again.\n\nEvery frame is only random dots. The dots inside the word move up, the rest move down, and your brain groups what moves together. It is called common fate.\n\nBy default, Google's Gemini looks at a video one frame a second. One frame of this is just noise, so AI can miss the word.\n\nHonest part: that is the default setting for short clips. Newer Gemini models can look closer at fast movement. We did not run this video through Gemini.\n\nA second word is hiding at the end. What do you see? Tell us in the comments.\n\nFollow @goranai.daily.\n\n#opticalillusion #ai #gemini #braintest",
+      "scheduled_at": "2026-12-31T18:00:00+05:30",
       "ai_label": true,
       "status": "scheduled",
       "attempts": 0
