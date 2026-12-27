@@ -196,9 +196,43 @@
     "github.com/browser-use/browser-use": "2026-12-19T17:24:15.638464+00:00",
     "d714817ae2f9": "2026-12-20T17:34:09.349341+00:00",
     "techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt": "2026-12-20T17:34:09.349344+00:00",
-    "theme:summarizing a long document": "2026-12-24T15:01:08.518883+00:00"
+    "theme:summarizing a long document": "2026-12-24T15:01:08.518883+00:00",
+    "bafa0df746f3": "2026-12-27T15:01:07.006403+00:00",
+    "36d32a9286bb": "2026-12-27T15:01:08.814338+00:00",
+    "69777405d55f": "2026-12-27T15:01:11.169855+00:00",
+    "278b46be5970": "2026-12-27T15:01:13.420447+00:00",
+    "dd87d41dc2fa": "2026-12-27T15:01:45.569937+00:00",
+    "theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update": "2026-12-27T15:01:45.569941+00:00"
   },
-  "pending": null,
+  "pending": {
+    "dir": "2026-12-27-rabbit-r1-gets-a-rebirth-with-os3-softwa",
+    "status": "generated",
+    "format": "tool",
+    "design": "C_editorial",
+    "title": "Rabbit R1 gets a ‘rebirth’ with OS3 software overhaul",
+    "url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update",
+    "source_name": "The Verge",
+    "hook": "Your R1 gadget now lasts 30 to 40 hours on standby",
+    "hook_style": "specific",
+    "hook_score": 4,
+    "caption": "The R1 is now a voice remote for AI helpers on your computers\n\nSave this post if you want to check back on how the OS3 rebirth turns out.\n\nSource: theverge.com/ai-artificial-intelligence/106…\n\n#AI #RabbitR1 #AIGadgets #TechNews #AIAgents",
+    "slide_titles": [
+      "Your R1 gadget now lasts 30 to 40 hours on standby",
+      "The R1 let people down",
+      "OS3 is a new brain for the R1",
+      "Helpers that use your own files",
+      "How it works, as described",
+      "Three things the article states",
+      "Know the limits first",
+      "The R1 is now a voice remote for AI helpers on your computers"
+    ],
+    "thumb": "docs/thumbs/2026-12-27-rabbit-r1-gets-a-rebirth-with-os3-softwa.jpg",
+    "preview": "docs/previews/2026-12-27-rabbit-r1-gets-a-rebirth-with-os3-softwa.jpg",
+    "slides": 8,
+    "reel": false,
+    "created_at": "2026-12-27T15:01:45.569913+00:00",
+    "carousel_id": "18034825139734372"
+  },
   "failures": 0,
   "runs": [
     {
@@ -932,6 +966,44 @@
       "status": "ok",
       "posts_updated": 5,
       "at": "2026-12-27T10:07:57.122763+00:00"
+    },
+    {
+      "type": "generate",
+      "at": "2026-12-27T15:00:45.364704+00:00",
+      "status": "generated",
+      "attempts": [
+        []
+      ],
+      "tokens": {
+        "input": 2244,
+        "output": 1036,
+        "cache_read": 0
+      },
+      "format_requested": "tool",
+      "sources": {
+        "Hacker News": 28,
+        "GitHub": 79,
+        "Hugging Face Papers": 25,
+        "OpenAI": 3,
+        "Product Hunt": 8,
+        "The Verge": 7,
+        "TechCrunch": 13,
+        "Wired": 8,
+        "The Decoder": 10,
+        "Ars Technica": 2,
+        "MIT Technology Review": 2
+      },
+      "candidates": 8,
+      "format": "tool",
+      "item": {
+        "title": "Rabbit R1 gets a ‘rebirth’ with OS3 software overhaul",
+        "source": "The Verge",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update"
+      },
+      "design": "C_editorial",
+      "hook": "Your R1 gadget now lasts 30 to 40 hours on standby",
+      "dir": "2026-12-27-rabbit-r1-gets-a-rebirth-with-os3-softwa",
+      "cost_usd": 0.0148
     }
   ],
   "followers": [
@@ -1018,7 +1090,7 @@
     {
       "date": "2026-12-27",
       "followers": 0,
-      "media": 14
+      "media": 15
     }
   ],
   "meta": {
@@ -1048,7 +1120,7 @@
       "dedupe_days": 60
     },
     "handle": "@goranai.daily",
-    "updated_at": "2026-12-27T10:07:57.122783+00:00",
+    "updated_at": "2026-12-27T15:01:46.063654+00:00",
     "insights_error": "Instagram API error 10/None (HTTP 400): (#10) Application does not have permission for this action"
   },
   "reel_queue": [
