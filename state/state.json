@@ -1090,7 +1090,7 @@
     {
       "date": "2026-12-27",
       "followers": 0,
-      "media": 15
+      "media": 16
     }
   ],
   "meta": {
@@ -1120,7 +1120,7 @@
       "dedupe_days": 60
     },
     "handle": "@goranai.daily",
-    "updated_at": "2026-12-27T15:01:46.063654+00:00",
+    "updated_at": "2026-12-27T16:22:42.377606+00:00",
     "insights_error": "Instagram API error 10/None (HTTP 400): (#10) Application does not have permission for this action"
   },
   "reel_queue": [
