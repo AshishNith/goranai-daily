@@ -290,6 +290,42 @@ ok("publish: children + caption sent", car[2]["children"].count(",") == 7 and ca
 n = len(calls)
 publish.publish_carousel("123", "tok", urls, "caption", pending)
 ok("publish: rerun after success does nothing (no double post)", len(calls) == n and pending["media_id"] == "media1")
+# Instagram answers media_publish with an error although the post went live (27 and 28 Dec 2026)
+_live, _old_sleep = [], publish.time.sleep
+
+
+def _erroring_call(method, path, token, retries=3, **params):
+    if path.endswith("/media_publish"):
+        calls.append((method, path, params))
+        raise publish.IGError({"error": {"code": 4, "error_subcode": 2207051, "message": "Application request limit reached"}}, 403)
+    if method == "GET" and path.endswith("/media"):
+        return {"data": _live}
+    return fake_call(method, path, token, retries, **params)
+
+
+def _publish_count():
+    return sum(c[1].endswith("/media_publish") for c in calls)
+
+
+publish._call, publish.time.sleep = _erroring_call, lambda s: None
+try:
+    _ts = lambda ago: datetime.fromtimestamp(datetime.now().timestamp() - ago, timezone.utc).strftime("%Y-%m-%dT%H:%M:%S+0000")  # noqa: E731
+    _live[:] = [{"id": "live1", "caption": "caption", "timestamp": _ts(0), "permalink": "x"}]
+    _p, _n = {}, _publish_count()
+    publish.publish_carousel("123", "tok", urls, "caption", _p)
+    ok("publish: error, but live -> counted as posted, one attempt", _p.get("media_id") == "live1"
+       and "2207051" in _p.get("publish_warning", "") and _publish_count() == _n + 1, str(_p))
+    _r = publish.publish_reel("123", "tok", "https://x/reel.mp4", "caption")
+    ok("reel: error, but live -> counted as posted", _r["reel_id"] == "live1" and "publish_warning" in _r, str(_r))
+    for _why, _m in (("other caption", {"caption": "old", "timestamp": _ts(0)}), ("old post", {"caption": "caption", "timestamp": _ts(9000)})):
+        _live[:] = [{"id": "x", **_m}]
+        try:
+            publish.publish_carousel("123", "tok", urls, "caption", {})
+            ok(f"publish: error and not live ({_why}) stays an error", False)
+        except publish.IGError:
+            ok(f"publish: error and not live ({_why}) stays an error", True)
+finally:
+    publish._call, publish.time.sleep = fake_call, _old_sleep
 try:
     publish.publish_carousel("123", "tok", urls[:1], "c", {})
     ok("publish: 1 image rejected", False)

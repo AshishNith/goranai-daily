@@ -190,6 +190,34 @@
       "slides": 8,
       "permalink": "https://www.instagram.com/p/DhdNDx3lpCi/",
       "posted_at": "2026-12-27T15:02:54+00:00"
+    },
+    {
+      "dir": "2026-12-28-i-m-ready-to-hand-my-inbox-over-to-ai",
+      "format": "news",
+      "design": "B_neutral",
+      "title": "I’m ready to hand my inbox over to AI",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1062169/gmail-ai-inbox-meta-muse-chatgpt-dots-agents",
+      "source_name": "The Verge",
+      "hook": "Gmail's AI Inbox turns your email into a to-do list",
+      "hook_style": "specific",
+      "hook_score": 3,
+      "caption": "Gmail's AI Inbox turns your email into a to-do list\n\nSave this post to remember what to look for in your Gmail.\n\nSource: theverge.com/ai-artificial-intelligence/106…\n\n#AI #Gmail #Email #Productivity #AIAgents",
+      "slide_titles": [
+        "Gmail's AI Inbox turns your email into a to-do list",
+        "A writer handed her inbox to AI",
+        "Email is a chore you repeat",
+        "A list replaces the pile",
+        "What you can do with it",
+        "Check these facts in the article",
+        "What is still unclear",
+        "Gmail's AI Inbox turns your email into a to-do list"
+      ],
+      "thumb": "docs/thumbs/2026-12-28-i-m-ready-to-hand-my-inbox-over-to-ai.jpg",
+      "preview": "docs/previews/2026-12-28-i-m-ready-to-hand-my-inbox-over-to-ai.jpg",
+      "slides": 8,
+      "permalink": "https://www.instagram.com/p/Dhfx0FPjikR/",
+      "posted_at": "2026-12-28T15:02:28+00:00",
+      "publish_warning": "Instagram API error 4/2207051 (HTTP 403): Application request limit reached"
     }
   ],
   "seen": {
@@ -233,35 +261,7 @@
     "a99654489733": "2026-12-28T15:01:38.392459+00:00",
     "theverge.com/ai-artificial-intelligence/1062169/gmail-ai-inbox-meta-muse-chatgpt-dots-agents": "2026-12-28T15:01:38.392463+00:00"
   },
-  "pending": {
-    "dir": "2026-12-28-i-m-ready-to-hand-my-inbox-over-to-ai",
-    "status": "generated",
-    "format": "news",
-    "design": "B_neutral",
-    "title": "I’m ready to hand my inbox over to AI",
-    "url": "https://www.theverge.com/ai-artificial-intelligence/1062169/gmail-ai-inbox-meta-muse-chatgpt-dots-agents",
-    "source_name": "The Verge",
-    "hook": "Gmail's AI Inbox turns your email into a to-do list",
-    "hook_style": "specific",
-    "hook_score": 3,
-    "caption": "Gmail's AI Inbox turns your email into a to-do list\n\nSave this post to remember what to look for in your Gmail.\n\nSource: theverge.com/ai-artificial-intelligence/106…\n\n#AI #Gmail #Email #Productivity #AIAgents",
-    "slide_titles": [
-      "Gmail's AI Inbox turns your email into a to-do list",
-      "A writer handed her inbox to AI",
-      "Email is a chore you repeat",
-      "A list replaces the pile",
-      "What you can do with it",
-      "Check these facts in the article",
-      "What is still unclear",
-      "Gmail's AI Inbox turns your email into a to-do list"
-    ],
-    "thumb": "docs/thumbs/2026-12-28-i-m-ready-to-hand-my-inbox-over-to-ai.jpg",
-    "preview": "docs/previews/2026-12-28-i-m-ready-to-hand-my-inbox-over-to-ai.jpg",
-    "slides": 8,
-    "reel": false,
-    "created_at": "2026-12-28T15:01:38.392430+00:00",
-    "carousel_id": "18035061173734372"
-  },
+  "pending": null,
   "failures": 0,
   "runs": [
     {
@@ -1083,6 +1083,13 @@
       "hook": "Gmail's AI Inbox turns your email into a to-do list",
       "dir": "2026-12-28-i-m-ready-to-hand-my-inbox-over-to-ai",
       "cost_usd": 0.0143
+    },
+    {
+      "type": "publish",
+      "status": "published",
+      "hook": "Gmail's AI Inbox turns your email into a to-do list",
+      "permalink": "https://www.instagram.com/p/Dhfx0FPjikR/",
+      "at": "2026-12-28T16:07:13.152716+00:00"
     }
   ],
   "followers": [
@@ -1204,7 +1211,7 @@
       "dedupe_days": 60
     },
     "handle": "@goranai.daily",
-    "updated_at": "2026-12-28T15:01:39.377418+00:00",
+    "updated_at": "2026-12-28T16:07:13.153717+00:00",
     "insights_error": "Instagram API error 10/None (HTTP 400): (#10) Application does not have permission for this action"
   },
   "reel_queue": [

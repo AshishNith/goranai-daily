@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import time
+from datetime import datetime
 
 import requests
 
@@ -87,6 +88,37 @@ def quota(ig_user: str, token: str) -> dict:
     return (r.get("data") or [{}])[0]
 
 
+def _find_live(ig_user: str, token: str, caption: str, since: float) -> dict | None:
+    """The post with this caption that went live after `since`, or None. Reads only."""
+    for m in _call("GET", f"{ig_user}/media", token, fields="id,permalink,caption,timestamp", limit=5).get("data", []):
+        try:
+            at = datetime.strptime(m.get("timestamp", ""), "%Y-%m-%dT%H:%M:%S%z").timestamp()
+        except ValueError:
+            continue
+        if at >= since and (m.get("caption") or "").split() == caption.split():
+            return m
+    return None
+
+
+def _publish_container(ig_user: str, token: str, container: str, caption: str) -> tuple[str, str]:
+    """media_publish, once. Instagram sometimes answers with an error (4/2207051 on 27 and 28 Dec 2026) although the
+    post went live; then the live post is used, so that nothing is posted twice. Returns (media id, warning)."""
+    since = time.time() - 60
+    try:
+        return _call("POST", f"{ig_user}/media_publish", token, retries=0, creation_id=container)["id"], ""
+    except (IGError, requests.RequestException) as e:
+        for wait in (10, 20, 30):
+            time.sleep(wait)
+            try:
+                live = _find_live(ig_user, token, caption, since)
+            except Exception:  # noqa: BLE001  the first error is the one to report
+                continue
+            if live:
+                print(f"WARNING: the post is live, but Instagram answered: {e}")
+                return live["id"], str(e)[:300]
+        raise
+
+
 def publish_carousel(ig_user: str, token: str, image_urls: list[str], caption: str, pending: dict) -> dict:
     """Publish; `pending` is mutated with container ids so a rerun can resume instead of double-posting."""
     if not 2 <= len(image_urls) <= 10:
@@ -104,7 +136,9 @@ def publish_carousel(ig_user: str, token: str, image_urls: list[str], caption: s
                     caption=caption)["id"]
         pending["carousel_id"] = car
     _wait_ready(pending["carousel_id"], token)
-    media = _call("POST", f"{ig_user}/media_publish", token, retries=0, creation_id=pending["carousel_id"])["id"]
+    media, warning = _publish_container(ig_user, token, pending["carousel_id"], caption)
+    if warning:
+        pending["publish_warning"] = warning
     pending["media_id"] = media
     try:
         pending["permalink"] = _call("GET", media, token, fields="permalink").get("permalink", "")
@@ -129,12 +163,12 @@ def create_reel(ig_user: str, token: str, video_url: str, caption: str, cover_ur
 def publish_reel(ig_user: str, token: str, video_url: str, caption: str, cover_url: str = "", ai_label: bool = False) -> dict:
     """Publish a Reel (also shown in the feed). Returns {"reel_id", "reel_permalink"}."""
     container = create_reel(ig_user, token, video_url, caption, cover_url, ai_label)
-    media = _call("POST", f"{ig_user}/media_publish", token, retries=0, creation_id=container)["id"]
+    media, warning = _publish_container(ig_user, token, container, caption)
     try:
         link = _call("GET", media, token, fields="permalink").get("permalink", "")
     except Exception:  # noqa: BLE001
         link = ""
-    return {"reel_id": media, "reel_permalink": link}
+    return {"reel_id": media, "reel_permalink": link, **({"publish_warning": warning} if warning else {})}
 
 
 REEL_METRICS = ("reach", "views", "saved", "shares", "ig_reels_avg_watch_time")      # watch time is in milliseconds
