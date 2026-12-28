@@ -1,16 +1,16 @@
 # @goranai.daily — profile content
 
 ## Instagram fields
-- **Name** (searchable): `GoRan AI Daily | AI News & Tools`
+- **Name** (searchable): `GoRan AI Daily | AI Tools Hindi` (live since 2026-12-28)
 - **Username**: `goranai.daily` (final)
 - **Category** (Creator): `Digital creator` (or `Science & Tech`)
-- **Bio** (max 150 chars, ~130 used):
+- **Bio** (max 150 chars, 124 used, live since 2026-12-28):
 
 ```
-Daily AI news, tools & GitHub repos in 8 swipes.
-Checked against the source. No hype.
+Roz ek AI khabar ya trick, aasan Hinglish mein
+Source check karke. No hype.
+Follow karo, kal wali miss mat karna
 By GoRan AI
-Save what you'll use
 ```
 
 - **Link**: github.com/AshishNith/goranai-daily  (swap for the GoRan AI site when there is one)
