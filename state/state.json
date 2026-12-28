@@ -229,9 +229,39 @@
     "69777405d55f": "2026-12-27T15:01:11.169855+00:00",
     "278b46be5970": "2026-12-27T15:01:13.420447+00:00",
     "dd87d41dc2fa": "2026-12-27T15:01:45.569937+00:00",
-    "theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update": "2026-12-27T15:01:45.569941+00:00"
+    "theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update": "2026-12-27T15:01:45.569941+00:00",
+    "a99654489733": "2026-12-28T15:01:38.392459+00:00",
+    "theverge.com/ai-artificial-intelligence/1062169/gmail-ai-inbox-meta-muse-chatgpt-dots-agents": "2026-12-28T15:01:38.392463+00:00"
   },
-  "pending": null,
+  "pending": {
+    "dir": "2026-12-28-i-m-ready-to-hand-my-inbox-over-to-ai",
+    "status": "generated",
+    "format": "news",
+    "design": "B_neutral",
+    "title": "I’m ready to hand my inbox over to AI",
+    "url": "https://www.theverge.com/ai-artificial-intelligence/1062169/gmail-ai-inbox-meta-muse-chatgpt-dots-agents",
+    "source_name": "The Verge",
+    "hook": "Gmail's AI Inbox turns your email into a to-do list",
+    "hook_style": "specific",
+    "hook_score": 3,
+    "caption": "Gmail's AI Inbox turns your email into a to-do list\n\nSave this post to remember what to look for in your Gmail.\n\nSource: theverge.com/ai-artificial-intelligence/106…\n\n#AI #Gmail #Email #Productivity #AIAgents",
+    "slide_titles": [
+      "Gmail's AI Inbox turns your email into a to-do list",
+      "A writer handed her inbox to AI",
+      "Email is a chore you repeat",
+      "A list replaces the pile",
+      "What you can do with it",
+      "Check these facts in the article",
+      "What is still unclear",
+      "Gmail's AI Inbox turns your email into a to-do list"
+    ],
+    "thumb": "docs/thumbs/2026-12-28-i-m-ready-to-hand-my-inbox-over-to-ai.jpg",
+    "preview": "docs/previews/2026-12-28-i-m-ready-to-hand-my-inbox-over-to-ai.jpg",
+    "slides": 8,
+    "reel": false,
+    "created_at": "2026-12-28T15:01:38.392430+00:00",
+    "carousel_id": "18035061173734372"
+  },
   "failures": 0,
   "runs": [
     {
@@ -1017,6 +1047,42 @@
       "status": "ok",
       "posts_updated": 5,
       "at": "2026-12-28T11:15:15.816254+00:00"
+    },
+    {
+      "type": "generate",
+      "at": "2026-12-28T15:00:45.791593+00:00",
+      "status": "generated",
+      "attempts": [
+        []
+      ],
+      "tokens": {
+        "input": 2097,
+        "output": 1009,
+        "cache_read": 0
+      },
+      "format_requested": "news",
+      "sources": {
+        "GitHub": 79,
+        "Hugging Face Papers": 25,
+        "Product Hunt": 4,
+        "The Verge": 8,
+        "TechCrunch": 11,
+        "Wired": 8,
+        "The Decoder": 9,
+        "Ars Technica": 3,
+        "MIT Technology Review": 2
+      },
+      "candidates": 8,
+      "format": "news",
+      "item": {
+        "title": "I’m ready to hand my inbox over to AI",
+        "source": "The Verge",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1062169/gmail-ai-inbox-meta-muse-chatgpt-dots-agents"
+      },
+      "design": "B_neutral",
+      "hook": "Gmail's AI Inbox turns your email into a to-do list",
+      "dir": "2026-12-28-i-m-ready-to-hand-my-inbox-over-to-ai",
+      "cost_usd": 0.0143
     }
   ],
   "followers": [
@@ -1108,7 +1174,7 @@
     {
       "date": "2026-12-28",
       "followers": 0,
-      "media": 16
+      "media": 21
     }
   ],
   "meta": {
@@ -1138,7 +1204,7 @@
       "dedupe_days": 60
     },
     "handle": "@goranai.daily",
-    "updated_at": "2026-12-28T11:15:15.816276+00:00",
+    "updated_at": "2026-12-28T15:01:39.377418+00:00",
     "insights_error": "Instagram API error 10/None (HTTP 400): (#10) Application does not have permission for this action"
   },
   "reel_queue": [
