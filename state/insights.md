@@ -1,8 +1,8 @@
 # GoRan AI Daily: insights
 
-_Updated 2026-12-27 10:07 UTC_
+_Updated 2026-12-28 11:15 UTC_
 
-Followers: **0** · Posts: **14**
+Followers: **0** · Posts: **16**
 
 ## Reels (best first)
 
@@ -17,13 +17,14 @@ Followers: **0** · Posts: **14**
 | 2026-12-26 | Can ChatGPT read your lips? | - | - | - | - | - | - | 0 | 0 |
 | 2026-12-26 | He asked ChatGPT about stocks | - | - | - | - | - | - | 0 | 0 |
 | 2026-12-27 | The AI agents that planned a wedding | - | - | - | - | - | - | 0 | 0 |
+| 2026-12-27 | ChatGPT spotted his stroke | - | - | - | - | - | - | 0 | 0 |
 
 ## Design leaderboard (save+share rate = (saves+shares)/reach)
 
 | Design | Posts | Measured | Save+share rate |
 |---|---|---|---|
 | D_photo | 2 | 0 | 0.00% |
-| C_editorial | 1 | 0 | 0.00% |
+| C_editorial | 2 | 0 | 0.00% |
 | B_neutral | 1 | 0 | 0.00% |
 | A_neon | 1 | 0 | 0.00% |
 
@@ -41,6 +42,7 @@ Followers: **0** · Posts: **14**
 
 | Date | Format | Design | Hook | Reach | Saves | Shares | Likes |
 |---|---|---|---|---|---|---|---|
+| 2026-12-27 | tool | C_editorial | Your R1 gadget now lasts 30 to 40 hours on standby | - | - | - | - |
 | 2026-12-24 | prompt_tips | D_photo | 5 prompt tricks for better document summaries | - | - | - | 0 |
 | 2026-12-20 | tool | A_neon | 15 new voices join ChatGPT voice mode | - | - | - | 1 |
 | 2026-12-19 | repo | B_neutral | 123,905 stars for an AI that browses the web | - | - | - | 0 |

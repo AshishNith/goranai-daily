@@ -29,7 +29,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2026-12-27T10:07:36.578126+00:00"
+        "fetched_at": "2026-12-28T11:14:49.331850+00:00"
       }
     },
     {
@@ -62,7 +62,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2026-12-27T10:07:37.927070+00:00"
+        "fetched_at": "2026-12-28T11:14:50.860468+00:00"
       }
     },
     {
@@ -95,7 +95,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2026-12-27T10:07:39.141291+00:00"
+        "fetched_at": "2026-12-28T11:14:52.358179+00:00"
       }
     },
     {
@@ -128,7 +128,7 @@
       "metrics": {
         "likes": 1,
         "comments": 0,
-        "fetched_at": "2026-12-27T10:07:40.330536+00:00"
+        "fetched_at": "2026-12-28T11:14:53.833794+00:00"
       }
     },
     {
@@ -161,7 +161,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2026-12-27T10:07:41.530556+00:00"
+        "fetched_at": "2026-12-28T11:14:55.322462+00:00"
       }
     },
     {
@@ -1011,6 +1011,12 @@
       "permalink": "https://www.instagram.com/p/DhdNDx3lpCi/",
       "at": "2026-12-27T15:02:54+00:00",
       "note": "recorded by hand: Instagram published it but answered with a rate-limit error"
+    },
+    {
+      "type": "insights",
+      "status": "ok",
+      "posts_updated": 5,
+      "at": "2026-12-28T11:15:15.816254+00:00"
     }
   ],
   "followers": [
@@ -1098,6 +1104,11 @@
       "date": "2026-12-27",
       "followers": 0,
       "media": 16
+    },
+    {
+      "date": "2026-12-28",
+      "followers": 0,
+      "media": 16
     }
   ],
   "meta": {
@@ -1127,7 +1138,7 @@
       "dedupe_days": 60
     },
     "handle": "@goranai.daily",
-    "updated_at": "2026-12-27T16:22:42.377606+00:00",
+    "updated_at": "2026-12-28T11:15:15.816276+00:00",
     "insights_error": "Instagram API error 10/None (HTTP 400): (#10) Application does not have permission for this action"
   },
   "reel_queue": [
@@ -1152,7 +1163,7 @@
       "metrics": {
         "likes": 1,
         "comments": 0,
-        "fetched_at": "2026-12-27T10:07:43.098085+00:00"
+        "fetched_at": "2026-12-28T11:14:57.444897+00:00"
       }
     },
     {
@@ -1168,7 +1179,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2026-12-27T10:07:45.753450+00:00"
+        "fetched_at": "2026-12-28T11:14:59.214580+00:00"
       }
     },
     {
@@ -1185,7 +1196,7 @@
       "metrics": {
         "likes": 3,
         "comments": 0,
-        "fetched_at": "2026-12-27T10:07:47.128895+00:00"
+        "fetched_at": "2026-12-28T11:15:01.459687+00:00"
       }
     },
     {
@@ -1202,7 +1213,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2026-12-27T10:07:49.489498+00:00"
+        "fetched_at": "2026-12-28T11:15:04.345623+00:00"
       }
     },
     {
@@ -1219,7 +1230,7 @@
       "metrics": {
         "likes": 1,
         "comments": 0,
-        "fetched_at": "2026-12-27T10:07:50.935209+00:00"
+        "fetched_at": "2026-12-28T11:15:06.211871+00:00"
       }
     },
     {
@@ -1236,7 +1247,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2026-12-27T10:07:52.428482+00:00"
+        "fetched_at": "2026-12-28T11:15:08.099383+00:00"
       }
     },
     {
@@ -1253,7 +1264,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2026-12-27T10:07:54.230592+00:00"
+        "fetched_at": "2026-12-28T11:15:10.436482+00:00"
       }
     },
     {
@@ -1270,7 +1281,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2026-12-27T10:07:55.767654+00:00"
+        "fetched_at": "2026-12-28T11:15:12.236422+00:00"
       }
     },
     {
@@ -1287,7 +1298,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2026-12-27T10:07:57.122704+00:00"
+        "fetched_at": "2026-12-28T11:15:14.007387+00:00"
       }
     },
     {
@@ -1300,7 +1311,12 @@
       "attempts": 1,
       "reel_id": "18128794180932519",
       "reel_permalink": "https://www.instagram.com/reel/Dhc7n4lT4WE/",
-      "posted_at": "2026-12-27T12:30:21.237768+00:00"
+      "posted_at": "2026-12-27T12:30:21.237768+00:00",
+      "metrics": {
+        "likes": 0,
+        "comments": 0,
+        "fetched_at": "2026-12-28T11:15:15.816187+00:00"
+      }
     },
     {
       "slug": "fog-vision",
