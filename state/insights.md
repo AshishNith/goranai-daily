@@ -1,8 +1,8 @@
 # GoRan AI Daily: insights
 
-_Updated 2026-12-28 11:15 UTC_
+_Updated 2026-12-29 10:48 UTC_
 
-Followers: **0** · Posts: **16**
+Followers: **0** · Posts: **22**
 
 ## Reels (best first)
 
@@ -11,6 +11,7 @@ Followers: **0** · Posts: **16**
 | 2026-12-24 | The robot that beat a badminton champion | - | - | - | - | - | - | 3 | 0 |
 | 2026-12-22 | AI on your laptop | - | - | - | - | - | - | 1 | 0 |
 | 2026-12-25 | 82, in bed, and running a laptop by voice | - | - | - | - | - | - | 1 | 0 |
+| 2026-12-28 | A free website that sharpens a foggy road | - | - | - | - | - | - | 1 | 0 |
 | 2026-12-24 | Job application gaps | - | - | - | - | - | - | 0 | 0 |
 | 2026-12-24 | The engineer who bills the government | - | - | - | - | - | - | 0 | 0 |
 | 2026-12-25 | The voice that isn't your son | - | - | - | - | - | - | 0 | 0 |
@@ -25,7 +26,7 @@ Followers: **0** · Posts: **16**
 |---|---|---|---|
 | D_photo | 2 | 0 | 0.00% |
 | C_editorial | 2 | 0 | 0.00% |
-| B_neutral | 1 | 0 | 0.00% |
+| B_neutral | 2 | 0 | 0.00% |
 | A_neon | 1 | 0 | 0.00% |
 
 ## Hook style
@@ -42,6 +43,7 @@ Followers: **0** · Posts: **16**
 
 | Date | Format | Design | Hook | Reach | Saves | Shares | Likes |
 |---|---|---|---|---|---|---|---|
+| 2026-12-28 | news | B_neutral | Gmail's AI Inbox turns your email into a to-do lis | - | - | - | - |
 | 2026-12-27 | tool | C_editorial | Your R1 gadget now lasts 30 to 40 hours on standby | - | - | - | - |
 | 2026-12-24 | prompt_tips | D_photo | 5 prompt tricks for better document summaries | - | - | - | 0 |
 | 2026-12-20 | tool | A_neon | 15 new voices join ChatGPT voice mode | - | - | - | 1 |

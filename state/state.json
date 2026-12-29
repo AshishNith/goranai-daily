@@ -29,7 +29,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2026-12-28T11:14:49.331850+00:00"
+        "fetched_at": "2026-12-29T10:48:26.654865+00:00"
       }
     },
     {
@@ -62,7 +62,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2026-12-28T11:14:50.860468+00:00"
+        "fetched_at": "2026-12-29T10:48:27.902131+00:00"
       }
     },
     {
@@ -95,7 +95,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2026-12-28T11:14:52.358179+00:00"
+        "fetched_at": "2026-12-29T10:48:28.846090+00:00"
       }
     },
     {
@@ -128,7 +128,7 @@
       "metrics": {
         "likes": 1,
         "comments": 0,
-        "fetched_at": "2026-12-28T11:14:53.833794+00:00"
+        "fetched_at": "2026-12-29T10:48:30.752563+00:00"
       }
     },
     {
@@ -161,7 +161,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2026-12-28T11:14:55.322462+00:00"
+        "fetched_at": "2026-12-29T10:48:31.734685+00:00"
       }
     },
     {
@@ -1090,6 +1090,12 @@
       "hook": "Gmail's AI Inbox turns your email into a to-do list",
       "permalink": "https://www.instagram.com/p/Dhfx0FPjikR/",
       "at": "2026-12-28T16:07:13.152716+00:00"
+    },
+    {
+      "type": "insights",
+      "status": "ok",
+      "posts_updated": 5,
+      "at": "2026-12-29T10:48:44.404008+00:00"
     }
   ],
   "followers": [
@@ -1182,6 +1188,11 @@
       "date": "2026-12-28",
       "followers": 0,
       "media": 21
+    },
+    {
+      "date": "2026-12-29",
+      "followers": 0,
+      "media": 22
     }
   ],
   "meta": {
@@ -1211,7 +1222,7 @@
       "dedupe_days": 60
     },
     "handle": "@goranai.daily",
-    "updated_at": "2026-12-28T16:07:13.153717+00:00",
+    "updated_at": "2026-12-29T10:48:44.404040+00:00",
     "insights_error": "Instagram API error 10/None (HTTP 400): (#10) Application does not have permission for this action"
   },
   "reel_queue": [
@@ -1236,7 +1247,7 @@
       "metrics": {
         "likes": 1,
         "comments": 0,
-        "fetched_at": "2026-12-28T11:14:57.444897+00:00"
+        "fetched_at": "2026-12-29T10:48:32.885166+00:00"
       }
     },
     {
@@ -1252,7 +1263,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2026-12-28T11:14:59.214580+00:00"
+        "fetched_at": "2026-12-29T10:48:33.923675+00:00"
       }
     },
     {
@@ -1269,7 +1280,7 @@
       "metrics": {
         "likes": 3,
         "comments": 0,
-        "fetched_at": "2026-12-28T11:15:01.459687+00:00"
+        "fetched_at": "2026-12-29T10:48:35.001395+00:00"
       }
     },
     {
@@ -1286,7 +1297,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2026-12-28T11:15:04.345623+00:00"
+        "fetched_at": "2026-12-29T10:48:36.112495+00:00"
       }
     },
     {
@@ -1303,7 +1314,7 @@
       "metrics": {
         "likes": 1,
         "comments": 0,
-        "fetched_at": "2026-12-28T11:15:06.211871+00:00"
+        "fetched_at": "2026-12-29T10:48:37.283281+00:00"
       }
     },
     {
@@ -1320,7 +1331,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2026-12-28T11:15:08.099383+00:00"
+        "fetched_at": "2026-12-29T10:48:38.615810+00:00"
       }
     },
     {
@@ -1337,7 +1348,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2026-12-28T11:15:10.436482+00:00"
+        "fetched_at": "2026-12-29T10:48:39.721496+00:00"
       }
     },
     {
@@ -1354,7 +1365,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2026-12-28T11:15:12.236422+00:00"
+        "fetched_at": "2026-12-29T10:48:40.964144+00:00"
       }
     },
     {
@@ -1371,7 +1382,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2026-12-28T11:15:14.007387+00:00"
+        "fetched_at": "2026-12-29T10:48:42.214854+00:00"
       }
     },
     {
@@ -1388,7 +1399,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2026-12-28T11:15:15.816187+00:00"
+        "fetched_at": "2026-12-29T10:48:43.290803+00:00"
       }
     },
     {
@@ -1401,7 +1412,12 @@
       "attempts": 1,
       "reel_id": "18672337156055567",
       "reel_permalink": "https://www.instagram.com/reel/DhfgaOHgNlL/",
-      "posted_at": "2026-12-28T12:30:16.567417+00:00"
+      "posted_at": "2026-12-28T12:30:16.567417+00:00",
+      "metrics": {
+        "likes": 1,
+        "comments": 0,
+        "fetched_at": "2026-12-29T10:48:44.403932+00:00"
+      }
     },
     {
       "slug": "helmet-challan",
