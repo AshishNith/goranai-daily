@@ -207,30 +207,49 @@ def publish_cmd() -> int:
     return 0
 
 
-def check_cmd() -> int:
-    """Everything except the last step: Instagram fetches and accepts each waiting Reel, nothing appears on the page."""
-    sys.path.insert(0, str(Path(__file__).resolve().parent))
-    from concurrent.futures import ThreadPoolExecutor  # noqa: PLC0415
+def _fingerprint(q: dict, video_url: str) -> str:
+    """Changes when the caption or the video file changes, so only new or changed Reels are checked again."""
+    import zlib  # noqa: PLC0415
 
+    import requests  # noqa: PLC0415
+
+    size = requests.head(video_url, timeout=15, allow_redirects=True).headers.get("content-length", "?")
+    return f"{zlib.crc32(q['caption'].encode())}-{size}"
+
+
+def check_cmd() -> int:
+    """Everything except the last step: Instagram fetches and accepts each waiting Reel, nothing appears on the page.
+    Each Reel is checked once ("accepted" in the queue), and the check stops at Meta's request limit (error 4):
+    three full checks in one evening used it up on 30 December 2026."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
     from pipeline import config, publish  # noqa: PLC0415
 
-    def one(q: dict) -> bool:
+    state = _load()
+    todo = [q for q in state.get("reel_queue", []) if q.get("status") == "scheduled"]
+    good = 0
+    for q in todo:
         base = f"https://raw.githubusercontent.com/{config.env('GITHUB_REPOSITORY')}/{MEDIA_BRANCH}/{q['slug']}"
         label = q.get("ai_label", True)
         try:
             publish.wait_for_urls([f"{base}.mp4"], video=True)
+            mark = _fingerprint(q, f"{base}.mp4")
+            if q.get("accepted") == mark:
+                print(f"CHECK OK: '{q['slug']}' was accepted earlier")
+                good += 1
+                continue
             publish.wait_for_urls([f"{base}.jpg"])
             publish.create_reel(config.env("IG_USER_ID"), config.env("IG_ACCESS_TOKEN"), f"{base}.mp4", q["caption"],
                                 f"{base}.jpg", ai_label=label)
         except Exception as e:  # noqa: BLE001
             print(f"CHECK FAILED: {q['slug']}: {str(e)[:300]}")
-            return False
+            if getattr(e, "code", None) == 4:
+                print("Meta's request limit is reached: stopping. Try again in an hour; the Reels themselves may be fine.")
+                break
+            continue
+        q["accepted"] = mark
+        good += 1
         print(f"CHECK OK: Instagram accepted '{q['slug']}' (AI label: {label})")
-        return True
-
-    todo = [q for q in _load().get("reel_queue", []) if q.get("status") == "scheduled"]
-    with ThreadPoolExecutor(3) as pool:
-        good = sum(pool.map(one, todo))
+    _save(state)
     print(f"{good} of {len(todo)} waiting Reels accepted. Nothing was posted.")
     return 0 if good == len(todo) else 1
 

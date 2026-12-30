@@ -1482,7 +1482,8 @@
       "scheduled_at": "2026-12-31T09:00:00+05:30",
       "ai_label": true,
       "status": "scheduled",
-      "attempts": 0
+      "attempts": 0,
+      "accepted": "3620406507-9061231"
     },
     {
       "slug": "blr-bheed",
@@ -1491,7 +1492,8 @@
       "scheduled_at": "2026-12-31T12:00:00+05:30",
       "ai_label": true,
       "status": "scheduled",
-      "attempts": 0
+      "attempts": 0,
+      "accepted": "4258354926-9943591"
     },
     {
       "slug": "gpt-399",
@@ -1500,7 +1502,8 @@
       "scheduled_at": "2026-12-31T15:00:00+05:30",
       "ai_label": true,
       "status": "scheduled",
-      "attempts": 0
+      "attempts": 0,
+      "accepted": "1009828489-7755192"
     },
     {
       "slug": "pause-word",
@@ -1517,7 +1520,7 @@
       "caption": "Yeh chai ki tapri photo nahi hai. Yeh AI ke likhe code se bani hai.\n\nPehla version ek dabba tha. Phir yeh 6 shabd diye:\n\n1. Real shapes: ketli, glass, kulhad\n2. Real texture: purani lakdi, ghisa hua paint\n3. Rain: geeli sadak, paani mein parchhaai\n4. Tube light: raat, thandi safed roshni\n5. Steam: patile aur glass se bhaap\n6. Film look: peeche ki lights dhundhli, halka grain\n\nTrick: AI ko \"achha banao\" mat bolo. Jo cheez chahiye, uska naam bolo.\n\nSach yeh bhi hai: ek baar mein perfect nahi bana. Har shabd ke baad picture dekhi, galti batayi, phir theek karwaya. 3D software: Blender (free).\n\nSave kar lo, aur batao agla kya banayein?\n\n#aitools #blender3d #prompt #chai #hinglish",
       "scheduled_at": "2026-12-31T18:00:00+05:30",
       "ai_label": true,
-      "status": "dropped",
+      "status": "scheduled",
       "attempts": 0
     },
     {
@@ -1527,7 +1530,8 @@
       "scheduled_at": "2026-12-31T21:00:00+05:30",
       "ai_label": true,
       "status": "scheduled",
-      "attempts": 0
+      "attempts": 0,
+      "accepted": "128846688-10921179"
     },
     {
       "slug": "grocery-list",
@@ -1536,7 +1540,8 @@
       "scheduled_at": "2027-01-01T09:00:00+05:30",
       "ai_label": true,
       "status": "scheduled",
-      "attempts": 0
+      "attempts": 0,
+      "accepted": "1477813679-2028009"
     },
     {
       "slug": "train-map",
@@ -1545,7 +1550,8 @@
       "scheduled_at": "2027-01-01T15:00:00+05:30",
       "ai_label": true,
       "status": "scheduled",
-      "attempts": 0
+      "attempts": 0,
+      "accepted": "2036654710-8074354"
     },
     {
       "slug": "photo-2007",
@@ -1554,7 +1560,8 @@
       "scheduled_at": "2027-01-01T18:00:00+05:30",
       "ai_label": true,
       "status": "scheduled",
-      "attempts": 0
+      "attempts": 0,
+      "accepted": "4292437749-9087537"
     },
     {
       "slug": "no-lawyer",
@@ -1563,7 +1570,8 @@
       "scheduled_at": "2027-01-02T09:00:00+05:30",
       "ai_label": true,
       "status": "scheduled",
-      "attempts": 0
+      "attempts": 0,
+      "accepted": "3247362401-7611737"
     },
     {
       "slug": "ai-gives-in",
@@ -1572,7 +1580,8 @@
       "scheduled_at": "2027-01-02T15:00:00+05:30",
       "ai_label": true,
       "status": "scheduled",
-      "attempts": 0
+      "attempts": 0,
+      "accepted": "3646473722-2288935"
     },
     {
       "slug": "dogs-cancer",

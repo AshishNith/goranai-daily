@@ -117,7 +117,7 @@ jobs:
         run: gh workflow run post.yml -f scheduled=true
 
       - name: Open an issue if the run failed
-        if: failure()
+        if: failure() && inputs.mode != 'check'      # a failed check is not a missed post
         run: |
           gh label create automation --color BFD4F2 --description "Opened by the daily bot" 2>/dev/null || true
           gh issue create --label automation --title "Scheduled Reel failed ($(date -u +%F))" \

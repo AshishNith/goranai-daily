@@ -16,6 +16,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -123,13 +124,21 @@ def push_media() -> None:
         for f in (ROOT / "final").glob("*"):
             if f.suffix in (".mp4", ".jpg"):
                 shutil.copy(f, d / f.name)
-        run = lambda *a: subprocess.run(["git", *a], cwd=d, check=True, capture_output=True, text=True)  # noqa: E731
+        def run(*a: str, tries: int = 1) -> None:
+            for n in range(tries):
+                r = subprocess.run(["git", *a], cwd=d, capture_output=True, text=True)
+                if r.returncode == 0:
+                    return
+                print(f"git {a[0]} failed ({n + 1}/{tries}): {r.stderr.strip()[-400:]}", flush=True)
+                time.sleep(15 if n + 1 < tries else 0)
+            raise SystemExit(1)
+
         run("init", "-q", "-b", "reels-media")
         run("config", "user.name", "goranai-daily-bot")
         run("config", "user.email", "bot@users.noreply.github.com")
         run("add", "-A")
         run("commit", "-q", "-m", "Reels media")
-        run("push", "-q", "-f", remote, "reels-media:reels-media")
+        run("-c", "http.postBuffer=524288000", "push", "-q", "-f", remote, "reels-media:reels-media", tries=3)
     print("pushed reels-media")
 
 

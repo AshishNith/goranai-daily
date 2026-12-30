@@ -477,4 +477,38 @@ s_["reel_queue"][1]["scheduled_at"] = at(22, 18).isoformat()
 ok("reel gate: only one run rests", _gate(s_, at(22, 12, 1), other="1") == (False, 0))
 ok("reel gate: nothing left to post", _gate({"reel_queue": []}, at(22, 9), mode="post") == (False, 0))
 
+
+
+def _check(state, answers):
+    """Run the check with a fake Instagram. answers: slug -> None (accepted) or an exception. Returns (exit code, asked slugs)."""
+    import contextlib
+    import io
+
+    asked = []
+
+    def create(user, token, video, *a, **k):
+        slug = video.rsplit("/", 1)[1][:-4]
+        asked.append(slug)
+        if answers.get(slug):
+            raise answers[slug]
+
+    old = (rq._load, rq._save, rq._fingerprint, publish.wait_for_urls, publish.create_reel, config.env)
+    rq._load, rq._save, rq._fingerprint = lambda: state, lambda s: None, lambda q, url: q["caption"]
+    publish.wait_for_urls, publish.create_reel, config.env = lambda *a, **k: None, create, lambda *a, **k: "x"
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            return rq.check_cmd(), asked
+    finally:
+        rq._load, rq._save, rq._fingerprint, publish.wait_for_urls, publish.create_reel, config.env = old
+
+
+s_ = {"reel_queue": [{"slug": x, "caption": x, "status": "scheduled"} for x in "abc"]}
+_limit = publish.IGError({"error": {"code": 4, "message": "limit"}}, 403)
+ok("reel check: stops at Meta's request limit", _check(s_, {"b": _limit}) == (1, ["a", "b"]))
+ok("reel check: accepted Reels are not asked again", _check(s_, {}) == (0, ["b", "c"]))
+s_["reel_queue"][0]["caption"] = "new"
+ok("reel check: a changed Reel is checked again", _check(s_, {}) == (0, ["a"]))
+ok("reel check: one bad Reel does not stop the others", _check({"reel_queue": [{"slug": x, "caption": x, "status": "scheduled"} for x in "abc"]},
+                                                              {"a": RuntimeError("bad")}) == (1, ["a", "b", "c"]))
+
 print(f"\n{passed} checks passed")

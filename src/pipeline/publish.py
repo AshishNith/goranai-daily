@@ -70,7 +70,7 @@ def _is_video(url: str) -> bool:
         return False
 
 
-def _wait_ready(container: str, token: str, timeout: int = 180) -> None:
+def _wait_ready(container: str, token: str, timeout: int = 180, every: int = 4) -> None:
     deadline = time.time() + timeout
     while time.time() < deadline:
         st = _call("GET", container, token, fields="status_code,status")
@@ -79,7 +79,7 @@ def _wait_ready(container: str, token: str, timeout: int = 180) -> None:
             return
         if code in ("ERROR", "EXPIRED"):
             raise RuntimeError(f"container {container} {code}: {st.get('status')}")
-        time.sleep(4)
+        time.sleep(every)
     raise RuntimeError(f"container {container} not ready after {timeout}s")
 
 
@@ -156,7 +156,7 @@ def create_reel(ig_user: str, token: str, video_url: str, caption: str, cover_ur
     if ai_label:
         params["is_ai_generated"] = "true"
     container = _call("POST", f"{ig_user}/media", token, **params)["id"]
-    _wait_ready(container, token, timeout=420)
+    _wait_ready(container, token, timeout=420, every=15)      # a video takes minutes, and Meta allows about 200 requests an hour
     return container
 
 
