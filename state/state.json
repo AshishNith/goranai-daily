@@ -1521,7 +1521,8 @@
       "scheduled_at": "2026-12-31T18:00:00+05:30",
       "ai_label": true,
       "status": "scheduled",
-      "attempts": 0
+      "attempts": 0,
+      "accepted": "1285010862-15712884"
     },
     {
       "slug": "signal-jam",
