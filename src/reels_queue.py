@@ -4,6 +4,7 @@ Instagram's API cannot schedule a Reel, so we do it ourselves: each queue item h
 "Scheduled Reels" workflow (fires twice an hour, all day) publishes the next due one.
 
     python src/reels_queue.py gate      # writes go=true|false to $GITHUB_OUTPUT (stdlib only); waits if a Reel is due soon
+    python src/reels_queue.py night     # first part of the wait from the last Reel of the evening to the first of the morning, then `rest`
     python src/reels_queue.py rest      # first half of a long wait (a GitHub job may last only 6 hours), then `gate` takes over
     python src/reels_queue.py publish   # posts the due Reel (dry run unless POSTING_ENABLED=true)
     python src/reels_queue.py check     # asks Instagram to accept every waiting Reel (video, cover, AI label) but does NOT post any
@@ -11,8 +12,8 @@ Instagram's API cannot schedule a Reel, so we do it ourselves: each queue item h
 
 Rules (decide() below):
   - an item is due once its scheduled_at (IST) has passed; items go in order
-  - GitHub starts only a few of the cron runs, at odd times. A run that finds the next Reel due within MAX_REST_MIN
-    waits for that minute (in two jobs, `rest` and `gate`), and after each post the workflow starts a new waiting run, so Reels go out on time
+  - GitHub starts only a few of the cron runs, at odd times. A run that finds the next Reel due within MAX_NIGHT_MIN
+    waits for that minute (in up to three jobs, `night`, `rest` and `gate`), and after each post the workflow starts a new waiting run, so Reels go out on time
   - a late Reel is not dropped: it goes out at the next daytime run and
     the ones behind it follow MIN_GAP_H apart. Only after MAX_LATE_H hours is it marked "missed" and skipped
   - never posted at night (between 23:30 and 08:30 IST)
@@ -36,8 +37,9 @@ MORNING = time(8, 30)
 MAX_LATE_H = 48
 MIN_GAP_H = 2
 MAX_WAIT_MIN = 335                # a GitHub job may last 6 hours; the gate job stops at 350 minutes
-MAX_REST_MIN = 480                # longest wait of one run: `rest` sleeps until GATE_MIN before the Reel, `gate` does the end
+MAX_REST_MIN = 480                # longest wait without the `night` job: `rest` sleeps until GATE_MIN before the Reel, `gate` does the end
 GATE_MIN = 300
+MAX_NIGHT_MIN = 780               # 21:00 to 09:00 is 12 hours: `night` sleeps until MAX_REST_MIN before the Reel, then `rest` takes over
 MAX_ATTEMPTS = 3
 SPAM_CODE = "2207051"             # Meta's error table: "the publishing action is suspected to be spam"
 BRAKE_H = 24
@@ -116,14 +118,23 @@ def _wait_s(state: dict, now: datetime) -> float:
     return max(0.0, (when - now).total_seconds()) if when and decide(state, now)[0] is None else 0.0
 
 
-def rest_cmd() -> int:
+def _sleep_until(left_min: int, over_min: int, up_to_min: int) -> int:
+    """Sleep until left_min before the next Reel, if it is between over_min and up_to_min away and no earlier run is waiting."""
     wait = 0.0 if os.environ.get("REEL_MODE") in ("post", "check") else _wait_s(_load(), datetime.now(timezone.utc))
-    if MAX_WAIT_MIN * 60 < wait <= MAX_REST_MIN * 60 and os.environ.get("OTHER_WAITING", "0") in ("", "0"):
-        print(f"next Reel is {wait / 3600:.1f} h away; resting until {GATE_MIN // 60} h before it", flush=True)
-        clock.sleep(wait - GATE_MIN * 60)
+    if over_min * 60 < wait <= up_to_min * 60 and os.environ.get("OTHER_WAITING", "0") in ("", "0"):
+        print(f"next Reel is {wait / 3600:.1f} h away; resting until {left_min / 60:.1f} h before it", flush=True)
+        clock.sleep(wait - left_min * 60)
     else:
         print("no need to rest")
     return 0
+
+
+def night_cmd() -> int:
+    return _sleep_until(MAX_REST_MIN - 5, MAX_REST_MIN, MAX_NIGHT_MIN)      # 5 minutes early, so `rest` surely takes over
+
+
+def rest_cmd() -> int:
+    return _sleep_until(GATE_MIN, MAX_WAIT_MIN, MAX_REST_MIN)
 
 
 def gate_cmd() -> int:
@@ -232,4 +243,4 @@ def status_cmd() -> int:
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "status"
-    raise SystemExit({"rest": rest_cmd, "gate": gate_cmd, "publish": publish_cmd, "check": check_cmd, "status": status_cmd}[cmd]())
+    raise SystemExit({"night": night_cmd, "rest": rest_cmd, "gate": gate_cmd, "publish": publish_cmd, "check": check_cmd, "status": status_cmd}[cmd]())

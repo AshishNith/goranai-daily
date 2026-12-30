@@ -417,8 +417,8 @@ s_["reel_queue"][0]["posted_at"] = at(22, 21, 45).isoformat()
 ok("reel queue: never ready at night", rq.ready_at(s_) is None)
 
 
-def _gate(state, start, mode="wait", other="0", cmds=("rest_cmd", "gate_cmd")):
-    """Run both waiting jobs with a fake clock. Returns (go, seconds waited)."""
+def _gate(state, start, mode="wait", other="0", cmds=("night_cmd", "rest_cmd", "gate_cmd")):
+    """Run the waiting jobs with a fake clock. Returns (go, seconds waited)."""
     import contextlib
     import io
 
@@ -453,7 +453,7 @@ def _gate(state, start, mode="wait", other="0", cmds=("rest_cmd", "gate_cmd")):
 
 go, slept = _gate(Q(), at(22, 5))
 ok("reel gate: waits 4 h for the exact time, then goes", go and slept == 4 * 3600 + 2, (go, slept))
-ok("reel gate: too far away -> stops at once", _gate(Q(), at(22, 0, 30)) == (False, 0))
+ok("reel gate: too far away -> stops at once", _gate(Q(), at(21, 19, 30)) == (False, 0))
 ok("reel gate: only one run waits", _gate(Q(), at(22, 5), other="1") == (False, 0))
 ok("reel gate: ... but a due Reel is posted even if another run is busy", _gate(Q(), at(22, 9, 5), other="1") == (True, 0))
 ok("reel gate: a manual post does not wait", _gate(Q(), at(22, 5), mode="post") == (True, 0))
@@ -463,6 +463,17 @@ s_["reel_queue"][1]["scheduled_at"] = at(22, 18).isoformat()
 go, slept = _gate(s_, at(22, 12, 1))
 ok("reel gate: from the 12:00 Reel straight on to the 18:00 one, in two jobs", go and slept == 359 * 60 + 2, (go, slept))
 ok("reel gate: a long wait does not fit in the gate job alone", _gate(s_, at(22, 12, 1), cmds=("gate_cmd",)) == (False, 0))
+s_ = Q()
+s_["reel_queue"][0].update(status="posted", posted_at=at(22, 21, 1).isoformat())
+s_["reel_queue"][1]["scheduled_at"] = at(23, 9).isoformat()
+go, slept = _gate(s_, at(22, 21, 1))
+ok("reel gate: from the 21:00 Reel straight on to 09:00, in three jobs", go and slept == 719 * 60 + 2, (go, slept))
+ok("reel gate: only one run waits through the night", _gate(s_, at(22, 21, 1), other="1") == (False, 0))
+s_["reel_queue"][0]["publish_warning"] = f"error {rq.SPAM_CODE}"
+ok("reel gate: after a spam warning nothing goes out in the morning", _gate(s_, at(22, 21, 1)) == (False, 0))
+s_ = Q()
+s_["reel_queue"][0].update(status="posted", posted_at=at(22, 12, 1).isoformat())
+s_["reel_queue"][1]["scheduled_at"] = at(22, 18).isoformat()
 ok("reel gate: only one run rests", _gate(s_, at(22, 12, 1), other="1") == (False, 0))
 ok("reel gate: nothing left to post", _gate({"reel_queue": []}, at(22, 9), mode="post") == (False, 0))
 
