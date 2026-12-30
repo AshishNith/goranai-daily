@@ -18,6 +18,7 @@ Rules (decide() below):
   - never posted at night (between 23:30 and 08:30 IST)
   - at least MIN_GAP_H hours after the previous Reel, so a late run can't bunch two together
   - three failed attempts on an item -> it is marked failed and skipped (the workflow opens an issue)
+  - spam brake: when Instagram answers a post with SPAM_CODE ("suspected to be spam"), nothing goes out for BRAKE_H hours
 The Reel videos live on the orphan branch `reels-media` (<slug>.mp4 + <slug>.jpg) so Instagram can fetch them.
 """
 from __future__ import annotations
@@ -38,6 +39,8 @@ MAX_WAIT_MIN = 335                # a GitHub job may last 6 hours; the gate job 
 MAX_REST_MIN = 480                # longest wait of one run: `rest` sleeps until GATE_MIN before the Reel, `gate` does the end
 GATE_MIN = 300
 MAX_ATTEMPTS = 3
+SPAM_CODE = "2207051"             # Meta's error table: "the publishing action is suspected to be spam"
+BRAKE_H = 24
 MEDIA_BRANCH = "reels-media"
 STATE_PATH = Path(__file__).resolve().parent.parent / "state" / "state.json"
 
@@ -48,6 +51,15 @@ def _ist(iso: str) -> datetime | None:
     except ValueError:
         return None
     return (dt if dt.tzinfo else dt.replace(tzinfo=IST)).astimezone(IST)
+
+
+def brake_until(state: dict) -> datetime | None:
+    """End of the pause after Instagram's last spam warning (Reel or carousel), or None if there never was one."""
+    seen = [d for q in state.get("reel_queue") or [] if SPAM_CODE in str(q.get("last_error", "")) and (d := _ist(q.get("last_error_at", "")))]
+    for p in [*(state.get("reel_queue") or []), *(state.get("posted") or [])]:
+        if SPAM_CODE in str(p.get("publish_warning", "")) and (d := _ist(p.get("posted_at", ""))):
+            seen.append(d)
+    return max(seen) + timedelta(hours=BRAKE_H) if seen else None
 
 
 def decide(state: dict, now: datetime) -> tuple[dict | None, str]:
@@ -71,6 +83,8 @@ def decide(state: dict, now: datetime) -> tuple[dict | None, str]:
             continue
         if t.time() > NIGHT or t.time() < MORNING:
             return None, f"night ({t:%H:%M} IST), '{q['slug']}' waits for the morning"
+        if (hold := brake_until(state)) and t < hold:
+            return None, f"Instagram sent a spam warning, nothing is posted until {hold:%Y-%m-%d %H:%M} IST"
         if last and t - last < timedelta(hours=MIN_GAP_H):
             return None, f"last Reel was posted {last:%H:%M} IST, waiting for the {MIN_GAP_H} h gap"
         return q, f"'{q['slug']}' is due"
@@ -84,7 +98,7 @@ def ready_at(state: dict) -> datetime | None:
     if due is None:
         return None
     gaps = [d + timedelta(hours=MIN_GAP_H) for q in queue if q.get("status") == "posted" and (d := _ist(q.get("posted_at", "")))]
-    when = max([due, *gaps])
+    when = max([due, *gaps, *([hold] if (hold := brake_until(state)) else [])])
     return when if MORNING <= when.time() <= NIGHT else None
 
 
@@ -165,7 +179,7 @@ def publish_cmd() -> int:
         info = publish.publish_reel(ig_user, token, f"{base}.mp4", item["caption"], f"{base}.jpg",
                                     ai_label=item.get("ai_label", True))
     except Exception as e:  # noqa: BLE001
-        item["last_error"] = str(e)[:300]
+        item["last_error"], item["last_error_at"] = str(e)[:300], now.isoformat()
         if item["attempts"] >= MAX_ATTEMPTS:
             item["status"] = "failed"
         _save(s)
@@ -173,6 +187,7 @@ def publish_cmd() -> int:
         return 1
     item.update(info, status="posted", posted_at=now.isoformat())
     item.pop("last_error", None)
+    item.pop("last_error_at", None)
     _save(s)
     print(f"Reel published: {info.get('reel_permalink') or info.get('reel_id')}")
     if os.environ.get("GITHUB_OUTPUT"):

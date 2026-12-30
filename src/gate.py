@@ -3,7 +3,9 @@
 GitHub's cron starts a run 5 to 8 hours late and sometimes skips one. So the workflow fires twice an hour, all day,
 and this gate lets exactly one of them through:
 
-  - only on POST_DAYS (three carousels a week; the two Reels a day bring the reach)
+  - PAUSED since 30 Dec 2026: Instagram answered the last two carousels with a spam warning, they brought no followers,
+    and the page now posts up to five Reels a day. Set PAUSED = False to bring them back
+  - only on POST_DAYS (three carousels a week; the Reels bring the reach)
   - not before 20:30 IST (well clear of the 18:00 Reel), and not after 23:30 IST (never post at night for "today")
   - a run that comes up to MAX_WAIT_MIN early waits for 20:30, one run at a time. The post job then looks at the
     newest state again (ONE_A_DAY in src/run.py), so two runs can never post twice
@@ -27,6 +29,7 @@ from datetime import datetime, time, timedelta, timezone
 from pathlib import Path
 
 IST = timezone(timedelta(hours=5, minutes=30))
+PAUSED = True                     # no scheduled carousels; a manual run still works
 POST_DAYS = {0, 3, 6}             # Monday, Thursday, Sunday (India); same days as SCHEDULE in pipeline/config.py
 WINDOW_START = time(20, 30)       # IST
 WINDOW_END = time(23, 30)         # IST
@@ -45,6 +48,8 @@ def _ist(iso: str) -> datetime | None:
 def decide(state: dict, now: datetime, live: bool, manual: bool = False) -> tuple[bool, str]:
     if manual:
         return True, "manual run"
+    if PAUSED:
+        return False, "carousels are paused"
     t = now.astimezone(IST)
     today = t.date()
     if today.weekday() not in POST_DAYS:

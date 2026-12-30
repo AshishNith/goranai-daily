@@ -86,6 +86,9 @@ sources._get = _real_get
 import gate  # noqa: E402
 from datetime import datetime, timedelta, timezone  # noqa: E402
 def _utc(h, m=0, day=17): return datetime(2026, 12, day, h, m, tzinfo=timezone.utc)      # the 17th is a Thursday, the 20th a Sunday
+ok("gate: scheduled carousels are paused, a manual one still goes",
+   gate.PAUSED and not gate.decide({}, datetime(2026, 12, 31, 15, 5, tzinfo=timezone.utc), True)[0] and gate.decide({}, datetime(2026, 12, 31, 15, 5, tzinfo=timezone.utc), True, True)[0])
+gate.PAUSED = False               # the rest tests the rules that apply when they are on
 def _g(state, now, live=True, manual=False): return gate.decide(state, now, live, manual)[0]
 _empty = {"posted": [], "runs": [], "pending": None}
 ok("gate: same days as the format schedule", gate.POST_DAYS == set(config.SCHEDULE))
@@ -386,6 +389,27 @@ s_["reel_queue"][0]["status"] = "dropped"
 it, why = rq.decide(s_, at(22, 20, 5))
 ok("reel queue: a dropped Reel is never posted", it is not None and it["slug"] == "b", why)
 ok("reel queue: ready at its own time", rq.ready_at(Q()) == at(22, 9))
+SPAM = "Instagram API error 4/2207051 (HTTP 403): Application request limit reached"
+s_ = Q()
+s_["reel_queue"][0].update(status="posted", posted_at=at(22, 9).isoformat(), publish_warning=SPAM)
+it, why = rq.decide(s_, at(22, 20, 5))
+ok("spam brake: nothing goes out for 24 h after a warning on a Reel", it is None and "spam" in why, why)
+ok("spam brake: ... then the next one does", rq.decide(s_, at(23, 9, 5))[0]["slug"] == "b" and rq.ready_at(s_) == at(23, 9))
+s_ = Q() | {"posted": [{"title": "carousel", "posted_at": at(21, 20, 32).isoformat(), "publish_warning": SPAM}]}
+ok("spam brake: a warning on a carousel counts too", rq.decide(s_, at(22, 9, 5))[0] is None and rq.ready_at(s_) == at(22, 20, 32))
+s_ = Q()
+s_["reel_queue"][0].update(attempts=1, last_error=SPAM, last_error_at=at(22, 9, 1).isoformat())
+ok("spam brake: a refused Reel is not tried again the same day", rq.decide(s_, at(22, 12))[0] is None and rq.decide(s_, at(23, 9, 2))[0]["slug"] == "a")
+s_["reel_queue"][0]["last_error"] = "Instagram API error 9004: Media upload has failed"
+ok("spam brake: other errors are still retried", rq.decide(s_, at(22, 12))[0]["slug"] == "a")
+s_ = {"reel_queue": [{"slug": f"r{h}", "scheduled_at": at(22, h).isoformat(), "status": "scheduled"} for h in (9, 12, 15, 18, 21)]}
+sent = []
+for m_ in range(0, 24 * 60, 5):   # a whole day with five slots
+    it, _ = rq.decide(s_, at(22, m_ // 60, m_ % 60))
+    if it:
+        it.update(status="posted", posted_at=at(22, m_ // 60, m_ % 60).isoformat())
+        sent.append(m_ / 60)
+ok("reel queue: five Reels a day go out at their five times", sent == [9, 12, 15, 18, 21], sent)
 s_ = Q()
 s_["reel_queue"][0].update(status="posted", posted_at=at(22, 18).isoformat())
 ok("reel queue: ready only after the gap", rq.ready_at(s_) == at(22, 20))
