@@ -29,7 +29,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2026-12-29T10:48:26.654865+00:00"
+        "fetched_at": "2026-12-30T10:36:54.448174+00:00"
       }
     },
     {
@@ -62,7 +62,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2026-12-29T10:48:27.902131+00:00"
+        "fetched_at": "2026-12-30T10:36:55.341383+00:00"
       }
     },
     {
@@ -95,7 +95,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2026-12-29T10:48:28.846090+00:00"
+        "fetched_at": "2026-12-30T10:36:56.237370+00:00"
       }
     },
     {
@@ -128,7 +128,7 @@
       "metrics": {
         "likes": 1,
         "comments": 0,
-        "fetched_at": "2026-12-29T10:48:30.752563+00:00"
+        "fetched_at": "2026-12-30T10:36:57.190946+00:00"
       }
     },
     {
@@ -161,7 +161,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2026-12-29T10:48:31.734685+00:00"
+        "fetched_at": "2026-12-30T10:36:58.191457+00:00"
       }
     },
     {
@@ -1096,6 +1096,12 @@
       "status": "ok",
       "posts_updated": 5,
       "at": "2026-12-29T10:48:44.404008+00:00"
+    },
+    {
+      "type": "insights",
+      "status": "ok",
+      "posts_updated": 5,
+      "at": "2026-12-30T10:37:13.276992+00:00"
     }
   ],
   "followers": [
@@ -1193,6 +1199,11 @@
       "date": "2026-12-29",
       "followers": 0,
       "media": 22
+    },
+    {
+      "date": "2026-12-30",
+      "followers": 1,
+      "media": 23
     }
   ],
   "meta": {
@@ -1222,7 +1233,7 @@
       "dedupe_days": 60
     },
     "handle": "@goranai.daily",
-    "updated_at": "2026-12-29T10:48:44.404040+00:00",
+    "updated_at": "2026-12-30T10:37:13.277016+00:00",
     "insights_error": "Instagram API error 10/None (HTTP 400): (#10) Application does not have permission for this action"
   },
   "reel_queue": [
@@ -1247,7 +1258,7 @@
       "metrics": {
         "likes": 1,
         "comments": 0,
-        "fetched_at": "2026-12-29T10:48:32.885166+00:00"
+        "fetched_at": "2026-12-30T10:36:59.235880+00:00"
       }
     },
     {
@@ -1263,7 +1274,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2026-12-29T10:48:33.923675+00:00"
+        "fetched_at": "2026-12-30T10:37:00.254865+00:00"
       }
     },
     {
@@ -1280,7 +1291,7 @@
       "metrics": {
         "likes": 3,
         "comments": 0,
-        "fetched_at": "2026-12-29T10:48:35.001395+00:00"
+        "fetched_at": "2026-12-30T10:37:01.439223+00:00"
       }
     },
     {
@@ -1297,7 +1308,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2026-12-29T10:48:36.112495+00:00"
+        "fetched_at": "2026-12-30T10:37:03.012902+00:00"
       }
     },
     {
@@ -1314,7 +1325,7 @@
       "metrics": {
         "likes": 1,
         "comments": 0,
-        "fetched_at": "2026-12-29T10:48:37.283281+00:00"
+        "fetched_at": "2026-12-30T10:37:04.377977+00:00"
       }
     },
     {
@@ -1331,7 +1342,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2026-12-29T10:48:38.615810+00:00"
+        "fetched_at": "2026-12-30T10:37:05.611540+00:00"
       }
     },
     {
@@ -1348,7 +1359,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2026-12-29T10:48:39.721496+00:00"
+        "fetched_at": "2026-12-30T10:37:07.215913+00:00"
       }
     },
     {
@@ -1365,7 +1376,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2026-12-29T10:48:40.964144+00:00"
+        "fetched_at": "2026-12-30T10:37:08.427924+00:00"
       }
     },
     {
@@ -1382,7 +1393,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2026-12-29T10:48:42.214854+00:00"
+        "fetched_at": "2026-12-30T10:37:09.958633+00:00"
       }
     },
     {
@@ -1399,7 +1410,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2026-12-29T10:48:43.290803+00:00"
+        "fetched_at": "2026-12-30T10:37:10.981207+00:00"
       }
     },
     {
@@ -1416,7 +1427,7 @@
       "metrics": {
         "likes": 1,
         "comments": 0,
-        "fetched_at": "2026-12-29T10:48:44.403932+00:00"
+        "fetched_at": "2026-12-30T10:37:12.133293+00:00"
       }
     },
     {
@@ -1429,7 +1440,12 @@
       "attempts": 1,
       "reel_id": "18121126085115669",
       "reel_permalink": "https://www.instagram.com/reel/DhiFNOxzocm/",
-      "posted_at": "2026-12-29T12:30:17.183727+00:00"
+      "posted_at": "2026-12-29T12:30:17.183727+00:00",
+      "metrics": {
+        "likes": 0,
+        "comments": 0,
+        "fetched_at": "2026-12-30T10:37:13.276912+00:00"
+      }
     },
     {
       "slug": "catch-ai-lies",
