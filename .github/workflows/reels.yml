@@ -1,4 +1,5 @@
 name: Scheduled Reels
+run-name: Scheduled Reels, ${{ inputs.mode || 'wait' }}      # a check run must not count as a run that is waiting
 
 on:
   schedule:
@@ -34,7 +35,7 @@ jobs:
       - env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          OTHER_WAITING=$(gh run list --workflow reels.yml --status in_progress --json databaseId --jq "[.[] | select(.databaseId < $GITHUB_RUN_ID)] | length" || echo 0)
+          OTHER_WAITING=$(gh run list --workflow reels.yml --status in_progress --json databaseId,displayTitle --jq "[.[] | select(.databaseId < $GITHUB_RUN_ID and (.displayTitle | endswith(\"check\") | not))] | length" || echo 0)
           export OTHER_WAITING
           python3 src/reels_queue.py night
 
@@ -49,7 +50,7 @@ jobs:
       - env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          OTHER_WAITING=$(gh run list --workflow reels.yml --status in_progress --json databaseId --jq "[.[] | select(.databaseId < $GITHUB_RUN_ID)] | length" || echo 0)
+          OTHER_WAITING=$(gh run list --workflow reels.yml --status in_progress --json databaseId,displayTitle --jq "[.[] | select(.databaseId < $GITHUB_RUN_ID and (.displayTitle | endswith(\"check\") | not))] | length" || echo 0)
           export OTHER_WAITING
           python3 src/reels_queue.py rest
 
@@ -67,7 +68,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          OTHER_WAITING=$(gh run list --workflow reels.yml --status in_progress --json databaseId --jq "[.[] | select(.databaseId < $GITHUB_RUN_ID)] | length" || echo 0)
+          OTHER_WAITING=$(gh run list --workflow reels.yml --status in_progress --json databaseId,displayTitle --jq "[.[] | select(.databaseId < $GITHUB_RUN_ID and (.displayTitle | endswith(\"check\") | not))] | length" || echo 0)
           export OTHER_WAITING
           python3 src/reels_queue.py gate
 
