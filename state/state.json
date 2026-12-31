@@ -1548,6 +1548,15 @@
       "accepted": "1477813679-2028009"
     },
     {
+      "slug": "hall-ticket",
+      "title": "Bhai ne AI se bana diya nakli hall ticket",
+      "caption": "Bhai ne AI se bana diya nakli hall ticket. Phir aaya fingerprint check!\n\nPolice ke mutabik, Hyderabad mein maa ne bade bhai ko chhote bhai ke police constable exam ka form bharne ke liye Rs 600 diye. Usne paise khud par kharch kar diye aur form bhara hi nahi.\n\nPhir usne apne roommate ka hall ticket liya, Gemini se photo aur signature badal diye, aur roll number wahi rehne diya. 20 December ko exam center par fingerprint match nahi hua. Chhote bhai ko exam dene nahi mila, aur police ne case darj kiya.\n\nDhyan rahe: yeh police ka kehna hai, jaanch abhi chal rahi hai. Reports mein yeh nahi likha ki chhote bhai ko sach pata tha ya nahi. Video ka hall ticket aur chehre sirf namoona hain.\n\nUs bhai ko bhejo jise form ke paise diye the!\n\nSource: Siasat, ANI/Deccan Chronicle (21 Dec 2026)\n\nRoz AI ki khabar, aasan Hinglish mein: @goranai.daily ko follow karo.\n\n#ainews #hyderabad #hallticket #gemini #hinglish",
+      "scheduled_at": "2027-01-01T12:00:00+05:30",
+      "ai_label": true,
+      "status": "scheduled",
+      "attempts": 0
+    },
+    {
       "slug": "train-map",
       "title": "Which train just went past?",
       "caption": "A train goes past. Which one was it? This free map of India's trains can guess.\n\nSarthak Aggarwal saw a train go by, and his train apps wanted its name or number first. So he built TrainRadar in about a day. He says AI wrote nearly all the code. It launched on 17 December with 12,411 train services, and he counted over 8.5 lakh visits by 21 December.\n\nHonest part: it is not live GPS. It estimates from timetables and running reports, so a train can be kilometres away from its dot. Before you travel, check NTES, the official railway enquiry.\n\nFind it: trainradar.co.in\n\nSend this to someone who loves trains.\n\nFollow @goranai.daily.\n\n#indianrailways #trains #indiantech #ainews",
