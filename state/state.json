@@ -1616,7 +1616,8 @@
       "scheduled_at": "2027-01-01T21:00:00+05:30",
       "ai_label": true,
       "status": "scheduled",
-      "attempts": 0
+      "attempts": 0,
+      "accepted": "4209320533-22415184"
     },
     {
       "slug": "no-lawyer",
