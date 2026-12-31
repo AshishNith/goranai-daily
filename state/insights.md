@@ -1,8 +1,8 @@
 # GoRan AI Daily: insights
 
-_Updated 2026-12-30 10:37 UTC_
+_Updated 2026-12-31 10:40 UTC_
 
-Followers: **1** · Posts: **23**
+Followers: **1** · Posts: **27**
 
 ## Reels (best first)
 
@@ -12,6 +12,7 @@ Followers: **1** · Posts: **23**
 | 2026-12-22 | AI on your laptop | - | - | - | - | - | - | 1 | 0 |
 | 2026-12-25 | 82, in bed, and running a laptop by voice | - | - | - | - | - | - | 1 | 0 |
 | 2026-12-28 | A free website that sharpens a foggy road | - | - | - | - | - | - | 1 | 0 |
+| 2026-12-31 | Aaj raat Bengaluru ki bheed par AI ki nazar | - | - | - | - | - | - | 1 | 0 |
 | 2026-12-24 | Job application gaps | - | - | - | - | - | - | 0 | 0 |
 | 2026-12-24 | The engineer who bills the government | - | - | - | - | - | - | 0 | 0 |
 | 2026-12-25 | The voice that isn't your son | - | - | - | - | - | - | 0 | 0 |
@@ -20,6 +21,9 @@ Followers: **1** · Posts: **23**
 | 2026-12-27 | The AI agents that planned a wedding | - | - | - | - | - | - | 0 | 0 |
 | 2026-12-27 | ChatGPT spotted his stroke | - | - | - | - | - | - | 0 | 0 |
 | 2026-12-29 | Car chala raha tha, challan aaya bina helmet ka | - | - | - | - | - | - | 0 | 0 |
+| 2026-12-30 | New Year ki wish file mein aayi? Mat kholo | - | - | - | - | - | - | 0 | 0 |
+| 2026-12-31 | Ghar ka kaam karne wala robot, sach mein gharon me | - | - | - | - | - | - | 0 | 0 |
+| 2026-12-31 | Free ChatGPT Go: ab har mahine ₹399 kat sakte hain | - | - | - | - | - | - | - | - |
 
 ## Design leaderboard (save+share rate = (saves+shares)/reach)
 
