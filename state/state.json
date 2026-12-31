@@ -1554,7 +1554,8 @@
       "scheduled_at": "2027-01-01T12:00:00+05:30",
       "ai_label": true,
       "status": "scheduled",
-      "attempts": 0
+      "attempts": 0,
+      "accepted": "3363474327-20063048"
     },
     {
       "slug": "train-map",
