@@ -1687,14 +1687,13 @@
       "accepted": "3247362401-7611737"
     },
     {
-      "slug": "loan-selfie",
-      "title": "Loan aapke naam par, selfie AI ki",
-      "caption": "Loan aapke naam par. Selfie AI ki!\n\nDelhi Police ke mutabik, 3 logon ne doosron ke naam par 11 digital loan le liye. Kul Rs 22,05,016. Tareeka: nakli Aadhaar, AI se badli hui photo, aur AI selfie video, jisse online KYC check paas ho gaya. Teeno 9 December ko pakde gaye. Yeh police ka aarop hai, jaanch abhi chal rahi hai.\n\nApna naam kaise check karein:\n1. CIBIL, Experian, Equifax ya CRIF High Mark ki official website kholo\n2. Apni free credit report maango. RBI ke niyam se har company saal mein ek (January se December) poori report free deti hai\n3. Aisa loan ya enquiry dhoondo jo aapne kabhi nahi li\n4. Kuch anjaan dikhe? 1930 par call karo ya cybercrime.gov.in par shikayat karo\n\nSach yeh bhi hai: report loan ko rokti nahi, sirf dikhati hai. Video mein dikhi report sirf namoona hai.\n\nMummy-papa ko bhejo, aur save kar lo.\n\nSource: PTI/ThePrint (18 Dec 2026), The420 (19 Dec 2026), RBI (Credit Information Companies Directions 2025), PIB\n\nRoz AI ki khabar, aasan Hinglish mein: @goranai.daily ko follow karo.\n\n#ainews #cybersafety #loanfraud #creditreport #hinglish",
+      "slug": "blr-result",
+      "title": "2,200 camera lage, par Bengaluru ki bheed kahan gayi?",
+      "caption": "Bengaluru mein New Year ki raat 2,200 camera lage. Par bheed kahan gayi?\n\nYaad hai, 31 December ko humne police ka plan bataya tha? Ab 1 January ki reports dekho, aur woh aapas mein alag hain:\n\n1. NewsKarnataka: MG Road aur Brigade Road ummeed se shaant rahe. Koramangala ke pubs mein badi bheed thi.\n2. NYOOOZ: MG Road par log kam the, bheed Koramangala ki taraf gayi.\n3. PTI: MG Road, Brigade Road, Church Street aur Koramangala, sab jagah bhaari bheed thi.\n\nPTI ke mutabik kareeb 2,200 CCTV camera the, aur kuch mein heat map tha, taaki zyada bheed ka pata chale. 20,000 se zyada police aur 41 drone bhi the.\n\nSach yeh hai: heat map ne us raat kya dikhaya, iska koi number humein nahi mila. Isliye hum yeh nahi keh sakte ki AI kaam aaya ya nahi. Video ka sheher aur heat map sirf namoona hai.\n\nAap wahan the? Comment mein batao, aur Bengaluru wale dost ko bhejo.\n\nSource: NewsKarnataka, NYOOOZ, PTI/Deccan Chronicle (1 Jan 2027)\n\nRoz AI ki khabar, aasan Hinglish mein: @goranai.daily ko follow karo.\n\n#bengaluru #newyear2027 #koramangala #ainews #hinglish",
       "scheduled_at": "2027-01-02T12:00:00+05:30",
       "ai_label": true,
       "status": "scheduled",
-      "attempts": 0,
-      "accepted": "3866476155-8225404"
+      "attempts": 0
     },
     {
       "slug": "ai-gives-in",
@@ -1724,6 +1723,16 @@
       "status": "scheduled",
       "attempts": 0,
       "accepted": "1876992563-10992548"
+    },
+    {
+      "slug": "loan-selfie",
+      "title": "Loan aapke naam par, selfie AI ki",
+      "caption": "Loan aapke naam par. Selfie AI ki!\n\nDelhi Police ke mutabik, 3 logon ne doosron ke naam par 11 digital loan le liye. Kul Rs 22,05,016. Tareeka: nakli Aadhaar, AI se badli hui photo, aur AI selfie video, jisse online KYC check paas ho gaya. Teeno 9 December ko pakde gaye. Yeh police ka aarop hai, jaanch abhi chal rahi hai.\n\nApna naam kaise check karein:\n1. CIBIL, Experian, Equifax ya CRIF High Mark ki official website kholo\n2. Apni free credit report maango. RBI ke niyam se har company saal mein ek (January se December) poori report free deti hai\n3. Aisa loan ya enquiry dhoondo jo aapne kabhi nahi li\n4. Kuch anjaan dikhe? 1930 par call karo ya cybercrime.gov.in par shikayat karo\n\nSach yeh bhi hai: report loan ko rokti nahi, sirf dikhati hai. Video mein dikhi report sirf namoona hai.\n\nMummy-papa ko bhejo, aur save kar lo.\n\nSource: PTI/ThePrint (18 Dec 2026), The420 (19 Dec 2026), RBI (Credit Information Companies Directions 2025), PIB\n\nRoz AI ki khabar, aasan Hinglish mein: @goranai.daily ko follow karo.\n\n#ainews #cybersafety #loanfraud #creditreport #hinglish",
+      "scheduled_at": "2027-01-02T21:00:00+05:30",
+      "ai_label": true,
+      "status": "scheduled",
+      "attempts": 0,
+      "accepted": "3866476155-8225404"
     },
     {
       "slug": "gemini-live-chores",
