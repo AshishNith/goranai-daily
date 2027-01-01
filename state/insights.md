@@ -1,18 +1,19 @@
 # GoRan AI Daily: insights
 
-_Updated 2026-12-31 10:40 UTC_
+_Updated 2027-01-01 10:56 UTC_
 
-Followers: **1** · Posts: **27**
+Followers: **1** · Posts: **32**
 
 ## Reels (best first)
 
 | Date | Reel | Views | Reach | Avg watch | Shares | Shares/view | Saves | Likes | Comments |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-31 | Aaj raat Bengaluru ki bheed par AI ki nazar | - | - | - | - | - | - | 8 | 0 |
 | 2026-12-24 | The robot that beat a badminton champion | - | - | - | - | - | - | 3 | 0 |
 | 2026-12-22 | AI on your laptop | - | - | - | - | - | - | 1 | 0 |
 | 2026-12-25 | 82, in bed, and running a laptop by voice | - | - | - | - | - | - | 1 | 0 |
 | 2026-12-28 | A free website that sharpens a foggy road | - | - | - | - | - | - | 1 | 0 |
-| 2026-12-31 | Aaj raat Bengaluru ki bheed par AI ki nazar | - | - | - | - | - | - | 1 | 0 |
+| 2026-12-31 | Yeh chai tapri AI ne code se banayi, 6 shabd mein | - | - | - | - | - | - | 1 | 0 |
 | 2026-12-24 | Job application gaps | - | - | - | - | - | - | 0 | 0 |
 | 2026-12-24 | The engineer who bills the government | - | - | - | - | - | - | 0 | 0 |
 | 2026-12-25 | The voice that isn't your son | - | - | - | - | - | - | 0 | 0 |
@@ -23,7 +24,11 @@ Followers: **1** · Posts: **27**
 | 2026-12-29 | Car chala raha tha, challan aaya bina helmet ka | - | - | - | - | - | - | 0 | 0 |
 | 2026-12-30 | New Year ki wish file mein aayi? Mat kholo | - | - | - | - | - | - | 0 | 0 |
 | 2026-12-31 | Ghar ka kaam karne wala robot, sach mein gharon me | - | - | - | - | - | - | 0 | 0 |
-| 2026-12-31 | Free ChatGPT Go: ab har mahine ₹399 kat sakte hain | - | - | - | - | - | - | - | - |
+| 2026-12-31 | Free ChatGPT Go: ab har mahine ₹399 kat sakte hain | - | - | - | - | - | - | 0 | 0 |
+| 2026-12-31 | AI ko traffic signal diya, aur lag gaya jam | - | - | - | - | - | - | 0 | 0 |
+| 2027-01-01 | Mummy's handwritten list fills the cart | - | - | - | - | - | - | 0 | 0 |
+| 2027-01-01 | Bhai ne AI se bana diya nakli hall ticket | - | - | - | - | - | - | 0 | 0 |
+| 2027-01-01 | Which train just went past? | - | - | - | - | - | - | - | - |
 
 ## Design leaderboard (save+share rate = (saves+shares)/reach)
 
