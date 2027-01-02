@@ -35,6 +35,7 @@ jobs:
       - env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] && [ "$REEL_MODE" = wait ]; then sleep 45; fi      # the run that started this one needs a few seconds to end, or it counts as waiting
           OTHER_WAITING=$(gh run list --workflow reels.yml --status in_progress --json databaseId,displayTitle --jq "[.[] | select(.databaseId < $GITHUB_RUN_ID and (.displayTitle | endswith(\"check\") | not))] | length" || echo 0)
           export OTHER_WAITING
           python3 src/reels_queue.py night
