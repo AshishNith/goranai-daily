@@ -29,7 +29,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2027-01-01T10:56:06.143819+00:00"
+        "fetched_at": "2027-01-02T10:12:57.747843+00:00"
       }
     },
     {
@@ -62,7 +62,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2027-01-01T10:56:07.117215+00:00"
+        "fetched_at": "2027-01-02T10:12:58.328216+00:00"
       }
     },
     {
@@ -95,7 +95,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2027-01-01T10:56:08.523736+00:00"
+        "fetched_at": "2027-01-02T10:12:58.906755+00:00"
       }
     },
     {
@@ -128,7 +128,7 @@
       "metrics": {
         "likes": 1,
         "comments": 0,
-        "fetched_at": "2027-01-01T10:56:09.386046+00:00"
+        "fetched_at": "2027-01-02T10:12:59.554907+00:00"
       }
     },
     {
@@ -161,7 +161,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2027-01-01T10:56:10.331802+00:00"
+        "fetched_at": "2027-01-02T10:13:00.092957+00:00"
       }
     },
     {
@@ -1114,6 +1114,12 @@
       "status": "ok",
       "posts_updated": 5,
       "at": "2027-01-01T10:56:34.120589+00:00"
+    },
+    {
+      "type": "insights",
+      "status": "ok",
+      "posts_updated": 5,
+      "at": "2027-01-02T10:13:19.266110+00:00"
     }
   ],
   "followers": [
@@ -1226,6 +1232,11 @@
       "date": "2027-01-01",
       "followers": 1,
       "media": 32
+    },
+    {
+      "date": "2027-01-02",
+      "followers": 1,
+      "media": 36
     }
   ],
   "meta": {
@@ -1255,7 +1266,7 @@
       "dedupe_days": 60
     },
     "handle": "@goranai.daily",
-    "updated_at": "2027-01-01T10:56:34.120615+00:00",
+    "updated_at": "2027-01-02T10:13:19.266149+00:00",
     "insights_error": "Instagram API error 10/None (HTTP 400): (#10) Application does not have permission for this action"
   },
   "reel_queue": [
@@ -1280,7 +1291,7 @@
       "metrics": {
         "likes": 1,
         "comments": 0,
-        "fetched_at": "2027-01-01T10:56:11.354882+00:00"
+        "fetched_at": "2027-01-02T10:13:01.666627+00:00"
       }
     },
     {
@@ -1296,7 +1307,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2027-01-01T10:56:12.587002+00:00"
+        "fetched_at": "2027-01-02T10:13:02.465850+00:00"
       }
     },
     {
@@ -1313,7 +1324,7 @@
       "metrics": {
         "likes": 3,
         "comments": 0,
-        "fetched_at": "2027-01-01T10:56:13.789497+00:00"
+        "fetched_at": "2027-01-02T10:13:03.209715+00:00"
       }
     },
     {
@@ -1330,7 +1341,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2027-01-01T10:56:15.022541+00:00"
+        "fetched_at": "2027-01-02T10:13:03.861596+00:00"
       }
     },
     {
@@ -1347,7 +1358,7 @@
       "metrics": {
         "likes": 1,
         "comments": 0,
-        "fetched_at": "2027-01-01T10:56:16.085400+00:00"
+        "fetched_at": "2027-01-02T10:13:04.500681+00:00"
       }
     },
     {
@@ -1364,7 +1375,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2027-01-01T10:56:17.257932+00:00"
+        "fetched_at": "2027-01-02T10:13:05.420978+00:00"
       }
     },
     {
@@ -1381,7 +1392,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2027-01-01T10:56:18.718089+00:00"
+        "fetched_at": "2027-01-02T10:13:06.074822+00:00"
       }
     },
     {
@@ -1398,7 +1409,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2027-01-01T10:56:20.063933+00:00"
+        "fetched_at": "2027-01-02T10:13:06.788946+00:00"
       }
     },
     {
@@ -1415,7 +1426,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2027-01-01T10:56:21.277970+00:00"
+        "fetched_at": "2027-01-02T10:13:07.453633+00:00"
       }
     },
     {
@@ -1432,7 +1443,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2027-01-01T10:56:22.322466+00:00"
+        "fetched_at": "2027-01-02T10:13:08.356505+00:00"
       }
     },
     {
@@ -1449,7 +1460,7 @@
       "metrics": {
         "likes": 1,
         "comments": 0,
-        "fetched_at": "2027-01-01T10:56:23.437873+00:00"
+        "fetched_at": "2027-01-02T10:13:09.044083+00:00"
       }
     },
     {
@@ -1466,7 +1477,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2027-01-01T10:56:24.641312+00:00"
+        "fetched_at": "2027-01-02T10:13:09.656041+00:00"
       }
     },
     {
@@ -1499,7 +1510,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2027-01-01T10:56:25.760943+00:00"
+        "fetched_at": "2027-01-02T10:13:10.339715+00:00"
       }
     },
     {
@@ -1517,7 +1528,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2027-01-01T10:56:26.883382+00:00"
+        "fetched_at": "2027-01-02T10:13:11.033763+00:00"
       }
     },
     {
@@ -1535,7 +1546,7 @@
       "metrics": {
         "likes": 8,
         "comments": 0,
-        "fetched_at": "2027-01-01T10:56:28.159515+00:00"
+        "fetched_at": "2027-01-02T10:13:12.101707+00:00"
       }
     },
     {
@@ -1553,7 +1564,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2027-01-01T10:56:29.216388+00:00"
+        "fetched_at": "2027-01-02T10:13:12.811539+00:00"
       }
     },
     {
@@ -1580,7 +1591,7 @@
       "metrics": {
         "likes": 1,
         "comments": 0,
-        "fetched_at": "2027-01-01T10:56:30.461024+00:00"
+        "fetched_at": "2027-01-02T10:13:13.479124+00:00"
       }
     },
     {
@@ -1598,7 +1609,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2027-01-01T10:56:31.669414+00:00"
+        "fetched_at": "2027-01-02T10:13:14.266307+00:00"
       }
     },
     {
@@ -1616,7 +1627,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2027-01-01T10:56:32.841100+00:00"
+        "fetched_at": "2027-01-02T10:13:14.959748+00:00"
       }
     },
     {
@@ -1634,7 +1645,7 @@
       "metrics": {
         "likes": 0,
         "comments": 0,
-        "fetched_at": "2027-01-01T10:56:34.120498+00:00"
+        "fetched_at": "2027-01-02T10:13:15.654090+00:00"
       }
     },
     {
@@ -1648,7 +1659,12 @@
       "accepted": "2036654710-8074354",
       "reel_id": "18147856903718506",
       "reel_permalink": "https://www.instagram.com/reel/Dhpe-4rNB6t/",
-      "posted_at": "2027-01-01T09:30:12.759049+00:00"
+      "posted_at": "2027-01-01T09:30:12.759049+00:00",
+      "metrics": {
+        "likes": 3,
+        "comments": 0,
+        "fetched_at": "2027-01-02T10:13:16.404321+00:00"
+      }
     },
     {
       "slug": "photo-2007",
@@ -1661,7 +1677,12 @@
       "accepted": "4292437749-9087537",
       "reel_id": "17962911603304438",
       "reel_permalink": "https://www.instagram.com/reel/DhpznNIvffI/",
-      "posted_at": "2027-01-01T12:30:29.766847+00:00"
+      "posted_at": "2027-01-01T12:30:29.766847+00:00",
+      "metrics": {
+        "likes": 0,
+        "comments": 0,
+        "fetched_at": "2027-01-02T10:13:17.140927+00:00"
+      }
     },
     {
       "slug": "haathi-ai",
@@ -1674,7 +1695,12 @@
       "accepted": "4209320533-22415184",
       "reel_id": "18117700739225812",
       "reel_permalink": "https://www.instagram.com/reel/DhqILkjBUq4/",
-      "posted_at": "2027-01-01T15:30:12.922666+00:00"
+      "posted_at": "2027-01-01T15:30:12.922666+00:00",
+      "metrics": {
+        "likes": 0,
+        "comments": 0,
+        "fetched_at": "2027-01-02T10:13:17.886117+00:00"
+      }
     },
     {
       "slug": "no-lawyer",
@@ -1687,7 +1713,12 @@
       "accepted": "3247362401-7611737",
       "reel_id": "17969682489411706",
       "reel_permalink": "https://www.instagram.com/reel/DhralDpBdgg/",
-      "posted_at": "2027-01-02T03:30:12.962861+00:00"
+      "posted_at": "2027-01-02T03:30:12.962861+00:00",
+      "metrics": {
+        "likes": 1,
+        "comments": 0,
+        "fetched_at": "2027-01-02T10:13:18.561664+00:00"
+      }
     },
     {
       "slug": "blr-result",
@@ -1700,7 +1731,12 @@
       "accepted": "3043441891-17664543",
       "reel_id": "18126230722973798",
       "reel_permalink": "https://www.instagram.com/reel/DhrvPMzpOPZ/",
-      "posted_at": "2027-01-02T06:30:09.528977+00:00"
+      "posted_at": "2027-01-02T06:30:09.528977+00:00",
+      "metrics": {
+        "likes": 0,
+        "comments": 0,
+        "fetched_at": "2027-01-02T10:13:19.266017+00:00"
+      }
     },
     {
       "slug": "dogs-cancer",
