@@ -1784,7 +1784,8 @@
       "scheduled_at": "2027-01-03T12:00:00+05:30",
       "ai_label": true,
       "status": "scheduled",
-      "attempts": 0
+      "attempts": 0,
+      "accepted": "904093655-29229493"
     },
     {
       "slug": "exam-ai",
