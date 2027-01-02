@@ -1745,7 +1745,8 @@
       "scheduled_at": "2027-01-03T18:00:00+05:30",
       "ai_label": true,
       "status": "scheduled",
-      "attempts": 0
+      "attempts": 0,
+      "accepted": "2513082897-16391650"
     },
     {
       "slug": "gemini-live-chores",
